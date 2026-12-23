@@ -1,5 +1,5 @@
 {{ partial src="core/section/section" }}
-    <div class="testimonials">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {{ if testimonials_source == 'collection' }}
             {{ collection :from="testimonials_collection" :limit="testimonials_limit" sort="date:desc" }}
                 {{ partial src="components/testimonial/testimonial" /}}

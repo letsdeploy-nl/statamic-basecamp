@@ -13,7 +13,7 @@ fields:
             hero:
               display: Hero
               icon: hero-image-above-text
-              instructions: Large intro section with a title, body text, optional buttons and a responsive image.
+              instructions: Large intro section with a title, body text, optional buttons and an image.
               fields:
                 - import: sections.hero
             page_header:

@@ -1,10 +1,10 @@
 {{ partial src="core/section/section" content_width="narrow" }}
-    <figure class="quote">
-        <blockquote class="quote__text">
+    <figure class="mx-auto flex max-w-narrow flex-col items-center gap-6 text-center">
+        <blockquote class="font-quote text-h2 leading-snug italic md:text-h1">
             <p>{{ quote | sanitize | nl2br }}</p>
         </blockquote>
         {{ if cite }}
-            <figcaption class="quote__cite">{{ cite | sanitize }}</figcaption>
+            <figcaption class="text-sm font-medium opacity-70">{{ cite | sanitize }}</figcaption>
         {{ /if }}
     </figure>
 {{ /partial }}

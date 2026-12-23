@@ -9,14 +9,14 @@ export const usps = () => ({
             return;
         }
 
-        this.$el.classList.add("usps--rotating");
-        items[0].classList.add("usps__item--active");
-        requestAnimationFrame(() => this.$el.classList.add("usps--fading"));
+        this.$el.dataset.rotating = "";
+        items[0].dataset.active = "";
+        requestAnimationFrame(() => (this.$el.dataset.fading = ""));
 
         this.timer = setInterval(() => {
-            items[this.active].classList.remove("usps__item--active");
+            delete items[this.active].dataset.active;
             this.active = (this.active + 1) % items.length;
-            items[this.active].classList.add("usps__item--active");
+            items[this.active].dataset.active = "";
         }, 3500);
     },
 

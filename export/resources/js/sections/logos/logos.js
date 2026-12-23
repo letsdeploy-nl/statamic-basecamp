@@ -1,5 +1,3 @@
-import { gsap } from "gsap";
-
 export const marquee = () => ({
     init() {
         this.$nextTick(() => {
@@ -17,7 +15,7 @@ export const logoSlots = () => ({
     timers: [],
 
     init() {
-        this.tracks = [...this.$el.querySelectorAll(".logos__slot-track")];
+        this.tracks = [...this.$el.querySelectorAll("[data-slot-track]")];
         this.pool = [...this.$refs.pool.content.children];
 
         if (!this.pool.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -39,7 +37,7 @@ export const logoSlots = () => ({
     destroy() {
         document.removeEventListener("visibilitychange", this.onVisibility);
         this.stop();
-        this.tracks?.forEach((track) => gsap.killTweensOf(track.children));
+        this.tracks?.forEach((track) => track.getAnimations({ subtree: true }).forEach((animation) => animation.cancel()));
     },
 
     stop() {
@@ -73,14 +71,17 @@ export const logoSlots = () => ({
 
         track.appendChild(next);
 
-        gsap.timeline({
-            onComplete: () => {
+        const timing = { duration: 300, easing: "ease-out", fill: "forwards" };
+        const leave = current.animate({ opacity: [1, 0], transform: ["translateY(0)", "translateY(-8px)"] }, timing);
+        const enter = next.animate({ opacity: [0, 1] }, timing);
+
+        leave.finished
+            .then(() => {
                 current.remove();
-                gsap.set([current, next], { clearProps: "all" });
+                leave.cancel();
+                enter.cancel();
                 this.pool.push(current);
-            },
-        })
-            .to(current, { y: -8, opacity: 0, duration: 0.3, ease: "power2.out" })
-            .fromTo(next, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+            })
+            .catch(() => {});
     },
 });

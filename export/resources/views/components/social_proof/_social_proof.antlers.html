@@ -1,6 +1,6 @@
 {{ if (show_reviews && review:reviews_count) || (show_badges && company:badges) || (show_usps && company:usps) }}
-    <div class="social-proof">
-        <div class="social-proof__row">
+    <div class="overflow-x-clip">
+        <div class="-ml-12 flex flex-wrap items-center gap-y-3 *:relative *:ml-12 *:before:absolute *:before:top-1/2 *:before:-left-6 *:before:h-5 *:before:w-px *:before:-translate-y-1/2 *:before:bg-current/20 *:before:content-['']">
             {{ if show_reviews }}{{ partial src="components/social_proof/review_summary" /}}{{ /if }}
             {{ if show_badges }}{{ partial src="components/social_proof/badges" /}}{{ /if }}
             {{ if show_usps }}{{ partial src="components/social_proof/usps" /}}{{ /if }}

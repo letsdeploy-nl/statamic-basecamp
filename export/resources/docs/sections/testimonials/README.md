@@ -21,7 +21,7 @@ Plus the shared section header and section settings.
 ## Files
 
 - `resources/views/sections/testimonials/_testimonials.antlers.html` — wraps the body in `core/section/section`; renders either the collection (sorted `date:desc`) or the inline items, each through `components/testimonial/testimonial`.
-- `resources/css/sections/testimonials/testimonials.css` — BEM block `.testimonials` (the grid); no modifiers. Card styling lives in the `testimonial` component.
+- No stylesheet: the grid utilities (1 / 2 / 3 columns) are in the view. Card styling lives in the `testimonial` component.
 - `resources/fieldsets/sections/testimonials.yaml` — the set fieldset (`import: sections.testimonials`).
 
 ## Notes

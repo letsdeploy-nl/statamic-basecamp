@@ -27,11 +27,11 @@ Plus the shared section header and section settings.
 
 - `resources/views/sections/cards/_cards.antlers.html` — wraps the body in `core/section/section`; four branches: custom items, picked entries, paginated collection, plain collection. Each card goes through `components/card/card` with `:variant="cards_variant"` and `:link_label="cards_link_label"`; custom items also pass `rich="true"` so unlinked cards render their Bard content with formatting.
 - `resources/fieldsets/sections/cards.yaml` — the set fieldset (`import: sections.cards`).
-- `resources/css/sections/cards/cards.css` — BEM block `.cards` (the card row); no modifiers. Card styling lives in the `card` component.
+- No stylesheet: the card row's grid utilities are in the view. Card styling lives in the `card` component.
 
 ## Notes
 
-- **Grid:** `.cards` is a CSS grid with 1 / 2 / 3 columns (base / `md` / `lg`). A row with fewer cards (a single row of two, or the last row of seven) starts at the left. Cards in a row share the row's height.
+- **Grid:** the card row is a CSS grid with 1 / 2 / 3 columns (base / `md` / `lg`). A row with fewer cards (a single row of two, or the last row of seven) starts at the left. Cards in a row share the row's height.
 - Collection entries use the collection's own sort order: newest first for dated collections, the drag-and-drop order for orderable (structured) ones.
 - Paginating changes the `collection` tag's shape: entries nest in `{{ entries }}` and the page meta lands in scope as `{{ paginate }}`. That is why the paginated branch is separate and renders `components/pagination/pagination` inside the tag pair.
 - Entry cards read `title`, `excerpt` (falling back to `content`), `featured_image`, `url` and an optional `card_meta` (a field on the collection's blueprint or a computed value) from the entry, the same names the custom grid uses.

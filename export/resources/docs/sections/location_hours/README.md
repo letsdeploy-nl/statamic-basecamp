@@ -15,8 +15,7 @@ The card reads the Company global: `company:address` (`components.address`), `co
 
 ## Files
 
-- `resources/views/sections/location_hours/_location_hours.antlers.html` — wraps the body in `core/section/section`; renders the card (name, `components/contact/address`, `components/contact/contact`, `components/opening_hours/table` with `list` and `highlight_today`) and, with an image, the media column.
-- `resources/css/sections/location_hours/location-hours.css` — BEM block `.location-hours` (`__card`, `__details`, `__name` (`font-heading`), `__media`, `__image`), modifier `--with-image` (two columns from `md`, set when an image is picked).
+- `resources/views/sections/location_hours/_location_hours.antlers.html` — wraps the body in `core/section/section`; renders the card (name, `components/contact/address`, `components/contact/contact`, `components/opening_hours/table` with `list` and `highlight_today`) and, with an image, the media column. The Tailwind utilities are inline; there is no stylesheet. The grid becomes two columns from `md` (`md:grid-cols-2`) only when an image is picked, the name uses `text-h3 font-heading`, and the details column lays the contact buttons out as a wrapping row (`[&>ul]:flex-row [&>ul]:flex-wrap`, targeting the `<ul>` the contact partial renders).
 - `resources/fieldsets/sections/location_hours.yaml` — the set fieldset (`import: sections.location_hours`).
 
 ## Notes
@@ -28,4 +27,5 @@ The card reads the Company global: `company:address` (`components.address`), `co
 
 ## Uses
 
+- `image` — the `<img>` with its `srcset`.
 - `core/section`, `components/contact`, `components/opening_hours`

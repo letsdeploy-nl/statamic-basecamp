@@ -9,8 +9,7 @@ The 404 page: a large error code in the brand color, a heading, a short explanat
 ## Files
 
 - `resources/views/errors/404.antlers.html` — the error view Statamic renders; only includes `shell/not_found/not_found`.
-- `resources/views/shell/not_found/_not_found.antlers.html` — the code, heading, lead and the homepage button.
-- `resources/css/shell/not_found/not-found.css` — BEM block `.not-found` with `__inner`, `__code`, `__title`, `__lead`, `__actions`; no modifiers.
+- `resources/views/shell/not_found/_not_found.antlers.html` — the code, heading, lead and the homepage button, styled with Tailwind utilities in the view (no stylesheet).
 
 ## Notes
 

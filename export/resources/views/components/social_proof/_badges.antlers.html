@@ -1,18 +1,18 @@
 {{ if company:badges }}
-    <div class="badges">
+    <div class="flex flex-wrap items-center gap-4">
         {{ company:badges }}
             {{ if entry || url }}
                 <a
-                    class="badges__item"
+                    class="no-underline"
                     href="{{ href }}"
                     target="{{ href:target }}"
                     rel="noopener"
                     title="{{ label }}"
                 >
-                    <img class="badges__image" src="{{ image }}" alt="{{ label }}" />
+                    <img class="h-12 object-contain md:h-14" src="{{ image }}" alt="{{ label }}" />
                 </a>
             {{ else }}
-                <img class="badges__image" src="{{ image }}" alt="{{ label }}" />
+                <img class="h-12 object-contain md:h-14" src="{{ image }}" alt="{{ label }}" />
             {{ /if }}
         {{ /company:badges }}
     </div>

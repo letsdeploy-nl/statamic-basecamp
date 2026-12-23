@@ -17,7 +17,7 @@ Plus the shared section header and section settings.
 ## Files
 
 - `resources/views/sections/labels/_labels.antlers.html` — wraps the body in `core/section/section`; one `<a>` with an `<img>` per row; `href` and `target` come from the `{{ href }}` tag.
-- `resources/css/sections/labels/labels.css` — BEM block `.labels` with `__image` (`h-20`, `md:h-24`); `__item` is in the markup but has no styles; no modifiers.
+- No stylesheet: the view carries its Tailwind utilities (a centred wrapping flex row; images `h-20`, `md:h-24`).
 - `resources/fieldsets/sections/labels.yaml` — the set fieldset (`import: sections.labels`).
 
 ## Notes

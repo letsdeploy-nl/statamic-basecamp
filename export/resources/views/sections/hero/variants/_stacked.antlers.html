@@ -1,22 +1,22 @@
-<section class="hero hero--variant-stacked">
-    <div class="hero__inner">
-        <div class="hero__header">
+<section class="group/hero" data-section="header" data-variant="stacked">
+    <div class="mx-auto flex max-w-wide flex-col gap-6 px-gutter py-6 md:py-8 lg:py-16">
+        <div class="flex max-w-content flex-col gap-3 text-lg">
             {{ partial src="sections/hero/banner" /}}
-            <h1 class="hero__title">{{ title }}</h1>
-            <div class="hero__lead">{{ content }}</div>
+            <h1 class="text-h2 font-heading lg:text-display">{{ title }}</h1>
+            <div class="text-lead">{{ content }}</div>
         </div>
-        <div class="hero__actions">
+        <div class="flex flex-wrap gap-3">
             {{ partial src="core/button/buttons" /}}
         </div>
         {{ partial src="components/social_proof/social_proof" /}}
     </div>
     {{ if video }}
-        <div class="hero__media">
+        <div class="mx-auto max-w-bleed">
             {{ partial src="sections/hero/video" /}}
         </div>
     {{ elseif image }}
-        <div class="hero__media">
-            {{ responsive:image class="hero__image" }}
+        <div class="mx-auto max-w-bleed">
+            {{ partial src="core/image/image" :image="image" class="w-full bleed:rounded-4xl" loading="eager" sizes="(min-width: 1600px) 1600px, 100vw" /}}
         </div>
     {{ /if }}
 </section>

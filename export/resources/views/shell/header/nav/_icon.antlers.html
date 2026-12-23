@@ -1,9 +1,9 @@
-<li class="nav-icon">
-    <a class="nav-icon__link" href="{{ url }}"{{ if on_click }} @click="{{ on_click }}"{{ /if }}>
-        <span class="nav-icon__icon">{{ icon }}</span>
-        <span class="nav-icon__text">
-            <span class="nav-icon__title">{{ title }}</span>
-            {{ if description }}<span class="nav-icon__desc">{{ description }}</span>{{ /if }}
+<li>
+    <a class="group/nav-icon flex gap-3 rounded-control p-3 hover:bg-muted" href="{{ url }}"{{ if on_click }} @click="{{ on_click }}"{{ /if }}>
+        <span class="flex size-12 shrink-0 items-center justify-center rounded-media bg-accent text-accent-foreground transition-colors group-hover/nav-icon:bg-accent-foreground group-hover/nav-icon:text-accent [&_svg]:size-6">{{ icon }}</span>
+        <span class="flex flex-col">
+            <span class="font-medium text-foreground">{{ title }}</span>
+            {{ if description }}<span class="text-sm text-muted-foreground">{{ description }}</span>{{ /if }}
         </span>
     </a>
 </li>

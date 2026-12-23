@@ -1,37 +1,37 @@
-<header class="header" x-data="mobileMenu" x-trap.inert.noscroll.noautofocus="isActive" @keydown.window.escape="isActive && toggleMenu()">
-    <div class="header__bar">
-        <a class="header__home" href="{{ site:url }}">
+<header class="sticky top-0 right-0 left-0 z-30 border-b border-border bg-header text-header-foreground" x-data="mobileMenu" x-trap.inert.noscroll.noautofocus="isActive" @keydown.window.escape="isActive && toggleMenu()">
+    <div class="mx-auto flex h-header max-w-wide items-center justify-end gap-12 px-gutter md:h-header-md md:justify-start">
+        <a class="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0" href="{{ site:url }}">
             {{ if brand:logo_on_dark && brand:logo_on_light }}
                 <img
-                    class="header__logo header__logo--light"
+                    class="h-(--header-logo-height) shrink-0 [@container_style(--header-scheme:dark)]:hidden"
                     src="{{ brand:logo_on_light:url }}"
                     draggable="false"
                     alt="{{ site:name }}"
                 />
                 <img
-                    class="header__logo header__logo--dark"
+                    class="hidden h-(--header-logo-height) shrink-0 [@container_style(--header-scheme:dark)]:block"
                     src="{{ brand:logo_on_dark:url }}"
                     draggable="false"
                     alt="{{ site:name }}"
                 />
             {{ elseif brand:logo_on_light || brand:logo_on_dark }}
                 <img
-                    class="header__logo"
+                    class="h-(--header-logo-height) shrink-0"
                     src="{{ brand:logo_on_light:url ?? brand:logo_on_dark:url }}"
                     draggable="false"
                     alt="{{ site:name }}"
                 />
             {{ else }}
-                <span class="header__site-name">{{ site:name }}</span>
+                <span class="text-lg font-heading">{{ site:name }}</span>
             {{ /if }}
         </a>
 
-        <nav class="header__nav" aria-label="{{ trans key="Main menu" }}">
-            <ul class="header__nav-list">
+        <nav class="hidden h-full md:block" aria-label="{{ trans key="Main menu" }}">
+            <ul class="flex h-full">
                 {{ nav:main_nav }}
                         {{ if children }}
                             <li
-                                class="header__nav-item"
+                                class="flex h-full items-center"
                                 x-data="dropdown"
                                 x-id="['header-dropdown']"
                                 @click.outside="clickOutside()"
@@ -39,12 +39,12 @@
                                 @mouseleave="close()"
                                 @keydown.escape="close(); $refs.trigger.focus()"
                             >
-                                <div class="header__nav-trigger" :class="{ 'header__nav-trigger--open': isOpen }">
-                                    <a class="header__nav-link" href="{{ url }}">
+                                <div class="flex items-center rounded-button hover:bg-muted data-open:bg-muted" :data-open="isOpen">
+                                    <a class="flex items-center gap-1 rounded-button py-2 pr-1 pl-4" href="{{ url }}">
                                         <span>{{ title }}</span>
                                     </a>
                                     <button
-                                        class="header__nav-toggle"
+                                        class="flex items-center rounded-button py-2 pr-3 pl-1"
                                         type="button"
                                         x-ref="trigger"
                                         aria-label="{{ trans key="Submenu :title" :title="title" }}"
@@ -53,8 +53,8 @@
                                         @click="toggle()"
                                     >
                                         <svg
-                                            class="header__nav-chevron"
-                                            :class="{ 'header__nav-chevron--open': isOpen }"
+                                            class="transition-transform data-open:rotate-180"
+                                            :data-open="isOpen"
                                             aria-hidden="true"
                                             xmlns="http://www.w3.org/2000/svg"
                                             width="16"
@@ -72,12 +72,12 @@
                                 </div>
 
                                 <div
-                                    class="header__dropdown"
-                                    :class="{ 'header__dropdown--open': isOpen }"
+                                    class="invisible pointer-events-none absolute top-header-md left-0 w-full border-y border-border bg-popover px-gutter py-6 text-popover-foreground opacity-0 transition-[opacity,visibility] duration-200 data-open:visible data-open:pointer-events-auto data-open:opacity-100"
+                                    :data-open="isOpen"
                                     :id="$id('header-dropdown')"
                                     x-cloak
                                 >
-                                    <ul class="header__dropdown-grid">
+                                    <ul class="mx-auto grid max-w-wide grid-cols-4 gap-3 md:grid-cols-3">
                                         {{ children }}
                                             {{ partial src="shell/header/nav/item" /}}
                                         {{ /children }}
@@ -85,8 +85,8 @@
                                 </div>
                             </li>
                         {{ else }}
-                            <li class="header__nav-item">
-                                <a class="header__nav-link" href="{{ url }}">
+                            <li class="flex h-full items-center">
+                                <a class="flex items-center gap-1 rounded-button px-4 py-2 hover:bg-muted" href="{{ url }}">
                                     <span>{{ title }}</span>
                                 </a>
                             </li>
@@ -95,14 +95,14 @@
             </ul>
         </nav>
 
-        <div class="header__actions">
+        <div class="ml-auto hidden gap-3 lg:flex">
             {{ header:actions }}
                 {{ partial src="core/{type}/{type}" }}{{ prefix_icon }}{{ title }}{{ suffix_icon }}{{ /partial }}
             {{ /header:actions }}
         </div>
 
         <button
-            class="header__toggle"
+            class="group relative z-30 md:hidden"
             type="button"
             aria-label="{{ trans key="Menu" }}"
             :aria-expanded="isActive"
@@ -122,8 +122,8 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
             >
-                <line x-ref="line1" x1="3" y1="8" x2="21" y2="8"></line>
-                <line x-ref="line2" x1="3" y1="16" x2="21" y2="16"></line>
+                <line class="origin-center transition-[translate,rotate] duration-300 ease-in-out [transform-box:fill-box] group-aria-expanded:translate-y-1 group-aria-expanded:rotate-45 motion-reduce:transition-none" x1="3" y1="8" x2="21" y2="8"></line>
+                <line class="origin-center transition-[translate,rotate] duration-300 ease-in-out [transform-box:fill-box] group-aria-expanded:-translate-y-1 group-aria-expanded:-rotate-45 motion-reduce:transition-none" x1="3" y1="16" x2="21" y2="16"></line>
             </svg>
         </button>
     </div>

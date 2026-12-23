@@ -8,6 +8,6 @@ export const openingHoursToday = () => ({
             return;
         }
 
-        row.classList.add("opening-hours__row--today");
+        row.dataset.today = "";
     },
 });

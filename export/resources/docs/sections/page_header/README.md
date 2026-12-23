@@ -21,14 +21,14 @@ No section header or section settings: the page header renders its own `<section
 ## Files
 
 - `resources/views/sections/page_header/_page_header.antlers.html` — breadcrumbs, title, intro (each Bard set dispatched to `core/bard/sets/{type}`), buttons, social proof.
-- `resources/css/sections/page_header/page-header.css` — BEM block `.page-header` with `__inner`, `__title`, `__content`; no modifiers. A chosen pattern mixes in `pattern pattern--{name}`. Its surface is `bg-page-header` / `text-page-header-foreground`, the `--color-page-header` / `--color-page-header-foreground` tokens in `resources/css/theme.css` (default `--color-accent` / `--color-accent-foreground`).
+- No stylesheet: the view carries its Tailwind utilities. A chosen pattern mixes in `pattern pattern--{name}`. Its surface is `bg-page-header` / `text-page-header-foreground`, the `--color-page-header` / `--color-page-header-foreground` tokens in `resources/css/theme.css` (default `--color-accent` / `--color-accent-foreground`). The root carries `data-section="header"`, the hook for the section spacing rules.
 - `resources/fieldsets/sections/page_header.yaml` — the set fieldset (`import: sections.page_header`).
 
 ## Notes
 
 - Breadcrumbs only render when the page has a parent (more than one crumb); the first crumb always reads "Home" (translated through `lang/nl.json`).
-- `.page-header__actions` is in the markup but has no styles of its own.
-- Vertical spacing comes from `resources/css/core/section/section.css`: a colored band directly after `.page-header` hugs it, and a default section before it keeps its gap.
+- The buttons sit in a plain `<div>` with no styles of its own.
+- Vertical spacing comes from `resources/css/core/section/section.css`: a colored band directly after the page header (`data-section="header"`) hugs it, and a default section before it keeps its gap.
 
 ## Uses
 

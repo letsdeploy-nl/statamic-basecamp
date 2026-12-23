@@ -1,16 +1,16 @@
-<div class="section-header section-header--variant-{{ variant ?? 'left' }}">
+<div data-variant="{{ variant ?? 'left' }}" class="group/section-header data-[variant=left]:flex data-[variant=left]:flex-col data-[variant=left]:items-start data-[variant=left]:gap-6 data-[variant=left]:text-left data-[variant=narrow]:mx-auto data-[variant=narrow]:flex data-[variant=narrow]:max-w-content data-[variant=narrow]:flex-col data-[variant=narrow]:items-start data-[variant=narrow]:gap-3 data-[variant=narrow]:text-left data-[variant=split]:grid data-[variant=split]:grid-cols-1 data-[variant=split]:gap-6 data-[variant=split]:md:grid-cols-[2fr_3fr] data-[variant=split]:md:items-start">
     {{ if title }}
-        <{{ heading }} class="section-header__title">{{ title }}</{{ heading }}>
+        <{{ heading }} class="text-h2 font-heading group-data-[variant=split]/section-header:md:col-start-1">{{ title }}</{{ heading }}>
     {{ /if }}
     {{ if intro }}
-        <div class="section-header__content rich-text">
+        <div class="rich-text group-data-[variant=left]/section-header:max-w-content group-data-[variant=split]/section-header:md:col-start-2 group-data-[variant=split]/section-header:md:row-span-2">
             {{ intro }}
                 {{ partial src="core/bard/sets/{type}" /}}
             {{ /intro }}
         </div>
     {{ /if }}
     {{ if buttons }}
-        <div class="section-header__actions">
+        <div class="group-data-[variant=split]/section-header:md:col-start-1">
             {{ partial src="core/button/buttons" /}}
         </div>
     {{ /if }}

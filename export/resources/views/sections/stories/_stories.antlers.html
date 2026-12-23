@@ -1,20 +1,20 @@
 {{ partial src="core/section/section" }}
-    <div x-data="stories" class="stories" role="region" aria-roledescription="carousel" aria-label="{{ trans key="Photos" }}">
-        <div x-ref="viewport" class="stories__viewport">
-            <ul class="stories__track">
+    <div x-data="stories" data-bleed role="region" aria-roledescription="carousel" aria-label="{{ trans key="Photos" }}">
+        <div x-ref="viewport" class="mx-[calc(50%-50vw)] overflow-hidden">
+            <ul class="flex touch-pan-y touch-pinch-zoom">
                 {{ images }}
-                    <li class="stories__slide" aria-roledescription="slide">
-                        {{ responsive :src="url" ratio="3/4" glide:fit="crop_focal" loading="lazy" class="stories__image" }}
+                    <li class="min-w-0 shrink-0 grow-0 basis-[calc((100%-(--spacing(6)))/var(--per-view))] pl-6 [--per-view:calc(4/3)] last:mr-6 sm:[--per-view:2] md:[--per-view:3] lg:[--per-view:5] 2xl:[--per-view:6]" aria-roledescription="slide">
+                        {{ partial src="core/image/image" :image="url" ratio="0.75" :alt="alt" class="aspect-3/4 h-auto w-full rounded-media object-cover select-none" sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 75vw" /}}
                     </li>
                 {{ /images }}
             </ul>
         </div>
-        <div class="stories__controls" style="display: none" x-show="canPrev || canNext">
-            <button type="button" class="stories__button" :disabled="!canPrev" @click="prev()" aria-label="{{ trans key="Previous photos" }}">
-                <svg class="stories__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M169.4 297.4C156.9 309.9 156.9 330.2 169.4 342.7L361.4 534.7C373.9 547.2 394.2 547.2 406.7 534.7C419.2 522.2 419.2 501.9 406.7 489.4L237.3 320L406.6 150.6C419.1 138.1 419.1 117.8 406.6 105.3C394.1 92.8 373.8 92.8 361.3 105.3L169.3 297.3z"/></svg>
+        <div class="mt-6 flex justify-center gap-2" style="display: none" x-show="canPrev || canNext">
+            <button type="button" class="flex size-10 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-card-foreground transition-colors hover:bg-muted disabled:cursor-default disabled:opacity-40 disabled:hover:bg-card" :disabled="!canPrev" @click="prev()" aria-label="{{ trans key="Previous photos" }}">
+                <svg class="size-4 fill-current" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M169.4 297.4C156.9 309.9 156.9 330.2 169.4 342.7L361.4 534.7C373.9 547.2 394.2 547.2 406.7 534.7C419.2 522.2 419.2 501.9 406.7 489.4L237.3 320L406.6 150.6C419.1 138.1 419.1 117.8 406.6 105.3C394.1 92.8 373.8 92.8 361.3 105.3L169.3 297.3z"/></svg>
             </button>
-            <button type="button" class="stories__button" :disabled="!canNext" @click="next()" aria-label="{{ trans key="Next photos" }}">
-                <svg class="stories__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z"/></svg>
+            <button type="button" class="flex size-10 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-card-foreground transition-colors hover:bg-muted disabled:cursor-default disabled:opacity-40 disabled:hover:bg-card" :disabled="!canNext" @click="next()" aria-label="{{ trans key="Next photos" }}">
+                <svg class="size-4 fill-current" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z"/></svg>
             </button>
         </div>
     </div>

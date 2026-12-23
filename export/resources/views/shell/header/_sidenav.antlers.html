@@ -1,6 +1,6 @@
-<nav class="sidenav" id="sidenav" aria-label="{{ trans key="Mobile menu" }}" x-ref="sidenav" :inert="!isActive" inert>
-    <div class="sidenav__header">
-        <button class="sidenav__back" type="button" aria-label="{{ trans key="Back" }}" x-ref="backButton" :inert="!activeSubmenu" inert @click="closeSubmenu()">
+<nav class="group/sidenav fixed inset-0 z-20 flex -translate-y-full flex-col overflow-hidden bg-background text-foreground opacity-0 backdrop-blur-md transition-[translate,opacity] duration-400 ease-out data-open:translate-y-0 data-open:opacity-100 motion-reduce:transition-none md:hidden" id="sidenav" :data-open="isActive" aria-label="{{ trans key="Mobile menu" }}" x-ref="sidenav" :inert="!isActive" inert>
+    <div class="flex h-header shrink-0 items-center p-3">
+        <button class="translate-x-2.5 opacity-0 transition-[translate,opacity] duration-200 ease-out data-active:translate-x-0 data-active:opacity-100 data-active:delay-200 motion-reduce:transition-none" type="button" aria-label="{{ trans key="Back" }}" x-ref="backButton" :data-active="!!activeSubmenu" :inert="!activeSubmenu" inert @click="closeSubmenu()">
             <svg
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
@@ -18,13 +18,13 @@
         </button>
     </div>
 
-    <div class="sidenav__body">
-        <ul class="sidenav__menu" x-ref="mainMenu" :inert="!!activeSubmenu">
+    <div class="relative min-h-0 flex-1">
+        <ul class="absolute inset-0 flex flex-col gap-3 overflow-y-auto overscroll-contain px-6 py-3 transition-[translate,opacity] duration-300 ease-in-out data-covered:-translate-x-10 data-covered:opacity-0 motion-reduce:transition-none" x-ref="mainMenu" :data-covered="!!activeSubmenu" :inert="!!activeSubmenu">
             {{ nav:main_nav }}
-                <li class="sidenav__menu-item mobile-menu-item">
+                <li class="translate-y-5 opacity-0 transition-[translate,opacity] duration-300 ease-out group-data-open/sidenav:translate-y-0 group-data-open/sidenav:opacity-100 group-data-open/sidenav:delay-[calc(200ms+var(--i,0)*50ms)] motion-reduce:transition-none" data-mobile-menu-item>
                     {{ if children }}
                         <button
-                            class="sidenav__menu-button"
+                            class="flex w-full items-center justify-between text-left text-2xl"
                             type="button"
                             :aria-expanded="activeSubmenu === '{{ id }}'"
                             aria-controls="sidenav-submenu-{{ id }}"
@@ -48,7 +48,7 @@
                         </button>
                     {{ else }}
                         <a
-                            class="sidenav__menu-link"
+                            class="block text-2xl"
                             href="{{ url }}"
                             @click="toggleMenu()"
                         >
@@ -60,7 +60,8 @@
 
             {{ if header:actions }}
                 <li
-                    class="sidenav__actions sidenav__menu-item mobile-menu-item"
+                    class="mt-auto flex translate-y-5 flex-col items-stretch gap-3 opacity-0 transition-[translate,opacity] duration-300 ease-out group-data-open/sidenav:translate-y-0 group-data-open/sidenav:opacity-100 group-data-open/sidenav:delay-[calc(200ms+var(--i,0)*50ms)] motion-reduce:transition-none [&_a]:justify-center"
+                    data-mobile-menu-item
                     @click="toggleMenu()"
                 >
                     {{ header:actions }}
@@ -72,8 +73,8 @@
 
         {{ nav:main_nav }}
             {{ if children }}
-                <div class="sidenav__submenu" data-submenu="{{ id }}" id="sidenav-submenu-{{ id }}" :inert="activeSubmenu !== '{{ id }}'" inert>
-                    <ul class="sidenav__submenu-list">
+                <div class="pointer-events-none absolute inset-0 translate-x-10 overflow-y-auto overscroll-contain opacity-0 transition-[translate,opacity] duration-300 ease-in-out data-active:pointer-events-auto data-active:translate-x-0 data-active:opacity-100 data-active:delay-150 motion-reduce:transition-none" :data-active="activeSubmenu === '{{ id }}'" data-submenu="{{ id }}" id="sidenav-submenu-{{ id }}" :inert="activeSubmenu !== '{{ id }}'" inert>
+                    <ul class="flex flex-col gap-3 px-6 py-3">
                         {{ children }}
                             {{ partial src="shell/header/nav/item" on_click="toggleMenu()" /}}
                         {{ /children }}

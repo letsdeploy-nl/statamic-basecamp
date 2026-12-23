@@ -1,8 +1,8 @@
-<div class="media-list">
-    <div class="media-list__media" style="--media-focus: {{ image:src:focus_css }}">
-        {{ responsive:image class="media-list__image" }}
+<div class="grid grid-cols-1 gap-3 md:grid-cols-5">
+    <div class="relative min-h-60 overflow-hidden rounded-media md:col-span-3 md:min-h-90 lg:min-h-120" style="--media-focus: {{ image:focus_css }}">
+        {{ partial src="core/image/image" :image="image" class="absolute inset-0 size-full object-cover [object-position:var(--media-focus,50%_50%)]" sizes="(min-width: 1200px) 720px, (min-width: 768px) 60vw, 100vw" /}}
     </div>
-    <ul class="media-list__list">
+    <ul class="space-y-3 md:col-span-2">
         {{ slot }}
     </ul>
 </div>

@@ -1,9 +1,9 @@
-<section class="not-found">
-    <div class="not-found__inner">
-        <p class="not-found__code" aria-hidden="true">404</p>
-        <h1 class="not-found__title">{{ trans key="This page does not exist (anymore)" }}</h1>
-        <p class="not-found__lead">{{ trans key="The page you are looking for was moved, removed or never existed. The homepage will get you back on track." }}</p>
-        <div class="not-found__actions">
+<section class="py-section">
+    <div class="mx-auto box-content flex max-w-content flex-col items-center gap-6 px-gutter text-center">
+        <p class="text-8xl leading-none font-heading tracking-tight text-primary md:text-9xl" aria-hidden="true">404</p>
+        <h1 class="text-h1 font-heading">{{ trans key="This page does not exist (anymore)" }}</h1>
+        <p class="max-w-narrow text-lead text-muted-foreground">{{ trans key="The page you are looking for was moved, removed or never existed. The homepage will get you back on track." }}</p>
+        <div class="flex flex-wrap justify-center gap-3">
             {{ partial src="core/button/button" variant="primary" link_type="url" :url="site:url" target="_self" }}{{ trans key="To the homepage" }}{{ /partial }}
         </div>
     </div>

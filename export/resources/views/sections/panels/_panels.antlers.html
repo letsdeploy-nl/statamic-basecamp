@@ -1,11 +1,11 @@
 {{ partial src="core/section/section" }}
-    <div class="panels">
+    <div class="space-y-6">
         {{ panels }}
-            <div class="panels__item{{ if image_position == 'right' }} panels__item--image-right{{ /if }}">
-                <div class="panels__media" style="--media-focus: {{ image:src:focus_css }}">
-                    {{ responsive:image class="panels__image" }}
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-12">
+                <div class="relative order-last min-h-60 overflow-hidden rounded-media md:min-h-90 lg:min-h-120{{ if image_position == 'right' }} md:order-last{{ else }} md:order-first{{ /if }}" style="--media-focus: {{ image:focus_css }}">
+                    {{ partial src="core/image/image" :image="image" class="absolute inset-0 size-full object-cover [object-position:var(--media-focus,50%_50%)]" sizes="(min-width: 1200px) 600px, (min-width: 768px) 50vw, 100vw" /}}
                 </div>
-                <div class="panels__content rich-text">
+                <div class="rich-text flex flex-col items-start justify-center">
                     {{ partial src="core/bard/bard" /}}
                 </div>
             </div>

@@ -1,8 +1,8 @@
 {{ if image }}
-    <figure class="figure">
-        {{ responsive:image class="figure__image" }}
+    <figure class="w-full">
+        {{ partial src="core/image/image" :image="image" class="w-full rounded-media" sizes="(min-width: 800px) 800px, 100vw" /}}
         {{ if caption }}
-            <figcaption class="figure__caption">{{ caption }}</figcaption>
+            <figcaption class="mt-2 text-sm text-muted-foreground">{{ caption }}</figcaption>
         {{ /if }}
     </figure>
 {{ /if }}

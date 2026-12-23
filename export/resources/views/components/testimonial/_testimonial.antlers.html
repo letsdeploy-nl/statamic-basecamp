@@ -1,9 +1,9 @@
-<article x-data="review" x-id="['testimonial-content']" class="testimonial">
-    <div class="testimonial__header">
+<article x-data="review" x-id="['testimonial-content']" class="flex flex-col gap-3 rounded-review border border-border bg-card p-5 text-card-foreground">
+    <div class="flex items-center gap-3">
         {{ avatar }}
             {{ glide :src="url" width="80" height="80" format="avif" }}
                 <img
-                    class="testimonial__avatar"
+                    class="h-12 w-12 rounded-full object-cover"
                     src="{{ url }}"
                     alt="{{ alt }}"
                     draggable="false"
@@ -15,26 +15,26 @@
         {{ /avatar }}
         {{ unless avatar }}
             {{ words = (name ?? title) | explode(' ') }}
-            <span class="testimonial__avatar testimonial__avatar--initials" aria-hidden="true">{{ words | first | substr(0, 1) | upper }}{{ if (words | length) > 1 }}{{ words | last | substr(0, 1) | upper }}{{ /if }}</span>
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent font-medium text-accent-foreground select-none" aria-hidden="true">{{ words | first | substr(0, 1) | upper }}{{ if (words | length) > 1 }}{{ words | last | substr(0, 1) | upper }}{{ /if }}</span>
         {{ /unless }}
-        <div class="testimonial__meta">
-            <p class="testimonial__name">{{ name ?? title }}</p>
+        <div class="flex-1">
+            <p class="font-medium">{{ name ?? title }}</p>
             {{ if role }}
-                <p class="testimonial__role">{{ role }}</p>
+                <p class="text-sm text-muted-foreground">{{ role }}</p>
             {{ /if }}
         </div>
     </div>
     {{ if stars }}
-        <div class="testimonial__stars" role="img" aria-label="{{ trans key=":count out of 5 stars" :count="stars" }}">
+        <div class="flex" role="img" aria-label="{{ trans key=":count out of 5 stars" :count="stars" }}">
             {{ loop from="1" :to="stars" }}
-                <svg class="testimonial__star" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M341.5 45.1C337.4 37.1 329.1 32 320.1 32C311.1 32 302.8 37.1 298.7 45.1L225.1 189.3L65.2 214.7C56.3 216.1 48.9 222.4 46.1 231C43.3 239.6 45.6 249 51.9 255.4L166.3 369.9L141.1 529.8C139.7 538.7 143.4 547.7 150.7 553C158 558.3 167.6 559.1 175.7 555L320.1 481.6L464.4 555C472.4 559.1 482.1 558.3 489.4 553C496.7 547.7 500.4 538.8 499 529.8L473.7 369.9L588.1 255.4C594.5 249 596.7 239.6 593.9 231C591.1 222.4 583.8 216.1 574.8 214.7L415 189.3L341.5 45.1z"/></svg>
+                <svg class="h-5 w-5 fill-rating" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M341.5 45.1C337.4 37.1 329.1 32 320.1 32C311.1 32 302.8 37.1 298.7 45.1L225.1 189.3L65.2 214.7C56.3 216.1 48.9 222.4 46.1 231C43.3 239.6 45.6 249 51.9 255.4L166.3 369.9L141.1 529.8C139.7 538.7 143.4 547.7 150.7 553C158 558.3 167.6 559.1 175.7 555L320.1 481.6L464.4 555C472.4 559.1 482.1 558.3 489.4 553C496.7 547.7 500.4 538.8 499 529.8L473.7 369.9L588.1 255.4C594.5 249 596.7 239.6 593.9 231C591.1 222.4 583.8 216.1 574.8 214.7L415 189.3L341.5 45.1z"/></svg>
             {{ /loop }}
         </div>
     {{ /if }}
-    <div class="testimonial__body">
-        <div x-ref="content" :id="$id('testimonial-content')" class="testimonial__content" :class="!expanded && 'testimonial__content--clamped'">{{ content }}</div>
+    <div class="flex-1">
+        <div x-ref="content" :id="$id('testimonial-content')" class="w-full" :class="!expanded && 'line-clamp-5'">{{ content }}</div>
     </div>
-    <div class="testimonial__footer">
+    <div class="mt-auto flex">
         {{ if url }}
             {{ partial src="core/button/button" variant="outline" link_type="url" :url="url" }}{{ trans key="Continue reading" }}{{ /partial }}
         {{ else }}
@@ -44,7 +44,7 @@
                 @click="expanded = !expanded"
                 :aria-expanded="expanded"
                 :aria-controls="$id('testimonial-content')"
-                class="testimonial__toggle"
+                class="cursor-pointer text-left text-muted-foreground hover:underline"
                 x-text="expanded ? '{{ trans key="Read less" }}' : '{{ trans key="Read more" }}'"
             ></button>
         {{ /if }}

@@ -8,7 +8,7 @@ It ships in the page builder as the `asset_with_contact` set; remove that stanza
 
 ## Fields
 
-- `image` — responsive image (assets container `assets`, no breakpoints or ratio picker).
+- `image` — one image (assets container `assets`).
 
 Plus the shared section header and section settings. The links themselves have no fields here; they come from the Company global.
 
@@ -17,7 +17,7 @@ Plus the shared section header and section settings. The links themselves have n
 - `resources/views/sections/asset_with_contact/_asset_with_contact.antlers.html` — wraps the body in `core/section/section` and renders `components/media_list/media_list` (the image and the list) with the Company links as its slot.
 - `resources/views/sections/asset_with_contact/_links.antlers.html` — renders each filled contact channel as a `components/media_list/item` row: the action label ("Call us") with the number or address itself underneath as `meta`, so visitors who can't call or mail from their device can still read and copy it. Param: `:source`, a `contact` group (the kit passes `company:contact`).
 - `resources/fieldsets/sections/asset_with_contact.yaml` — the set fieldset (`import: sections.asset_with_contact`).
-- No CSS of its own: the markup and styling are the `media_list` component's (BEM block `.media-list`).
+- No CSS of its own: the markup and styling are the `media_list` component's (its utilities are inline in the `media_list` views).
 
 ## Notes
 

@@ -1,19 +1,19 @@
-<section class="hero hero--variant-overlay" style="--hero-focus: {{ image:src:focus_css }}">
+<section class="group/hero relative overflow-hidden py-20 [--color-ring:var(--color-ring-on-surface)] [--color-success:currentColor] md:py-40 lg:py-60" data-section="header" data-variant="overlay" style="--hero-focus: {{ image:focus_css }}">
     {{ if video }}
         {{ partial src="sections/hero/video" /}}
     {{ else }}
-        {{ responsive:image class="hero__image" }}
+        {{ partial src="core/image/image" :image="image" class="absolute inset-0 size-full object-cover [object-position:var(--hero-focus,50%_50%)]" loading="eager" sizes="100vw" /}}
     {{ /if }}
     {{ if image || video }}
-        <div class="hero__overlay"></div>
+        <div class="absolute inset-0 bg-overlay/50"></div>
     {{ /if }}
-    <div class="hero__inner">
+    <div class="relative mx-auto flex max-w-wide flex-col gap-4 px-gutter text-overlay-foreground">
         {{ partial src="sections/hero/banner" /}}
-        <h1 class="hero__title">{{ title }}</h1>
-        <div class="hero__lead">
+        <h1 class="text-h2 font-heading lg:text-display">{{ title }}</h1>
+        <div class="max-w-narrow text-lead">
             {{ content }}
         </div>
-        <div class="hero__actions">
+        <div class="flex flex-wrap gap-3">
             {{ partial src="core/button/buttons" /}}
         </div>
         {{ partial src="components/social_proof/social_proof" /}}

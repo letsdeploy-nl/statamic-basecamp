@@ -1,5 +1,5 @@
-<div class="footer__col footer__col--contact">
-    <p class="footer__heading">{{ if heading }}{{ heading }}{{ else }}{{ trans key="Contact" }}{{ /if }}</p>
+<div class="space-y-3">
+    <p class="font-medium">{{ if heading }}{{ heading }}{{ else }}{{ trans key="Contact" }}{{ /if }}</p>
     {{ if show_address }}{{ partial src="components/contact/address" :source="company:address" /}}{{ /if }}
     {{ partial src="components/contact/contact" :source="company:contact" /}}
     {{ if show_opening_hours }}{{ partial src="components/opening_hours/table" :hours="company:opening_hours" caption="true" /}}{{ /if }}

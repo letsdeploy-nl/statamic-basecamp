@@ -8,14 +8,13 @@ A single button pinned to the bottom-right corner of every page (unless an entry
 {{ partial src="shell/floating_action/floating_action" /}}
 ```
 
-You don't add this yourself: the footer renders it once, right after the `<footer>`, so it shows on every page that uses the starter layout. `floating-action.css` is imported in the site's `site.css`.
+You don't add this yourself: the footer renders it once, right after the `<footer>`, so it shows on every page that uses the starter layout. It has no stylesheet: its utilities are in the view.
 
 Editors configure it in the Floating action global. `type` picks the variant (`whatsapp` by default, or `button`). Per entry, the "Hide floating button" toggle (`hide_floating_action`) in the sidebar turns it off for that page.
 
 ## Files
 
-- `resources/views/shell/floating_action/_floating_action.antlers.html` renders one `<a class="floating-action">`. With `type` set to `button`, it renders the `floating_action:button` group as a pill. Otherwise it renders the WhatsApp button.
-- `resources/css/shell/floating_action/floating-action.css` holds `.floating-action` (fixed `right-3 bottom-3`, `z-20` so it stays under the sticky header (`z-30`) and its mobile menu, shadow) and the modifiers `--variant-whatsapp` (a 16×16 round button on the `--color-whatsapp` / `--color-whatsapp-foreground` tokens in `resources/css/theme.css`) and `--variant-button` (a pill on the `button` color tokens, shaped by `rounded-button`, the `--radius-button` token). It also has the elements `__icon` and `__label` (`whitespace-nowrap`).
+- `resources/views/shell/floating_action/_floating_action.antlers.html` renders one `<a>` and carries all its styling as Tailwind utilities. With `type` set to `button`, it renders the `floating_action:button` group as a pill. Otherwise it renders the WhatsApp button. Both links are fixed at `right-3 bottom-3` with a shadow and `z-20`, so they stay under the sticky header (`z-30`) and its mobile menu. The WhatsApp link is a 16×16 round button on the `--color-whatsapp` / `--color-whatsapp-foreground` tokens in `resources/css/theme.css`; the pill uses the `button` color tokens and `rounded-button` (the `--radius-button` token), with a 5×5 icon wrapper and a `whitespace-nowrap` label.
 - Related files outside the folder:
   - `resources/blueprints/globals/floating_action.yaml` defines the Floating action global. Its `type` field is a button group (`whatsapp` | `button`). Its `button` group has the fields `import: core.link` and `icon` (an icon field, Statamic's built-in icon set) and only shows when `type` is `button`.
   - `resources/fieldsets/shell/floating_action.yaml` holds the `hide_floating_action` toggle (default off), imported in the sidebar of the page blueprint. Import it into any other routed collection's blueprint to get the toggle there.

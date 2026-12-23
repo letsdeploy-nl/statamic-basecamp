@@ -2,11 +2,11 @@
 
 The site's design tokens: brand colour ramp, semantic colours (light and dark), component surfaces, type scale, content widths, spacing, radii and animation speed. Every component's CSS is built on them.
 
-They all live in one file, `resources/css/theme.css`, the site's brand. It is a single Tailwind `@theme` block, so every token is both a CSS variable and a utility (`--color-footer` → `bg-footer`, `--radius-media` → `rounded-media`). No other stylesheet sets a value: rebranding never touches a component file.
+They all live in one file, `resources/css/theme.css`, the site's brand. It is a single Tailwind `@theme` block, so every token is both a CSS variable and a utility (`--color-footer` → `bg-footer`, `--radius-media` → `rounded-media`). No other stylesheet and no view sets a value: rebranding never touches a component file.
 
 ## Usage
 
-The site's `resources/css/site.css` imports `theme.css` first, before the component stylesheets. Tailwind emits only the tokens something uses (a utility or a `var()`), and follows references, so unused ramp stops cost nothing. There is no JavaScript.
+The site's `resources/css/site.css` imports `theme.css` first, before the kit's few stylesheets; the views use the tokens as utilities. Tailwind emits only the tokens something uses (a utility or a `var()`), and follows references, so unused ramp stops cost nothing. There is no JavaScript.
 
 ## Files
 
@@ -26,7 +26,7 @@ Breakpoints are Tailwind's defaults (`sm` … `2xl`), plus `bleed`.
 
 Edit `theme.css`; it is this site's file.
 
-- Full reskin: change the brand ramp. `primary`, `accent` and `ring` derive from it, and the footer from `primary`.
+- Full reskin: change the brand ramp. `primary`, `accent` and `ring` derive from it.
 - Surface tweaks: change the semantic or component colours — a colour that should differ in dark mode becomes `light-dark(<light>, <dark>)`. When you recolor `--color-header` or `--color-footer`, set its `--*-scheme` to match the surface's lightness (it picks the logo).
 - `--radius-media` reshapes images, videos, cards and the form wrapper at once. The hero image keeps its own radius.
 - `--radius-button` reshapes every button (set `0.5rem` for squared buttons); `--radius-control` the form fields, alerts, menu items and media list rows.

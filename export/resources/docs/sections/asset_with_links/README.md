@@ -8,7 +8,7 @@ It ships in the page builder as the `asset_with_links` set; remove that stanza f
 
 ## Fields
 
-- `image` — responsive image (assets container `assets`, no breakpoints or ratio picker).
+- `image` — one image (assets container `assets`).
 - `services` — grid (stacked) of rows, each with:
   - the shared link fields (`core.link`) — label and target;
   - `description` — optional markdown, shown under the label with its bold and italic formatting.
@@ -19,7 +19,7 @@ Plus the shared section header and section settings.
 
 - `resources/views/sections/asset_with_links/_asset_with_links.antlers.html` — wraps the body in `core/section/section` and renders `components/media_list/media_list` (the image and the list) with one `components/media_list/item` per `services` row, passing the description as `meta`.
 - `resources/fieldsets/sections/asset_with_links.yaml` — the set fieldset (`import: sections.asset_with_links`).
-- No CSS of its own: the markup and styling are the `media_list` component's (BEM block `.media-list`).
+- No CSS of its own: the markup and styling are the `media_list` component's (its utilities are inline in the `media_list` views).
 
 ## Notes
 

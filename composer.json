@@ -14,8 +14,6 @@
         "statamic/cms": "^6.0"
     },
     "require-dev": {
-        "spatie/statamic-responsive-images": "^6.2",
-        "spatie/schema-org": "^4.0",
         "orchestra/testbench": "^10.8",
         "laravel/pint": "^1.29"
     },

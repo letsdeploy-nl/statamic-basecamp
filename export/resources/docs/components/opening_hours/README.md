@@ -13,10 +13,9 @@ The business's opening hours, read from the Company global. Shown in the footer,
 
 ## Files
 
-- `resources/views/components/opening_hours/_opening_hours.antlers.html` — a `.opening-hours` wrapper around `table` with `company:opening_hours`.
-- `resources/views/components/opening_hours/_table.antlers.html` — a `<table>` with one row per filled day, the day as `<th scope="row">`, each row carrying `data-day="monday"` … `"sunday"`, plus an optional `<caption>`. It loops a list of the seven day keys and reads `hours[day]` for each. The colon after the day is added in CSS (`::after`), and left out for `list` tables.
-- `resources/css/components/opening_hours/opening-hours.css` — BEM block `.opening-hours` (`__table`, `__table--list`, `__row--today`, `__caption`, `__day`, `__hours`).
-- `resources/js/components/opening_hours/opening-hours.js` — the `openingHoursToday` Alpine component (attached by `highlight_today`): finds the row whose `data-day` matches the visitor's weekday, adds `opening-hours__row--today` (muted background, bold). Done in the browser so cached pages never show a stale day.
+- `resources/views/components/opening_hours/_opening_hours.antlers.html` — a plain `<div>` around `table` with `company:opening_hours`.
+- `resources/views/components/opening_hours/_table.antlers.html` — a `<table>` with one row per filled day, the day as `<th scope="row">`, each row carrying `data-day="monday"` … `"sunday"`, plus an optional `<caption>`. It loops a list of the seven day keys and reads `hours[day]` for each. Styled with utilities in the view: the colon after the day is an `after:content-[':']` utility, left out for `list` tables, whose extra classes (row border, cell padding, right-aligned tabular hours) are added in `{{ if list }}` blocks. Each row is a `group/row` that styles itself and its day cell from a `data-today` attribute (`data-today:bg-muted`, `group-data-today/row:font-semibold`).
+- `resources/js/components/opening_hours/opening-hours.js` — the `openingHoursToday` Alpine component (attached by `highlight_today`): finds the row whose `data-day` matches the visitor's weekday, sets `data-today` on it (muted background, bold). Done in the browser so cached pages never show a stale day.
 - `resources/fieldsets/components/opening_hours.yaml` — fieldset `components.opening_hours`: an `opening_hours` group with `monday` … `sunday` text fields. Imported by the Company global.
 
 ## Notes

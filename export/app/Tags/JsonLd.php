@@ -2,7 +2,6 @@
 
 namespace App\Tags;
 
-use Spatie\SchemaOrg\Schema;
 use Statamic\Modifiers\Modify;
 use Statamic\Tags\Tags;
 
@@ -19,15 +18,34 @@ class JsonLd extends Tags
     public function faq(): string
     {
         $questions = collect($this->context->value('questions'))
-            ->map(fn ($row) => Schema::question()
-                ->name((string) ($row['title'] ?? ''))
-                ->acceptedAnswer(Schema::answer()->text($this->plainText($row['content'] ?? null))));
+            ->map(fn ($row) => [
+                '@type' => 'Question',
+                'name' => (string) ($row['title'] ?? ''),
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => $this->plainText($row['content'] ?? null),
+                ],
+            ]);
 
         if ($questions->isEmpty()) {
             return '';
         }
 
-        return Schema::fAQPage()->mainEntity($questions->all())->toScript();
+        return $this->script([
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => $questions->values()->all(),
+        ]);
+    }
+
+    /**
+     * JSON_HEX_TAG keeps a `</script>` inside a value from closing the element.
+     */
+    private function script(array $schema): string
+    {
+        $json = json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_THROW_ON_ERROR);
+
+        return '<script type="application/ld+json">'.$json.'</script>';
     }
 
     /**

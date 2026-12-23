@@ -1,15 +1,15 @@
 {{ if asset || url }}
-    <div class="video">
+    <div class="w-full">
         {{ if asset }}
             {{ asset }}
-                <video class="video__player" controls preload="metadata"{{ if poster }} poster="{{ poster:url }}"{{ /if }}>
+                <video class="w-full rounded-media bg-muted" controls preload="metadata"{{ if poster }} poster="{{ poster:url }}"{{ /if }}>
                     <source src="{{ url }}"{{ if mime_type }} type="{{ mime_type }}"{{ /if }}>
                 </video>
             {{ /asset }}
         {{ else }}
-            <div class="video__embed">
+            <div class="relative aspect-video w-full overflow-hidden rounded-media bg-muted">
                 <iframe
-                    class="video__iframe"
+                    class="absolute inset-0 size-full border-0"
                     src="{{ url | embed_url }}"
                     title="{{ trans key="Embedded video" }}"
                     loading="lazy"

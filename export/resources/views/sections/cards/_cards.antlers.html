@@ -1,19 +1,19 @@
 {{ partial src="core/section/section" }}
     {{ if cards_source == 'custom' }}
-        <div class="cards">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {{ cards_items }}
                 {{ partial src="components/card/card" :variant="cards_variant" :link_label="cards_link_label" rich="true" /}}
             {{ /cards_items }}
         </div>
     {{ elseif cards_source == 'entries' }}
-        <div class="cards">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {{ cards_entries }}
                 {{ partial src="components/card/card" :variant="cards_variant" :link_label="cards_link_label" /}}
             {{ /cards_entries }}
         </div>
     {{ elseif cards_paginate }}
         {{ collection :from="cards_collection" :limit="cards_limit" paginate="true" }}
-            <div class="cards">
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {{ entries }}
                     {{ partial src="components/card/card" :variant="cards_variant" :link_label="cards_link_label" /}}
                 {{ /entries }}
@@ -21,7 +21,7 @@
             {{ partial src="components/pagination/pagination" /}}
         {{ /collection }}
     {{ else }}
-        <div class="cards">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {{ collection :from="cards_collection" :limit="cards_limit" }}
                 {{ partial src="components/card/card" :variant="cards_variant" :link_label="cards_link_label" /}}
             {{ /collection }}

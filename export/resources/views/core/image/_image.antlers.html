@@ -1,0 +1,31 @@
+{{ if image }}
+    {{ if image:extension == 'svg' || image:extension == 'gif' }}
+        <img src="{{ image:url }}" alt="{{ alt ?? image:alt }}" class="{{ class }}" loading="{{ loading ?? 'lazy' }}" decoding="async">
+    {{ elseif ratio }}
+        <img
+            src="{{ glide :src="image" width="1200" :height="(1200 / ratio) | round" fit="crop_focal" format="webp" }}"
+            srcset="{{ glide :src="image" width="400" :height="(400 / ratio) | round" fit="crop_focal" format="webp" }} 400w, {{ glide :src="image" width="800" :height="(800 / ratio) | round" fit="crop_focal" format="webp" }} 800w, {{ glide :src="image" width="1200" :height="(1200 / ratio) | round" fit="crop_focal" format="webp" }} 1200w"
+            sizes="{{ sizes ?? '100vw' }}"
+            width="1200"
+            height="{{ (1200 / ratio) | round }}"
+            alt="{{ alt ?? image:alt }}"
+            class="{{ class }}"
+            loading="{{ loading ?? 'lazy' }}"
+            {{ if loading == 'eager' }}fetchpriority="high"{{ /if }}
+            decoding="async"
+        >
+    {{ else }}
+        <img
+            src="{{ glide :src="image" width="1200" fit="max" format="webp" }}"
+            srcset="{{ glide :src="image" width="400" fit="max" format="webp" }} 400w, {{ glide :src="image" width="800" fit="max" format="webp" }} 800w, {{ glide :src="image" width="1200" fit="max" format="webp" }} 1200w, {{ glide :src="image" width="1600" fit="max" format="webp" }} 1600w, {{ glide :src="image" width="2400" fit="max" format="webp" }} 2400w"
+            sizes="{{ sizes ?? '100vw' }}"
+            width="{{ image:width }}"
+            height="{{ image:height }}"
+            alt="{{ alt ?? image:alt }}"
+            class="{{ class }}"
+            loading="{{ loading ?? 'lazy' }}"
+            {{ if loading == 'eager' }}fetchpriority="high"{{ /if }}
+            decoding="async"
+        >
+    {{ /if }}
+{{ /if }}

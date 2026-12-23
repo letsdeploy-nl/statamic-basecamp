@@ -1,13 +1,13 @@
-<section class="page-header{{ if pattern && pattern != 'none' }} pattern pattern--{{ pattern }}{{ /if }}">
-    <div class="page-header__inner">
+<section data-section="header" class="bg-page-header text-page-header-foreground{{ if pattern && pattern != 'none' }} pattern pattern--{{ pattern }}{{ /if }}">
+    <div class="mx-auto box-content max-w-content space-y-6 px-gutter py-12 md:py-16">
         {{ partial src="components/breadcrumbs/breadcrumbs" /}}
-        <h1 class="page-header__title">{{ title }}</h1>
-        <div class="page-header__content">
+        <h1 class="text-h1 font-heading">{{ title }}</h1>
+        <div class="text-lead">
             {{ intro }}
                 {{ partial src="core/bard/sets/{type}" /}}
             {{ /intro }}
         </div>
-        <div class="page-header__actions">
+        <div>
             {{ partial src="core/button/buttons" /}}
         </div>
         {{ partial src="components/social_proof/social_proof" /}}

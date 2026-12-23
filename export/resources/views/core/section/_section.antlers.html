@@ -1,10 +1,11 @@
 {{ pattern = overrides:pattern ?? settings:pattern }}
 <section
-    class="section section--variant-{{ overrides:variant ?? settings:variant ?? 'default' }}{{ if pattern && pattern != 'none' }} pattern pattern--{{ pattern }}{{ /if }}"
+    data-section="{{ overrides:variant ?? settings:variant ?? 'default' }}"
+    class="relative isolate has-[[data-bleed]]:overflow-x-clip data-[section=primary]:bg-primary data-[section=primary]:text-primary-foreground data-[section=primary]:[--color-ring:var(--color-ring-on-surface)] data-[section=secondary]:bg-secondary data-[section=secondary]:text-secondary-foreground{{ if pattern && pattern != 'none' }} pattern pattern--{{ pattern }}{{ /if }}"
     {{ if settings:section_id }}id="{{ settings:section_id }}"{{ /if }}
 >
-    <div class="section__inner">
-        <div class="section__content section__content--width-{{ content_width ?? 'default' }}">
+    <div class="mx-auto max-w-wide px-gutter">
+        <div data-width="{{ content_width ?? 'default' }}" class="space-y-9 data-[width=default]:w-full data-[width=narrow]:mx-auto data-[width=narrow]:max-w-content">
             {{ if header_enabled }}
                 {{ header }}
                     {{ partial src="core/section_header/section_header" /}}

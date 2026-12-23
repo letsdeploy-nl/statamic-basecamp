@@ -1,8 +1,8 @@
 <div x-data="logoSlots">
-    <ul class="logos__slots">
+    <ul class="grid grid-cols-4 gap-2 md:gap-4">
         {{ logos | limit(4) }}
-            <li class="logos__card logos__slot">
-                <div class="logos__slot-track">{{ partial src="sections/logos/item" /}}</div>
+            <li class="bg-card rounded-media flex h-16 items-center justify-center overflow-hidden md:h-36">
+                <div data-slot-track class="relative size-full [&>*]:absolute [&>*]:inset-0 [&>*]:p-2 md:[&>*]:p-6">{{ partial src="sections/logos/item" /}}</div>
             </li>
         {{ /logos }}
     </ul>

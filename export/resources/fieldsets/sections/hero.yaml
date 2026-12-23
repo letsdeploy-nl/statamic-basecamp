@@ -50,9 +50,9 @@ fields:
   - handle: image
     field:
       container: assets
-      type: responsive
+      type: assets
+      max_files: 1
       display: Image
-      use_breakpoints: false
   - handle: video
     field:
       type: assets

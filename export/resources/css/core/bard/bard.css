@@ -1,101 +1,46 @@
-.rich-text > * + * {
-    @apply mt-4;
-}
+@layer components {
+    .rich-text > * + * {
+        @apply mt-4;
+    }
 
-.rich-text > * + h2,
-.rich-text > * + h3 {
-    @apply mt-8;
-}
+    .rich-text > * + h2,
+    .rich-text > * + h3 {
+        @apply mt-8;
+    }
 
-.rich-text h2:not([class]) {
-    @apply text-h2 font-heading;
-}
+    .rich-text h2:not([class]) {
+        @apply text-h2 font-heading;
+    }
 
-.rich-text h3:not([class]) {
-    @apply text-h3 font-heading;
-}
+    .rich-text h3:not([class]) {
+        @apply text-h3 font-heading;
+    }
 
-.rich-text h4:not([class]) {
-    @apply text-h4 font-heading;
-}
+    .rich-text h4:not([class]) {
+        @apply text-h4 font-heading;
+    }
 
-.rich-text p:not([class]) {
-    @apply leading-relaxed;
-}
+    .rich-text p:not([class]) {
+        @apply leading-relaxed;
+    }
 
-.rich-text ul:not([class]) {
-    @apply list-disc space-y-1 pl-6;
-}
+    .rich-text ul:not([class]) {
+        @apply list-disc space-y-1 pl-6;
+    }
 
-.rich-text ol:not([class]) {
-    @apply list-decimal space-y-1 pl-6;
-}
+    .rich-text ol:not([class]) {
+        @apply list-decimal space-y-1 pl-6;
+    }
 
-.rich-text a:not([class]) {
-    @apply text-link underline underline-offset-2 hover:no-underline;
-}
+    .rich-text a:not([class]) {
+        @apply text-link underline underline-offset-2 hover:no-underline;
+    }
 
-.rich-text blockquote:not([class]) {
-    @apply border-l-4 border-border pl-4 italic text-muted-foreground;
-}
+    .rich-text blockquote:not([class]) {
+        @apply border-l-4 border-border pl-4 italic text-muted-foreground;
+    }
 
-.rich-text :is(strong, b):not([class]) {
-    @apply font-semibold;
-}
-
-.figure {
-    @apply w-full;
-}
-
-.figure__image {
-    @apply w-full rounded-media;
-}
-
-.figure__caption {
-    @apply mt-2 text-sm text-muted-foreground;
-}
-
-.video {
-    @apply w-full;
-}
-
-.video__player {
-    @apply w-full rounded-media bg-muted;
-}
-
-.video__embed {
-    @apply relative w-full overflow-hidden rounded-media bg-muted;
-    @apply aspect-video;
-}
-
-.video__iframe {
-    @apply absolute inset-0 size-full border-0;
-}
-
-.icon-list {
-    @apply space-y-1;
-}
-
-.icon-list:not(:first-child) {
-    @apply mt-4;
-}
-
-.icon-list__item {
-    @apply flex items-center gap-2;
-}
-
-.icon-list__icon svg {
-    @apply w-4 shrink-0;
-}
-
-.icon-list__icon--variant-success {
-    @apply text-success;
-}
-
-.icon-list__icon--variant-error {
-    @apply text-destructive;
-}
-
-.icon-list__icon--variant-warning {
-    @apply text-warning;
+    .rich-text :is(strong, b):not([class]) {
+        @apply font-semibold;
+    }
 }

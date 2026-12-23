@@ -1,41 +1,41 @@
-<div class="card card--variant-default{{ if url }} card--linked group{{ /if }}">
+<div class="relative isolate flex flex-col overflow-hidden rounded-media border border-border bg-card text-card-foreground{{ if url }} group transition-colors hover:bg-muted{{ /if }}">
     {{ if featured_image && !icon }}
-        <div class="card__media">
-            {{ responsive:featured_image class="card__image" :alt="title" loading="lazy" }}
+        <div class="relative aspect-square overflow-hidden">
+            {{ partial src="core/image/image" :image="featured_image" class="absolute inset-0 size-full object-cover object-center transition-transform group-hover:scale-105" :alt="title" sizes="(min-width: 1200px) 400px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" /}}
         </div>
     {{ /if }}
-    <div class="card__body">
+    <div class="flex flex-1 flex-col space-y-2 p-4">
         {{ if icon }}
-            <div class="card__icon">
+            <div class="mb-2 flex size-14 items-center justify-center rounded-media bg-accent text-accent-foreground [&_svg]:size-7">
                 {{ icon }}
             </div>
         {{ /if }}
-        {{ if date }}<time class="card__date" datetime="{{ date format="Y-m-d" }}">{{ date | iso_format('L') }}</time>{{ /if }}
-        <h3 class="card__title">
-            {{ if url }}<a href="{{ url }}" class="card__link">{{ title }}</a>{{ else }}{{ title }}{{ /if }}
+        {{ if date }}<time class="block text-sm text-muted-foreground" datetime="{{ date format="Y-m-d" }}">{{ date | iso_format('L') }}</time>{{ /if }}
+        <h3 class="text-h3 font-heading">
+            {{ if url }}<a href="{{ url }}" class="text-inherit no-underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none! focus-visible:after:rounded-media focus-visible:after:ring-2 focus-visible:after:ring-ring">{{ title }}</a>{{ else }}{{ title }}{{ /if }}
         </h3>
         {{ if excerpt }}
-            <p class="card__excerpt">{{ excerpt }}</p>
+            <p class="line-clamp-3">{{ excerpt }}</p>
         {{ elseif content }}
             {{ if url }}
-                <p class="card__excerpt">{{ content | bard_text | strip_tags | safe_truncate:120:'...' }}</p>
+                <p class="line-clamp-3">{{ content | bard_text | strip_tags | safe_truncate:120:'...' }}</p>
             {{ elseif rich }}
-                <div class="card__content">{{ content }}</div>
+                <div class="space-y-3 [&_a]:underline [&_strong]:font-semibold">{{ content }}</div>
             {{ else }}
-                <p class="card__excerpt card__excerpt--full">{{ content | bard_text | strip_tags }}</p>
+                <p>{{ content | bard_text | strip_tags }}</p>
             {{ /if }}
         {{ /if }}
         {{ if buttons && !url }}
-            <div class="card__actions">
+            <div class="relative z-10 flex flex-wrap gap-3 pt-2">
                 {{ partial src="core/button/buttons" /}}
             </div>
         {{ /if }}
         {{ if url || card_meta }}
-            <div class="card__footer">
-                {{ if card_meta }}<span class="card__meta">{{ card_meta }}</span>{{ /if }}
+            <div class="mt-auto flex items-center justify-between gap-3 pt-2">
+                {{ if card_meta }}<span class="font-medium">{{ card_meta }}</span>{{ /if }}
                 {{ if url }}
-                    <span class="card__cta" aria-hidden="true">
-                        {{ if link_label }}{{ link_label }}{{ else }}{{ trans key="View" }}{{ /if }} <svg class="card__cta-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
+                    <span class="ml-auto inline-flex items-center gap-2 text-sm font-medium" aria-hidden="true">
+                        {{ if link_label }}{{ link_label }}{{ else }}{{ trans key="View" }}{{ /if }} <svg class="w-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
                     </span>
                 {{ /if }}
             </div>

@@ -5,11 +5,11 @@
 {{ maps_url = source:maps_url }}
 
 {{ if street || postal_code || city || country }}
-    <address class="address">
-        {{ if maps_url }}<a href="{{ maps_url }}" target="_blank" class="address__link">{{ /if }}
-            {{ if street }}<span class="address__line">{{ street }}</span>{{ /if }}
-            {{ if postal_code || city }}<span class="address__line">{{ postal_code }} {{ city }}</span>{{ /if }}
-            {{ if country }}<span class="address__line">{{ country }}</span>{{ /if }}
+    <address class="flex flex-col not-italic">
+        {{ if maps_url }}<a href="{{ maps_url }}" target="_blank" class="hover:underline">{{ /if }}
+            {{ if street }}<span class="block">{{ street }}</span>{{ /if }}
+            {{ if postal_code || city }}<span class="block">{{ postal_code }} {{ city }}</span>{{ /if }}
+            {{ if country }}<span class="block">{{ country }}</span>{{ /if }}
         {{ if maps_url }}</a>{{ /if }}
     </address>
 {{ /if }}

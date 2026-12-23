@@ -1,12 +1,12 @@
 {{ partial src="core/section/section" content_width="narrow" }}
-    <div class="notice notice--variant-{{ notice_variant ?? 'info' }}">
+    <div data-variant="{{ notice_variant ?? 'info' }}" class="flex gap-3 rounded-media border p-4 text-foreground data-[variant=info]:border-info/40 data-[variant=info]:bg-info/10 data-[variant=success]:border-success/40 data-[variant=success]:bg-success/10 data-[variant=warning]:border-warning/40 data-[variant=warning]:bg-warning/10 data-[variant=error]:border-destructive/40 data-[variant=error]:bg-destructive/10">
         {{ partial src="sections/notice/icons/{notice_variant ?? 'info'}" /}}
-        <div class="notice__body">
+        <div class="min-w-0 flex-1 space-y-1">
             {{ if title }}
-                <p class="notice__title">{{ title }}</p>
+                <p class="font-medium">{{ title }}</p>
             {{ /if }}
             {{ if text }}
-                <div class="notice__text">{{ text }}</div>
+                <div class="[&_a]:underline [&_p+p]:mt-2">{{ text }}</div>
             {{ /if }}
         </div>
     </div>

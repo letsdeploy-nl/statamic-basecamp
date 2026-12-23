@@ -1,12 +1,12 @@
 {{ if hours:monday || hours:tuesday || hours:wednesday || hours:thursday || hours:friday || hours:saturday || hours:sunday }}
     {{ days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] }}
-    <table class="opening-hours__table{{ if list }} opening-hours__table--list{{ /if }}"{{ if highlight_today }} x-data="openingHoursToday"{{ /if }}>
-        {{ if caption }}<caption class="opening-hours__caption">{{ trans key="Opening hours" }}</caption>{{ /if }}
+    <table class="w-full"{{ if highlight_today }} x-data="openingHoursToday"{{ /if }}>
+        {{ if caption }}<caption class="text-left font-medium">{{ trans key="Opening hours" }}</caption>{{ /if }}
         {{ days }}
             {{ if hours[value] }}
-                <tr class="opening-hours__row" data-day="{{ value }}">
-                    <th scope="row" class="opening-hours__day">{{ trans :key="value | ucfirst" }}</th>
-                    <td class="opening-hours__hours">{{ hours[value] }}</td>
+                <tr class="group/row{{ if list }} border-b border-border{{ /if }} data-today:bg-muted data-today:font-semibold" data-day="{{ value }}">
+                    <th scope="row" class="text-left align-top{{ if list }} px-3 py-2.5 font-normal{{ else }} font-medium after:content-[':']{{ /if }} group-data-today/row:font-semibold">{{ trans :key="value | ucfirst" }}</th>
+                    <td class="align-top{{ if list }} px-3 py-2.5 text-right tabular-nums{{ /if }}">{{ hours[value] }}</td>
                 </tr>
             {{ /if }}
         {{ /days }}

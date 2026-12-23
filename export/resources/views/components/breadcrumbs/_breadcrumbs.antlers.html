@@ -1,14 +1,14 @@
 {{ nav:breadcrumbs }}
     {{ if total_results > 1 }}
         {{ if first }}
-            <nav class="breadcrumbs" aria-label="{{ trans key="Breadcrumb" }}">
-                <ol class="breadcrumbs__list">
+            <nav class="text-sm" aria-label="{{ trans key="Breadcrumb" }}">
+                <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
         {{ /if }}
-                    <li class="breadcrumbs__item">
+                    <li class="flex items-center gap-x-2 not-first:before:opacity-50 not-first:before:content-['/']">
                         {{ if is_current }}
-                            <span class="breadcrumbs__current" aria-current="page">{{ title }}</span>
+                            <span class="font-medium" aria-current="page">{{ title }}</span>
                         {{ else }}
-                            <a href="{{ url }}" class="breadcrumbs__link">{{ if first }}{{ trans key="Home" }}{{ else }}{{ title }}{{ /if }}</a>
+                            <a href="{{ url }}" class="opacity-70 underline-offset-4 transition-opacity hover:opacity-100 hover:underline">{{ if first }}{{ trans key="Home" }}{{ else }}{{ title }}{{ /if }}</a>
                         {{ /if }}
                     </li>
         {{ if last }}

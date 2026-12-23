@@ -1,8 +1,9 @@
 {{ if submit }}
-<button type="submit" class="button button--variant-{{ variant ?? 'primary' }}">
+<button type="submit" data-variant="{{ variant ?? 'primary' }}" class="inline-flex items-center gap-3 rounded-button px-5 py-3 font-medium no-underline transition-colors [&_svg]:h-4 [&_svg]:w-4 data-[variant=primary]:bg-button data-[variant=primary]:text-button-foreground data-[variant=primary]:hover:bg-button/80 data-[variant=primary]:active:bg-button/90 data-[variant=outline]:border data-[variant=outline]:border-current/20 data-[variant=outline]:hover:bg-current/10 data-[variant=ghost]:px-0 data-[variant=ghost]:py-0 data-[variant=ghost]:underline">
 {{ else }}
 <a
-    class="button button--variant-{{ variant ?? 'primary' }}"
+    data-variant="{{ variant ?? 'primary' }}"
+    class="inline-flex items-center gap-3 rounded-button px-5 py-3 font-medium no-underline transition-colors [&_svg]:h-4 [&_svg]:w-4 data-[variant=primary]:bg-button data-[variant=primary]:text-button-foreground data-[variant=primary]:hover:bg-button/80 data-[variant=primary]:active:bg-button/90 data-[variant=outline]:border data-[variant=outline]:border-current/20 data-[variant=outline]:hover:bg-current/10 data-[variant=ghost]:px-0 data-[variant=ghost]:py-0 data-[variant=ghost]:underline"
     href="{{ href }}"
     target="{{ target ?? '_self' }}"
 >

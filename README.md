@@ -22,7 +22,7 @@
 Basecamp is a starter kit for **Statamic 6**: a page builder, a library of Antlers components and
 the CSS to match. Install it, set your brand colors, and start building pages.
 
-It copies everything into your site. From then on the views, fieldsets, stylesheets and scripts are
+It copies everything into your site. From then on the views, fieldsets, styles and scripts are
 your own files: change or delete whatever you like. The kit itself is removed after installing: your
 site does not depend on it, and no `composer update` can change how it looks.
 
@@ -54,7 +54,7 @@ from a blank slate.
 - Statamic 6
 - Tailwind CSS 4, built with Vite
 - Node, for the Vite build. The installer adds the npm packages (`alpinejs`, `@alpinejs/collapse`,
-  `@alpinejs/focus`, `gsap`, `embla-carousel`, `embla-carousel-autoplay`) to your `package.json`
+  `@alpinejs/focus`, `embla-carousel`, `embla-carousel-autoplay`) to your `package.json`
 
 ## Installation
 
@@ -65,14 +65,14 @@ php please starter-kit:install letsdeploy/statamic-basecamp
 > Installing **overwrites** files at the same paths, including the layout, the
 > default template and the 404 page. Commit your work first.
 
-The installer asks whether you want Google reviews, requires `spatie/statamic-responsive-images` and
-`spatie/schema-org`, registers `App\Providers\BasecampServiceProvider` in `bootstrap/providers.php` and
+The installer asks whether you want Google reviews, registers `App\Providers\BasecampServiceProvider` in `bootstrap/providers.php` and
 adds the npm packages the kit needs to your `package.json`.
 
 The kit does not touch your own entry files, so wire it in yourself:
 
-1. **Import the stylesheets** in `resources/css/site.css`, after Tailwind: the theme first, then one
-   line per component.
+1. **Import the stylesheets** in `resources/css/site.css`, after Tailwind: the theme first, then the
+   five stylesheets the kit keeps. Everything else is Tailwind utilities in the views, which Tailwind
+   picks up from `resources/views` by itself.
 
    ```css
    @import "tailwindcss";
@@ -80,37 +80,10 @@ The kit does not touch your own entry files, so wire it in yourself:
    @import "./theme.css";
 
    @import "./core/bard/bard.css";
-   @import "./core/button/button.css";
    @import "./core/focus/focus.css";
    @import "./core/pattern/pattern.css";
    @import "./core/section/section.css";
-   @import "./core/section_header/section-header.css";
-   @import "./components/breadcrumbs/breadcrumbs.css";
-   @import "./components/card/card.css";
-   @import "./components/contact/contact.css";
-   @import "./components/faq_accordion/faq-accordion.css";
-   @import "./components/media_list/media-list.css";
-   @import "./components/opening_hours/opening-hours.css";
-   @import "./components/pagination/pagination.css";
-   @import "./components/social_proof/social-proof.css";
-   @import "./components/testimonial/testimonial.css";
-   @import "./shell/floating_action/floating-action.css";
-   @import "./shell/footer/footer.css";
-   @import "./shell/header/header.css";
-   @import "./shell/not_found/not-found.css";
-   @import "./sections/cards/cards.css";
    @import "./sections/form/form.css";
-   @import "./sections/hero/hero.css";
-   @import "./sections/labels/labels.css";
-   @import "./sections/location_hours/location-hours.css";
-   @import "./sections/logos/logos.css";
-   @import "./sections/notice/notice.css";
-   @import "./sections/page_header/page-header.css";
-   @import "./sections/quote/quote.css";
-   @import "./sections/panels/panels.css";
-   @import "./sections/reviews/reviews.css";
-   @import "./sections/stories/stories.css";
-   @import "./sections/testimonials/testimonials.css";
    ```
 
 2. **Register the scripts** in `resources/js/site.js`:
@@ -194,11 +167,10 @@ A section is a view, a fieldset and an entry in the page builder:
 ```
 resources/views/sections/pricing/_pricing.antlers.html
 resources/fieldsets/sections/pricing.yaml
-resources/css/sections/pricing/pricing.css
 ```
 
-Add a `pricing` set to `page_builder.yaml` that imports `sections.pricing`, and a line for the
-stylesheet to `resources/css/site.css`. The page builder picks it up by its handle.
+Add a `pricing` set to `page_builder.yaml` that imports `sections.pricing`. The page builder picks it
+up by its handle; style it with Tailwind utilities in the view.
 
 ## Collections
 
@@ -214,13 +186,11 @@ address, contact details and opening hours live on the Company global.
 
 ## How it is organised
 
-Every component has its own folder, and its stylesheet, script and docs sit at the same path in
-their own trees:
+Every component has its own folder, and its script and docs sit at the same path in their own trees:
 
 ```
 resources/
 ├── views/sections/hero/         the templates
-├── css/sections/hero/hero.css   its stylesheet
 ├── js/sections/hero/hero.js     its script, if it needs one
 ├── docs/sections/hero/README.md its documentation
 └── fieldsets/sections/hero.yaml its fields
@@ -229,8 +199,11 @@ resources/
 Components are grouped as `core` (section wrapper, buttons, rich text), `components` (cards,
 contact details, opening hours…), `shell` (header, footer) and `sections` (the page-builder blocks).
 
-Templates use BEM class names only; the styling lives in the component's stylesheet, written with
-Tailwind's `@apply` and the theme tokens.
+Styling is Tailwind utilities written in the templates, built on the theme tokens (`bg-primary`,
+`rounded-media`). Variants are a data attribute on the element (`data-variant="outline"`) styled with
+`data-[variant=outline]:…` utilities. Six stylesheets remain for what a template can't carry: the
+theme, the focus ring, the background pattern, rich text from the editor (`.rich-text`), the spacing
+between sections and the form fields Statamic renders.
 
 ## Documentation
 
@@ -246,6 +219,7 @@ places to start:
 | Footer columns | [`shell/footer`](export/resources/docs/shell/footer/README.md) |
 | Contact details, address and opening hours | [`components/contact`](export/resources/docs/components/contact/README.md) |
 | Background patterns | [`core/pattern`](export/resources/docs/core/pattern/README.md) |
+| Images, `srcset` and `sizes` | [`core/image`](export/resources/docs/core/image/README.md) |
 
 ## Updating
 
@@ -254,8 +228,8 @@ version, copy the changed files from this repository's `export/` folder into you
 result with `git diff`. Or re-run `php please starter-kit:install letsdeploy/statamic-basecamp` on a
 branch and `git checkout` the files you want to keep.
 
-Component stylesheets hold no values of their own, so they can always be replaced wholesale. For
-`theme.css`, compare your copy with the one in this repository: added lines are new tokens to copy in.
+Views and the remaining stylesheets hold no values of their own, only theme tokens, so they can
+always be replaced wholesale. For `theme.css`, compare your copy with the one in this repository: added lines are new tokens to copy in.
 
 ## Contributing
 

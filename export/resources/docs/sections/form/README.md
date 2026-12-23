@@ -17,14 +17,14 @@ Plus the shared section header and section settings.
 
 ## Files
 
-- `resources/views/sections/form/_form.antlers.html` — wraps the body in `core/section/section` with `content_width="narrow"` inside a `.form-card` card.
+- `resources/views/sections/form/_form.antlers.html` — wraps the body in `core/section/section` with `content_width="narrow"` inside a bordered card (`bg-card`, `rounded-media`).
 - `resources/views/sections/form/_fields.antlers.html` — the form itself: header (receiver + WhatsApp button), success/error alerts, field grid, honeypot, submit button.
 - `resources/fieldsets/sections/form.yaml` — the set fieldset (`import: sections.form`).
-- `resources/css/sections/form/form.css` — BEM blocks `.form-card` (the bordered card around the form) and `.form` with `__header`, `__receiver`, `__avatar`, `__receiver-name`, `__receiver-note`, `__whatsapp`, `__fields`, `__alert` (`--success`, `--error`), `__grid`, `__field` (`--width-25|33|50|66|75|100`), `__label`, `__error`, `__honeypot`, `__footer`.
+- `resources/css/sections/form/form.css` — only the form controls: `{{ field }}` renders Statamic's own field views, whose `<input>` / `<textarea>` / `<select>` carry no classes, so they are styled from their wrapper's `[data-form-field]` attribute (control surface, focus ring, placeholder, checkbox/radio accent). Everything else is Tailwind utilities in the views.
 
 ## Notes
 
-- Fields lay out on a 6-column grid on `md+`; each field's blueprint `width` maps to a `form__field--width-{width}` modifier (default `100`). Hidden fields render without a wrapper or label.
+- Fields lay out on a 6-column grid on `md+`; each field's blueprint `width` lands in `data-width` on the field wrapper (default `100`) and picks its span through `md:data-[width=…]:col-span-…` utilities. Hidden fields render without a wrapper or label.
 - On success the fields are replaced by a success message; on errors an alert appears above the fields and per-field errors below each input.
 - A hidden honeypot input uses the form's `honeypot` handle (falls back to `honeypot`). Turnstile is added per form as a `turnstile` field in the form blueprint.
 - The WhatsApp button (outline, top right of the header) shows whenever the Company global has a WhatsApp number (`company:contact:whatsapp`); the button's `{{ href }}` tag strips the number to digits for the `wa.me` link. The header hides itself (`:has`) when it has neither a receiver nor a WhatsApp number, and wraps the button under the receiver on narrow screens.

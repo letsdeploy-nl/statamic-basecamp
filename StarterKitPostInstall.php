@@ -11,7 +11,6 @@ class StarterKitPostInstall
         'alpinejs' => '^3.14',
         'embla-carousel' => '^8.6',
         'embla-carousel-autoplay' => '^8.6',
-        'gsap' => '^3.12',
     ];
 
     public function handle($console): void

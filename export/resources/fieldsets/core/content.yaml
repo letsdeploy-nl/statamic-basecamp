@@ -49,14 +49,13 @@ fields:
                     instructions: Optional thumbnail shown before a hosted video plays.
             image:
               display: Image
-              instructions: A responsive image with an optional caption.
+              instructions: An image with an optional caption.
               fields:
                 - handle: image
                   field:
                     container: assets
-                    use_breakpoints: false
-                    allow_ratio: false
-                    type: responsive
+                    type: assets
+                    max_files: 1
                     display: Image
                 - handle: caption
                   field:

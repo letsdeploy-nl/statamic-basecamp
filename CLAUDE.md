@@ -21,11 +21,9 @@ kit** (`starter-kit.yaml`, not `updatable`: the package is removed from the site
   the Reviews section reads. **The kit is the website, not its content types**: it ships no other
   collections. Articles, locations, team, testimonials and vacancies were all removed — a site that
   needs one builds it itself, on the same field names the components read (see Card contract below).
-  Don't re-add them. The two composer
-  packages the components need (`spatie/statamic-responsive-images`, `spatie/schema-org`) are the kit's
-  top-level `dependencies`, so they land in the site's own `composer.json`. A demo home page, default footer columns and nav trees ship too. The site's own entries
+  Don't re-add them. The kit has **no composer dependencies** (`starter-kit.yaml` has no top-level `dependencies`). A demo home page, default footer columns and nav trees ship too. The site's own entries
   (`resources/css/site.css`, `resources/js/site.js`) are **not** shipped — the README gives the lines
-  a site adds to them (one `@import` per stylesheet, theme first; the component imports and `Alpine.data` calls). Don't ship them again.
+  a site adds to them (the `@import`s for the theme and the kit's few stylesheets, theme first; the component imports and `Alpine.data` calls). Don't ship them again.
 - **The PHP ships as site files too**: `app/Tags/JsonLd.php` and `app/Tags/Href.php` (Statamic
   auto-registers `app/Tags`), `app/Providers/BasecampServiceProvider.php` (the `has_reviews` cascade
   variable) and `lang/nl.json` (front-end and CP translations). `StarterKitPostInstall.php` does the two
@@ -38,10 +36,11 @@ kit** (`starter-kit.yaml`, not `updatable`: the package is removed from the site
   view `_{name}.antlers.html`, other helper partials at the root, and partials dispatched by name
   in a named subfolder — `variants/` (hero, card, logos, reviews), `sets/` (bard), `columns/`
   (footer), `nav/` (header). Only views live here.
-- **CSS, JS and docs mirror that tree, the Statamic way:** **one** `resources/css/{group}/{name}/{kebab-name}.css`,
-  at most one `resources/js/{group}/{name}/{kebab-name}.js`, and the component's
+- **Styling is inline Tailwind in the views; JS and docs mirror that tree, the Statamic way:** at most one
+  `resources/js/{group}/{name}/{kebab-name}.js`, and the component's
   `resources/docs/{group}/{name}/README.md` (folder names stay snake_case, matching the views
-  folder). CSS/JS-only components (`core/focus`, `core/pattern`,
+  folder). Only five component stylesheets exist, at the same mirrored path (`resources/css/{group}/{name}/{kebab-name}.css`):
+  `core/bard`, `core/focus`, `core/pattern`, `core/section` and `sections/form` (see Styling). CSS/JS-only components (`core/focus`, `core/pattern`,
   `components/review_clamp`) have no views folder. Every token is in `resources/css/theme.css` (docs: `resources/docs/theme/README.md`). The
   background-pattern SVGs sit beside their stylesheet in `resources/css/core/pattern/patterns/`.
 - **Fieldsets stay the Statamic way**, in `resources/fieldsets/{group}/{name}.yaml`, imported
@@ -58,7 +57,7 @@ kit** (`starter-kit.yaml`, not `updatable`: the package is removed from the site
 ## Commands
 
 ```bash
-composer install                 # PHP deps (Statamic 6, spatie/statamic-responsive-images, spatie/schema-org)
+composer install                 # PHP deps (Statamic 6)
 
 vendor/bin/phpunit               # run tests (Orchestra Testbench + Statamic AddonTestCase)
 vendor/bin/phpunit --filter test_faq       # run a single test
@@ -72,9 +71,9 @@ statamic new acme letsdeploy/statamic-basecamp                # new site
 php please starter-kit:install letsdeploy/statamic-basecamp   # existing site (overwrites every exported file)
 ```
 
-- The package has **no JS/CSS build step**. Component CSS ships raw (`@apply`) and is compiled by the
-  host's Tailwind v4/Vite. There are **no kit entry files**: the site's own `site.css` imports
-  `tailwindcss`, then `./theme.css`, then every component stylesheet, and its `site.js` imports the
+- The package has **no JS/CSS build step**. The views' utilities and the few stylesheets (raw `@apply`) are compiled by the
+  host's Tailwind v4/Vite, which scans `resources/views` by itself. There are **no kit entry files**: the site's own `site.css` imports
+  `tailwindcss`, then `./theme.css`, then the five kit stylesheets, and its `site.js` imports the
   component scripts, calls `Alpine.plugin(collapse)` / `Alpine.plugin(focus)` and `Alpine.data(…)` for
   each factory, then `Alpine.start()`. **Both lists live in the README's Installation section and are
   hand-maintained** — add/remove a line there when you add/remove a component file. An earlier
@@ -106,7 +105,7 @@ starter-kit.yaml               # export_paths, dependencies, the reviews module
 StarterKitPostInstall.php      # registers the provider, adds the npm packages to the site's package.json
 export/                        # everything a site gets, at its site path:
   resources/views/{group}/{name}/  # one folder per component; group = core|components|shell|sections
-  resources/css/{group}/{name}/    # its stylesheet (mirrors views/)
+  resources/css/{group}/{name}/    # the five stylesheets that can't be inline (bard, focus, pattern, section, form)
   resources/css/theme.css        # every token, one @theme block — the site's brand
   resources/js/{group}/{name}/     # its script, if any
   resources/docs/{group}/{name}/README.md  # its docs (Usage / Fields / Files / Notes / Uses)
@@ -204,19 +203,19 @@ field; `content` and `form` pass `narrow`. Full-bleed sections like `hero` opt o
 
 **Vertical spacing is rules-only — never a field.** The CSS uses a "space-before" model: each section owns
 only the gap *above* it, so a colored last band sits flush against the footer for free. The one
-exception is `.section--variant-default:last-child`, which gets a bottom margin: the footer lives
+exception is `[data-section='default']:last-child`, which gets a bottom margin: the footer lives
 outside `<main>` in the layout, so no sibling rule can put a gap above it. The
-gap is derived in `resources/css/core/section/section.css` from the block's variant and its preceding sibling — plain
+gap is derived in `resources/css/core/section/section.css` from the block's `data-section` attribute (`default` | `primary` | `secondary` on the section wrapper, `header` on the hero and page-header roots) and its preceding sibling — plain
 sections always keep a gap; colored bands (`primary`/`secondary`) keep interior padding plus an outer gap,
-**except** they hug the page top or a header (`.hero`/`.page-header`) directly above them. Two bands in a row never show page background between them (the second drops `mt`); bands of the same variant join into one surface (the second also drops `pt`). This relies on
-all `<section>`s being flat siblings in the builder loop.
+**except** they hug the page top or a header (`[data-section='header']`) directly above them. Two bands in a row never show page background between them (the second drops `mt`); bands of the same variant join into one surface (the second also drops `pt`). This relies on
+all `<section>`s being flat siblings in the builder loop. `section.css` is unlayered on purpose, so its margins and paddings beat any utility: never put `mt-*`/`pt-*`/`pb-*` on an element that carries `data-section`. The wrapper clips horizontal overflow when it contains a `data-bleed` element (the stories and reviews carousels).
 
 ### Background patterns
 
 Its own core component, `core/pattern`, **mixed into** the block that offers it (not a wrapper). The
 `core.pattern` fieldset is a `pattern` button group (`none` (default) | `mountain`; empty from older content
 also = none), imported inside `core.section_settings` (→ `settings:pattern`) and top-level in
-`sections.page_header` (→ `pattern`). A chosen value adds `pattern pattern--{v}` to the block's root
+`sections.page_header` (→ `pattern`). A chosen value adds the classes `pattern pattern--{v}` (the kit's only class hooks besides `.rich-text`) to the block's root
 element (**only emitted when a pattern is chosen**; templates guard `!= 'none'`, the button group's default — and `.pattern` without a modifier would paint a solid
 tint). `.pattern` is `relative isolate` and paints `::before` as a CSS **mask** filled with
 `currentColor` at `z-index: -1`, so it tracks the block's foreground + dark mode with no variant rules.
@@ -243,23 +242,48 @@ and section-header text renders through the bard loop — which is why the bard 
 ### Section header + Bard set rendering
 
 - The section header is one file, `core/section_header/_section_header.antlers.html`; its `variant`
-  (`left` | `narrow` | `split`) only sets the `section-header--variant-{v}` modifier.
+  (`left` | `narrow` | `split`) is its root's `data-variant`; the children style themselves with `group-data-[variant=…]/section-header:` utilities.
 - Bard fields declare custom **sets** (buttons, icon_list, opening_hours, video, image, faq, badges,
   plus default text). `core/bard/_bard.antlers.html` loops and dispatches `{{ partial src="core/bard/sets/{type}" }}`
   → `core/bard/sets/_{type}.antlers.html`, so **every bard set view lives in `core/bard/sets/`** — the reason the whole
-  kit (content fieldset, figure/video markup, rich-text/video/figure CSS) is one core component. Sets
+  kit (content fieldset, figure/video markup, the rich-text CSS) is one core component. Sets
   that render another component (`_faq`, `_badges`, `_opening_hours`, `_buttons`) delegate to it,
   hence bard uses them.
 
-### Styling: BEM + Tailwind `@apply` (see `resources/docs/theme/README.md` for the full token contract)
+### Styling: inline Tailwind (see `resources/docs/theme/README.md` for the full token contract)
 
-- **One stylesheet per component**, named after it in kebab-case (`section-header.css`), holding all
-  its BEM blocks — base block first, then variants. The `--variant-{v}` modifier mirrors the
-  fieldset YAML key 1:1, and the default modifier is always emitted (no implicit state). Spacing is
-  *not* a modifier. **Order-independent across files:** no rule may rely on another component's
-  stylesheet loading first.
-- Templates carry **only BEM classes — no inline Tailwind**. Exception: the `layout.antlers.html`
-  stub is host scaffolding — its skip link uses `sr-only focus:not-sr-only` utilities.
+- **Templates carry Tailwind utilities directly — no BEM, no per-component stylesheet.** The kit was
+  BEM + `@apply` (one stylesheet per component, templates with BEM classes only) until it was
+  converted; don't re-propose that, and don't add a stylesheet for something a template can carry.
+- **Variants are data attributes.** A field-driven variant is `data-variant="{{ x ?? 'default' }}"` on
+  the element (the value mirrors the fieldset YAML key 1:1, the default is always emitted) styled with
+  `data-[variant=x]:…`; descendants use a named group (`group/card` on the root,
+  `group-data-[variant=x]/card:…` on the child). A variant with its own partial file just carries its
+  final classes. Booleans are `{{ if x }} full-class-names{{ /if }}` in the class attribute, or a bare
+  data attribute (`data-grayscale`). **Never build a utility name by interpolation** (`bg-{{ x }}`):
+  Tailwind only sees complete class names in the source.
+- **State is data attributes too.** Alpine binds `:data-open="isOpen"` (styled `data-open:…`) or toggles
+  whole utilities in `:class`; scripts set `dataset` values (`data-today`, `data-active`, `data-rotating`)
+  and select on `data-*` hooks (`data-mobile-menu-item`, `data-slot-track`) — never on classes.
+- **No conflicting utilities on one element.** Two utilities for the same property only resolve
+  predictably when one is variant-prefixed and the other plain (the prefixed one wins); otherwise make
+  the conditions mutually exclusive or emit only the winner. A parent never restyles a child component
+  by class — it uses an element variant on itself (`[&_a]:justify-center`, `[&>ul]:flex-row`).
+- **What stays a stylesheet, and only this** (the README's `site.css` list): `theme.css`;
+  `core/focus/focus.css` (the global focus ring); `core/pattern/pattern.css` (the mask and the relative
+  SVG url); `core/bard/bard.css` (`.rich-text` rules for editor HTML, which carries no classes — in
+  `@layer components`, so a utility on a classed child wins); `core/section/section.css` (the
+  sibling-spacing rules, unlayered); `sections/form/form.css` (the inputs Statamic's `{{ field }}`
+  renders, keyed on `[data-form-field]`). Unlayered rules beat every utility — hence
+  `focus-visible:outline-none!` on the card link. **Each stays order-independent.**
+- **Motion is CSS, no animation library.** State changes are `transition-*` utilities on a data or aria
+  variant (the mobile menu: `data-open`, `data-covered`, `data-active`, `group-aria-expanded`), each with
+  `motion-reduce:transition-none`; the one scripted animation (the logo slots) uses the Web Animations
+  API (`element.animate()`). GSAP was dropped for this (it was ~45% of the bundle); don't re-add it or
+  another animation package. Style, media and container
+  queries are arbitrary variants (`[@container_style(--header-scheme:dark)]:hidden`, `motion-safe:…`).
+- The `layout.antlers.html` stub carries the sticky-footer column on `<body>` (`flex min-h-dvh flex-col`;
+  the footer is `mt-auto`) and the skip link's `sr-only focus:not-sr-only`.
 - **Design tokens: one file, one `@theme` block.** `resources/css/theme.css` (shipped, site-owned, imported
   first in the site's `site.css`; re-installing overwrites it, updates are merged by diffing it against the kit repo's
   copy) declares **every token directly as a Tailwind theme variable** — `--color-primary`, `--color-footer`,
@@ -270,10 +294,10 @@ and section-header text renders through the bard loop — which is why the bard 
   Components, Typography, Layout and shape, Motion. Outside `@theme`, one plain `:root` rule holds
   `color-scheme: light dark` and `--header-scheme`/`--footer-scheme` (read by a style query, not a utility,
   and flipped in an `@media (prefers-color-scheme: dark)` rule — `@theme` can't hold a media query).
-  **No other stylesheet declares a value** — a site must be able to replace any component stylesheet with
-  upstream's; a new token goes in `theme.css` under its heading. Component CSS may *re-point* a token on a
-  surface (`--color-ring: var(--color-ring-on-surface)` on the primary band, footer, hero overlay,
-  cover card bodies) but never set a literal. Keyframes live with their one user (`logos.css`).
+  **No other stylesheet and no view declares a value** — a site must be able to replace any view or stylesheet with
+  upstream's; a new token goes in `theme.css` under its heading. A view may *re-point* a token on a
+  surface (`[--color-ring:var(--color-ring-on-surface)]` on the primary band, footer, hero overlay,
+  cover card bodies) but never set a literal colour. The marquee keyframes live in `theme.css`, inside `@theme` beside their `--animate-*` tokens.
   Tailwind drops tokens nothing uses. **Multisite**: the layout's `<html data-site="{{ site:handle }}">`;
   a site's extra brands are `[data-site="x"] {…}` blocks at the end of `theme.css`. Colors use
   **surface + `*-foreground` pairing**: `background`/`foreground`, `card`, `popover`, `primary`,
@@ -281,7 +305,7 @@ and section-header text renders through the bard loop — which is why the bard 
   (+ `ring-on-surface`), `link`, `destructive`, `success`, `warning`, `info`, `rating`, `verified`, `whatsapp`.
   Convention: **`accent`** = light brand tint, **`muted`** = neutral hover/subtle surface + dim text,
   **`button`** = the primary-button fill (separate from `primary`; ships green), **`footer`** (defaults to
-  `primary`), **`header`** (defaults to `background`), **`page-header`** (defaults to `accent`),
+  `background`), **`header`** (defaults to `background`), **`page-header`** (defaults to `accent`),
   **`overlay`** = the dark layer over images (hero overlay, the cover card scrim; strengths stay per
   component). Repeated light values are references (`--color-card: var(--color-background)`), and colors
   that differ in dark mode are one `light-dark(<light>, <dark>)` value each. Widths are
@@ -289,7 +313,7 @@ and section-header text renders through the bard loop — which is why the bard 
   side padding `--spacing-gutter` (`px-gutter`) and the header bar height `--spacing-header` /
   `--spacing-header-md` (`h-header`, `top-header-md`); every title uses `--font-weight-heading`
   (`font-heading`);
-  breakpoints are Tailwind's defaults. New component CSS must `@apply` semantic utilities — never raw
+  breakpoints are Tailwind's defaults. New markup uses semantic utilities — never raw
   palette colors, never `black`/`white`.
   **Dark mode is pure CSS, OS-driven, no toggle** (deliberate — don't add a `.dark` class or JS):
   `color-scheme: light dark` + `light-dark()` colors; keyword tokens (`--*-scheme`) and
@@ -318,9 +342,9 @@ and section-header text renders through the bard loop — which is why the bard 
   max_depth 2 matching what the partials render) are content — the CP needs those files to exist;
   a blueprint alone doesn't make a global or nav appear. Trees are written by the CP on first save.
 - **Header actions.** The `header` global holds an `actions` replicator of `button` sets.
-  `shell/header/_header` renders it in `.header__actions` (desktop, `lg+`) and `shell/header/_sidenav`
-  repeats it as the last `<li>` of the mobile menu (`mt-auto`-pinned; carries `mobile-menu-item` so
-  it joins the GSAP stagger, and `@click="toggleMenu()"`). Both dispatch `core/{type}/{type}` →
+  `shell/header/_header` renders it in the header's actions row (desktop, `lg+`) and `shell/header/_sidenav`
+  repeats it as the last `<li>` of the mobile menu (`mt-auto`-pinned; carries `data-mobile-menu-item` so
+  it joins the stagger, and `@click="toggleMenu()"`). Both dispatch `core/{type}/{type}` →
   `core/button/_button`, whose href comes from `{{ href }}`. The `core.button` and `core.link` fieldsets
   share one `link_type` vocabulary: `entry`, `url`, `tel`, `email`, `whatsapp`. One file: `submit="true"` swaps the `<a>`
   for a `<button type="submit">`. It takes **no `title` param**: it is always a pair and renders just
@@ -330,7 +354,7 @@ and section-header text renders through the bard loop — which is why the bard 
 - **Composable footer.** Driven by the `footer` global's `columns` replicator; `shell/footer/_footer`
   dispatches each set to `shell/footer/columns/_{type}.antlers.html`. Column sets: `about`, `contact` (the Company address, contact,
   hours, socials and `components/contact/_business_ids`), `opening_hours` (the Company hours; no output when no day is filled), `nav` (one column per top-level nav item; picker falls back `menu:handle ?? menu ?? 'footer_nav'`).
-  `.footer__grid` uses `repeat(auto-fit, minmax(11rem,1fr))` at `lg`. **Toggle gotcha:** never
+  The footer grid uses `repeat(auto-fit, minmax(11rem,1fr))` at `lg`. **Toggle gotcha:** never
   `{{ if show_x ?? true }}` — `??` is non-strict, a saved `false` falls through; defaults live in
   the blueprint (`default: true`) and templates read the toggle plainly. The footer renders
   `shell/floating_action/_floating_action` once — hence the footer uses `floating_action`.
@@ -369,8 +393,8 @@ and section-header text renders through the bard loop — which is why the bard 
   presence-driven and takes optional `caption`, `list` and `highlight_today` params.
 - **Media list.** `asset_with_contact` and `asset_with_links` are the same layout — an image beside a
   list of linked rows — so both render through `components/media_list` (`_media_list` as a pair, one
-  `_item` per row with `label`, optional `meta` and its href from `{{ href }}`). Neither section has a
-  stylesheet of its own.
+  `_item` per row with `label`, optional `meta` and its href from `{{ href }}`). Neither section has
+  layout markup of its own.
 - **Card contract (how a site adds its own collection).** `components/card` reads `title`, `content`
   or `excerpt`, `featured_image`, `icon`, `date`, `url` and `card_meta` from the entry. A site-built
   collection (team, vacancies, treatments…) that uses those handles is listed by the `cards` set with
@@ -378,10 +402,9 @@ and section-header text renders through the bard loop — which is why the bard 
 - **Cards are the listing for any collection.** There is no articles feature and no listing section
   per content type: the `cards` set lists whatever collection a site builds (`cards_variant`
   `default`|`cover`, `cards_paginate` collection-only; `cards_limit` becomes per-page). **Cover cards**:
-  `card--variant-cover` fills a 4/5 frame, title on a fixed black scrim; `components/card/_card`
+  the cover variant fills a 4/5 frame, title on a fixed black scrim; `components/card/_card`
   normalizes the variant once and dispatches `components/card/variants/{variant}` (one file per variant
-  — never branch variants inside one template). The card `<img>` reads
-  `{{ featured_image:src ?? featured_image }}`, so both an assets field and a `responsive` field work.
+  — never branch variants inside one template). The card image is a plain `assets` field (`featured_image`) rendered through `core/image/image`.
   Excerpts run `content | bard_text | strip_tags` — `bard_text` receives the *augmented* array, hence
   `strip_tags` after it; bare `strip_tags` on bard-with-sets TypeErrors. **Pagination**:
   `paginate="true"` changes the collection tag's shape (entries nest in `{{ entries }}`), so
@@ -389,28 +412,34 @@ and section-header text renders through the bard loop — which is why the bard 
   *inside* the tag pair.
 - Interactivity uses **Alpine.js** plus its **`@alpinejs/collapse`** (FAQ `x-collapse`) and **`@alpinejs/focus`**
   (`x-trap` on the open mobile menu) plugins — the site's `site.js` calls `Alpine.plugin(…)` for both, which doesn't break the
-  never-import-`alpinejs` rule; the header additionally uses **GSAP** (sidenav stagger), the stories section
-  **Embla Carousel** and the reviews `carousel` variant Embla plus **`embla-carousel-autoplay`** — all host-bundle deps. Images use **spatie/statamic-responsive-images** (`type: responsive`,
-  `{{ responsive:image }}`), one of the kit's `dependencies`.
-- **JSON-LD is built in PHP, never inlined in Antlers.** `app/Tags/JsonLd.php` (spatie/schema-org
-  fluent builders) reads everything from the cascade via `$this->context`, so call sites take no
+  never-import-`alpinejs` rule; the stories section uses
+  **Embla Carousel** and the reviews `carousel` variant Embla plus **`embla-carousel-autoplay`** — all host-bundle deps. 
+- **Images go through one partial, `core/image/image`** — an `<img>` with a WebP `srcset` built by
+  Statamic's own `glide` tag (params `:image`, `class`, `sizes`, optional `alt`, `loading`, `ratio`;
+  see `resources/docs/core/image/README.md`). Image fields are plain `assets` fields (`max_files: 1`),
+  read as `image:url` / `image:focus_css`. Each call site hand-writes `sizes` from its layout —
+  update it when a grid changes. `spatie/statamic-responsive-images` (its `responsive` fieldtype,
+  `{{ responsive:image }}`, `image:src:…`) was dropped: editors never used ratio/fit/breakpoints and
+  the placeholder was always off. Don't re-add it.
+- **JSON-LD is built in PHP, never inlined in Antlers.** `app/Tags/JsonLd.php` (plain
+  arrays, no schema library — `spatie/schema-org` was dropped; don't re-add it) reads everything from the cascade via `$this->context`, so call sites take no
   params: `{{ push:json_ld }}{{ json_ld:faq }}{{ /push:json_ld }}` (the one schema the kit ships;
   renders nothing when the questions grid is empty). The layout stub renders `{{ stack:json_ld }}`
   in its `<head>`. Optional properties are omitted (not `null`), Bard text goes through
-  `Modify::value(...)->bardText()->stripTags()->decode()`, and spatie's `toScript()` encodes with
-  `JSON_HEX_TAG`/`JSON_UNESCAPED_SLASHES`. New schema types belong here — but only content-shaped
+  `Modify::value(...)->bardText()->stripTags()->decode()`, and the tag's `script()` helper encodes with
+  `JSON_HEX_TAG`/`JSON_UNESCAPED_SLASHES`/`JSON_UNESCAPED_UNICODE` (`JSON_HEX_TAG` stops a `</script>` in a value closing the element). New schema types belong here — but only content-shaped
   ones; site-shaped schemas (BreadcrumbList) stay the host/SEO Pro's concern.
 
 ## Adding a page-builder section
 
 1. Create `resources/views/sections/{handle}/` (snake_case) with `_{handle}.antlers.html` (wrap the body in
    `core/section/section` unless full-bleed like `hero`), `resources/fieldsets/sections/{handle}.yaml` (importing
-   `core.section_header` / `core.section_settings` as appropriate) and
-   `resources/css/sections/{handle}/{kebab-handle}.css` named after its BEM block (plus
-   `resources/js/sections/{handle}/{kebab-handle}.js` if it needs Alpine data).
+   `core.section_header` / `core.section_settings` as appropriate), styled with inline utilities (plus
+   `resources/js/sections/{handle}/{kebab-handle}.js` if it needs Alpine data). A full-bleed section puts
+   `data-section="default|primary|secondary|header"` on its root to join the spacing rules.
 2. Add its stanza (`display`, `icon`, `instructions`, `import: sections.{handle}`) to the fitting
-   group in `resources/fieldsets/page_builder.yaml`, and its CSS/JS lines to the `site.css` / `site.js` blocks in the root `README.md`.
-3. Drive every modifier class from a fieldset key; keep the CSS order-independent; write copy as
+   group in `resources/fieldsets/page_builder.yaml`, and its JS lines to the `site.js` block in the root `README.md`.
+3. Drive every variant from a fieldset key through a data attribute; write copy as
    `{{ trans }}` keys and links as `{{ href }}`.
 4. Write its `resources/docs/sections/{handle}/README.md` (what it is, Usage, Fields, Files, Notes, Uses) — no inline comments.
 5. Add its Dutch strings to `lang/nl.json`, then install the kit into a fresh site and check it renders (see Commands).
@@ -431,8 +460,8 @@ and section-header text renders through the bard loop — which is why the bard 
   style writes them). Keep it when hand-editing so site diffs against upstream stay quiet.
 
 - **No icon files, no icon set.** The kit ships no `resources/svg`. Every icon a template renders is
-  inline `<svg … aria-hidden="true" viewBox="0 0 640 640">` markup carrying the
-  component's BEM class; the drawings are the few Font Awesome icons the templates need (see
+  inline `<svg … aria-hidden="true" viewBox="0 0 640 640">` markup sized with
+  a utility; the drawings are the few Font Awesome icons the templates need (see
   `resources/docs/icons/README.md`). Icon *fields* use Statamic's built-in set (no `set:` key). The kit
   once shipped the full Font Awesome set, which breaks their terms; it was purged from the git
   history. Never bring back an icon folder or ship an icon set as files — a site with its own licence adds its icons in its own repo.

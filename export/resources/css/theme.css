@@ -68,8 +68,8 @@
     --color-page-header: var(--color-accent);
     --color-page-header-foreground: var(--color-accent-foreground);
 
-    --color-footer: light-dark(var(--color-primary), var(--color-background));
-    --color-footer-foreground: light-dark(var(--color-primary-foreground), var(--color-foreground));
+    --color-footer: var(--color-background);
+    --color-footer-foreground: var(--color-foreground);
     --footer-logo-height: var(--header-logo-height, 2rem);
 
     --color-whatsapp: oklch(0.761 0.201 149.7);
@@ -116,6 +116,18 @@
 
     --animate-marquee: marquee 45s linear infinite;
     --animate-marquee-reverse: marquee-reverse 45s linear infinite;
+
+    @keyframes marquee {
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    @keyframes marquee-reverse {
+        to {
+            transform: translateX(50%);
+        }
+    }
 }
 
 /* Color scheme and logo variants */

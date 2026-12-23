@@ -1,8 +1,8 @@
 {{ partial src="core/section/section" }}
-    <div class="labels">
+    <div class="flex flex-wrap items-center justify-center gap-6">
         {{ labels }}
-            <a class="labels__item" href="{{ href }}" title="{{ label }}" target="{{ href:target }}" rel="noopener">
-                <img class="labels__image" src="{{ image }}" alt="{{ label }}" loading="lazy" />
+            <a class="no-underline" href="{{ href }}" title="{{ label }}" target="{{ href:target }}" rel="noopener">
+                <img class="h-20 object-contain md:h-24" src="{{ image }}" alt="{{ label }}" loading="lazy" />
             </a>
         {{ /labels }}
     </div>

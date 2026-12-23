@@ -15,7 +15,7 @@ It ships in the page builder as the `quote` set (group Content); remove that sta
 ## Files
 
 - `resources/views/sections/quote/_quote.antlers.html` — wraps the body in `core/section/section` with `content_width="narrow"`; a `<figure>` holding a `<blockquote>` and, when `cite` is filled, a `<figcaption>`.
-- `resources/css/sections/quote/quote.css` — BEM block `.quote` with `__text` and `__cite`; no modifiers.
+- No stylesheet: the view carries its Tailwind utilities.
 - `resources/fieldsets/sections/quote.yaml` — the set fieldset (`import: sections.quote`).
 
 ## Notes

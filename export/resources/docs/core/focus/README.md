@@ -13,8 +13,8 @@ Imported in the site's `resources/css/site.css`; nothing to render.
 ## Notes
 
 - It is the one source of truth for the focus ring on interactive elements. Using `:focus-visible` means the ring shows for keyboard and assistive-tech users but not on a mouse click.
-- Retune it site-wide with the `--color-ring` token in `resources/css/theme.css`. On coloured surfaces (the `primary` section band, the footer, the hero overlay, cover cards) the brand ring would vanish, so those blocks set `--color-ring: var(--color-ring-on-surface)` — `currentColor` by default, the surface's own text colour, which always contrasts.
-- Form fields keep their own ring (see `resources/css/sections/form/form.css`), drawn in the same `ring` token.
+- Retune it site-wide with the `--color-ring` token in `resources/css/theme.css`. On coloured surfaces (the `primary` section band, the footer, the hero overlay, cover cards) the brand ring would vanish, so those blocks set `[--color-ring:var(--color-ring-on-surface)]` — `currentColor` by default, the surface's own text colour, which always contrasts.
+- Form fields keep their own ring (see the `form` section), drawn in the same `ring` token.
 - In modern browsers the outline follows the element's border radius, so rounded controls get a rounded ring.
 
 ## Uses

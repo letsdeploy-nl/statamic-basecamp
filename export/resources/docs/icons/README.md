@@ -4,10 +4,10 @@ The kit ships **no icon files**. There is no `resources/svg` folder and no icon 
 
 ## Usage
 
-Every icon a template needs is written inline, as plain svg markup with the component's BEM class:
+Every icon a template needs is written inline, as plain svg markup sized with a utility:
 
 ```html
-<svg class="card__cta-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="…"/></svg>
+<svg class="w-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="…"/></svg>
 ```
 
 Icon fields in the control panel (button prefix/suffix icon, card icon, icon list, navigation item, floating action) use Statamic's built-in icon set — no `set:` key in the fieldset — so editors pick from the icons that ship with Statamic itself.

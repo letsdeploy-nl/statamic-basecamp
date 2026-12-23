@@ -1,12 +1,12 @@
 {{ nav_handle = menu:handle ?? menu ?? 'footer_nav' }}
 {{ nav :handle="nav_handle" }}
-    <div class="footer__col footer__col--nav">
-        <p class="footer__heading">{{ title }}</p>
+    <div class="space-y-3">
+        <p class="font-medium">{{ title }}</p>
         {{ children }}
             {{ if url }}
-                <a href="{{ url }}" class="footer__nav-link">{{ title }}</a>
+                <a href="{{ url }}" class="block w-fit hover:underline">{{ title }}</a>
             {{ else }}
-                <p class="footer__nav-link">{{ title }}</p>
+                <p class="block w-fit hover:underline">{{ title }}</p>
             {{ /if }}
         {{ /children }}
     </div>

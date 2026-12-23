@@ -10,9 +10,8 @@ fields:
         - handle: image
           field:
             container: assets
-            use_breakpoints: false
-            allow_ratio: false
-            type: responsive
+            type: assets
+            max_files: 1
             display: Image
         - handle: image_position
           field:

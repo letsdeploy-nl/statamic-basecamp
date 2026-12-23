@@ -1,14 +1,14 @@
 {{ push:json_ld }}{{ json_ld:faq }}{{ /push:json_ld }}
-<div class="faq">
+<div class="divide-y divide-border">
     {{ questions }}
-        <div x-data="{ open: false }" x-id="['faq-panel']" class="faq__item">
-            <button type="button" @click="open = !open" :aria-expanded="open" :aria-controls="$id('faq-panel')" class="faq__toggle">
-                <span class="faq__title">{{ title }}</span>
-                <span class="faq__icon" :class="{ 'faq__icon--open': open }" aria-hidden="true">
-                    <svg class="faq__icon-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M297.4 438.6C309.9 451.1 330.2 451.1 342.7 438.6L502.7 278.6C515.2 266.1 515.2 245.8 502.7 233.3C490.2 220.8 469.9 220.8 457.4 233.3L320 370.7L182.6 233.4C170.1 220.9 149.8 220.9 137.3 233.4C124.8 245.9 124.8 266.2 137.3 278.7L297.3 438.7z"/></svg>
+        <div x-data="{ open: false }" x-id="['faq-panel']" class="py-4">
+            <button type="button" @click="open = !open" :aria-expanded="open" :aria-controls="$id('faq-panel')" class="flex w-full items-center justify-between gap-4 text-left">
+                <span class="text-lg font-medium">{{ title }}</span>
+                <span class="shrink-0 transition-transform duration-300" :class="{ 'rotate-180': open }" aria-hidden="true">
+                    <svg class="h-5 w-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M297.4 438.6C309.9 451.1 330.2 451.1 342.7 438.6L502.7 278.6C515.2 266.1 515.2 245.8 502.7 233.3C490.2 220.8 469.9 220.8 457.4 233.3L320 370.7L182.6 233.4C170.1 220.9 149.8 220.9 137.3 233.4C124.8 245.9 124.8 266.2 137.3 278.7L297.3 438.7z"/></svg>
                 </span>
             </button>
-            <div x-show="open" x-collapse :id="$id('faq-panel')" class="faq__panel rich-text">
+            <div x-show="open" x-collapse :id="$id('faq-panel')" class="rich-text pt-3">
                 {{ content }}
             </div>
         </div>

@@ -1,16 +1,16 @@
 {{ partial src="core/section/section" }}
-    <div class="location-hours{{ if image }} location-hours--with-image{{ /if }}">
-        <div class="location-hours__card">
-            <div class="location-hours__details">
-                <h3 class="location-hours__name">{{ site:name }}</h3>
+    <div class="grid grid-cols-1 gap-6{{ if image }} md:grid-cols-2{{ /if }}">
+        <div class="flex flex-col gap-5 rounded-media border border-border bg-card p-5 text-card-foreground md:p-8">
+            <div class="flex flex-col gap-1 [&>ul]:mt-2 [&>ul]:flex-row [&>ul]:flex-wrap [&>ul]:gap-3">
+                <h3 class="text-h3 font-heading">{{ site:name }}</h3>
                 {{ partial src="components/contact/address" :source="company:address" /}}
                 {{ partial src="components/contact/contact" :source="company:contact" /}}
             </div>
             {{ partial src="components/opening_hours/table" :hours="company:opening_hours" list="true" highlight_today="true" /}}
         </div>
         {{ if image }}
-            <div class="location-hours__media">
-                {{ responsive :src="image" glide:fit="crop_focal" loading="lazy" class="location-hours__image" :alt="image:alt ?? site:name" }}
+            <div class="relative aspect-4/3 overflow-hidden rounded-media md:aspect-auto">
+                {{ partial src="core/image/image" :image="image" class="absolute inset-0 size-full object-cover" :alt="image:alt ?? site:name" sizes="(min-width: 1200px) 600px, (min-width: 768px) 50vw, 100vw" /}}
             </div>
         {{ /if }}
     </div>

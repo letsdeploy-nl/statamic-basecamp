@@ -1,110 +1,15 @@
-.form {
-    @apply w-full space-y-3 p-6 text-left;
-}
-
-.form__header {
-    @apply -mx-6 flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 pb-4;
-}
-
-.form__header:not(:has(*)) {
-    @apply hidden;
-}
-
-.form__receiver {
-    @apply flex items-center gap-3;
-}
-
-.form__avatar {
-    @apply h-16 w-16 shrink-0;
-}
-
-.form__avatar picture {
-    @apply block h-full w-full;
-}
-
-.form__avatar-image {
-    @apply block h-full w-full rounded-full object-cover;
-}
-
-.form__receiver-name {
-    @apply font-medium;
-}
-
-.form__receiver-note {
-    @apply text-sm text-muted-foreground;
-}
-
-.form__whatsapp {
-    @apply ml-auto;
-}
-
-.form__fields {
-    @apply space-y-3;
-}
-
-.form__alert {
-    @apply flex items-center gap-2 rounded-control border p-3;
-}
-
-.form__alert--success {
-    @apply border-success bg-success/10 text-success;
-}
-
-.form__alert--error {
-    @apply border-destructive bg-destructive/10 text-destructive;
-}
-
-.form__alert-icon {
-    @apply h-6;
-}
-
-.form__grid {
-    @apply grid grid-cols-6 gap-3;
-}
-
-.form__field {
-    @apply col-span-6 flex flex-col gap-1;
-}
-
-.form__field--width-25 { @apply md:col-span-1; }
-.form__field--width-33 { @apply md:col-span-2; }
-.form__field--width-50 { @apply md:col-span-3; }
-.form__field--width-66 { @apply md:col-span-4; }
-.form__field--width-75 { @apply md:col-span-5; }
-.form__field--width-100 { @apply md:col-span-6; }
-
-.form__field :where(input:not([type='checkbox']):not([type='radio']), textarea, select) {
+[data-form-field] :where(input:not([type='checkbox']):not([type='radio']), textarea, select) {
     @apply w-full rounded-control border border-border bg-background px-3 py-2 text-foreground transition-colors;
 }
 
-.form__field :where(input, textarea, select):focus-visible {
+[data-form-field] :where(input, textarea, select):focus-visible {
     @apply border-ring outline-none ring-2 ring-ring/30;
 }
 
-.form__field :where(input, textarea)::placeholder {
+[data-form-field] :where(input, textarea)::placeholder {
     @apply text-muted-foreground;
 }
 
-.form__field :where(input[type='checkbox'], input[type='radio']) {
+[data-form-field] :where(input[type='checkbox'], input[type='radio']) {
     @apply accent-primary;
-}
-
-.form__label {
-    @apply font-medium;
-}
-
-.form__error {
-    @apply text-muted-foreground;
-}
-
-.form__honeypot {
-    @apply hidden;
-}
-
-.form__footer {
-    @apply flex flex-col justify-between gap-3 md:flex-row md:items-center;
-}
-
-.form-card {
-    @apply bg-card text-card-foreground border-border overflow-hidden rounded-media border;
 }

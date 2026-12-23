@@ -12,8 +12,7 @@ Takes no params; reads `name` (or `title`), `role`, `stars`, `content`, `avatar`
 
 ## Files
 
-- `resources/views/components/testimonial/_testimonial.antlers.html` — `<article x-data="review" class="testimonial">` with a header (80×80 Glide avatar — or, without one, the initials of the first and last word of the name — name, role), the star row, the clamped content and a footer with the link or toggle.
-- `resources/css/components/testimonial/testimonial.css` — BEM block `.testimonial` (`__header`, `__avatar`, `__meta`, `__name`, `__role`, `__stars`, `__star`, `__body`, `__content`, `__toggle`, `__footer`), modifiers `__content--clamped` (`line-clamp-5`) and `__avatar--initials` (accent-colored circle).
+- `resources/views/components/testimonial/_testimonial.antlers.html` — an `<article x-data="review">` card (`rounded-review`, bordered, `bg-card`) with a header (80×80 Glide avatar — or, without one, the initials of the first and last word of the name in an accent-coloured circle — name, role), the star row, the content, clamped by its `:class` binding (`line-clamp-5` while not expanded), and a footer with the link or toggle. Styled with utilities in the view.
 - `resources/fieldsets/components/testimonial.yaml` — fieldset `components.testimonial`: `role` (optional), `content` (required textarea), `stars` (optional, 1–5), `avatar` (one asset). The name is not in it. A site's own testimonials collection imports it in its blueprint.
 
 ## Notes

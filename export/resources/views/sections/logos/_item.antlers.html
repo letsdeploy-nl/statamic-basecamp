@@ -1,9 +1,9 @@
 {{ if link }}
-    <a href="{{ link }}" class="logos__item">
-        <img class="logos__image" src="{{ image:url }}" alt="{{ image:alt }}" />
+    <a href="{{ link }}" class="flex items-center justify-center">
+        <img class="h-12 w-auto max-w-full object-contain group-data-[variant=slots]/logos:max-md:h-8 group-data-[grayscale]/logos:grayscale group-data-[white-in-dark]/logos:[@media(prefers-color-scheme:dark)]:brightness-0 group-data-[white-in-dark]/logos:[@media(prefers-color-scheme:dark)]:invert" src="{{ image:url }}" alt="{{ image:alt }}" />
     </a>
 {{ else }}
-    <span class="logos__item">
-        <img class="logos__image" src="{{ image:url }}" alt="{{ image:alt }}" />
+    <span class="flex items-center justify-center">
+        <img class="h-12 w-auto max-w-full object-contain group-data-[variant=slots]/logos:max-md:h-8 group-data-[grayscale]/logos:grayscale group-data-[white-in-dark]/logos:[@media(prefers-color-scheme:dark)]:brightness-0 group-data-[white-in-dark]/logos:[@media(prefers-color-scheme:dark)]:invert" src="{{ image:url }}" alt="{{ image:alt }}" />
     </span>
 {{ /if }}

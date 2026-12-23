@@ -1,6 +1,6 @@
-<li class="nav-description">
-    <a class="nav-description__link" href="{{ url }}"{{ if on_click }} @click="{{ on_click }}"{{ /if }}>
-        <span class="nav-description__title">{{ title }}</span>
-        {{ if description }}<span class="nav-description__desc">{{ description }}</span>{{ /if }}
+<li>
+    <a class="block rounded-control px-3 py-2 hover:bg-muted" href="{{ url }}"{{ if on_click }} @click="{{ on_click }}"{{ /if }}>
+        <span class="block font-medium text-foreground">{{ title }}</span>
+        {{ if description }}<span class="block text-sm text-muted-foreground">{{ description }}</span>{{ /if }}
     </a>
 </li>
