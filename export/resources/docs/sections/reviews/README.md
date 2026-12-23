@@ -7,7 +7,7 @@ Google-style review cards (avatar, name, date, Google link, star rating with a v
 
 ## Usage
 
-It ships in the page builder as the `reviews` set; remove that stanza from `resources/fieldsets/page_builder.yaml` to hide it from editors. It reads a `reviews` collection, which the kit does not ship: the `letsdeploy/statamic-reviews` addon publishes and fills it from Google, or create it yourself with entries carrying `name`, `content`, `stars`, `created_at`, `reviewer_photo_url`, `review_url` and optionally `review_image_urls` (a list of `review_image_url`). The JS lives in the `review_clamp` component and, for the carousel, `resources/js/sections/reviews/reviews.js`, both imported from `resources/js/basecamp.js` (Alpine.js, `embla-carousel` and `embla-carousel-autoplay` required).
+It ships in the page builder as the `reviews` set; remove that stanza from `resources/fieldsets/page_builder.yaml` to hide it from editors. It reads a `reviews` collection, which the kit does not ship: the `letsdeploy/statamic-reviews` addon publishes and fills it from Google (the installer's `reviews` module requires it; later, `composer require letsdeploy/statamic-reviews`), or create it yourself with entries carrying `name`, `content`, `stars`, `created_at`, `reviewer_photo_url`, `review_url` and optionally `review_image_urls` (a list of `review_image_url`). The JS lives in the `review_clamp` component and, for the carousel, `resources/js/sections/reviews/reviews.js`, both imported from `resources/js/basecamp.js` (Alpine.js, `embla-carousel` and `embla-carousel-autoplay` required).
 
 ## Fields
 
@@ -18,7 +18,7 @@ Plus the shared section header and section settings.
 
 ## Files
 
-- `resources/views/sections/reviews/_reviews.antlers.html` — wraps the body in `core/section/section` and includes `review_{reviews_variant}`.
+- `resources/views/sections/reviews/_reviews.antlers.html` — renders nothing without a `reviews` collection (`has_reviews`); otherwise wraps the body in `core/section/section` and includes `review_{reviews_variant}`.
 - `resources/views/sections/reviews/_review_masonry.antlers.html` — loads the `reviews_limit` newest reviews (12 when empty) (`created_at:desc`, only those with `content`) and distributes them over three columns by `index % 3`.
 - `resources/views/sections/reviews/_review_carousel.antlers.html` — the same query as masonry, rendered as Embla slides plus the control buttons.
 - `resources/views/sections/reviews/_review.antlers.html` — one review card.
@@ -28,6 +28,7 @@ Plus the shared section header and section settings.
 
 ## Notes
 
+- **Without the `reviews` collection the section renders nothing**, header included. `has_reviews` is a cascade variable set in `app/Providers/BasecampServiceProvider.php` (`Collection::handleExists('reviews')`), because the collection tag throws on a missing collection. A site that never wants reviews deletes the section: its views, fieldset, stylesheet and script folders, the stanza in `page_builder.yaml` and its lines in `basecamp.css` / `basecamp.js`.
 - Masonry columns are filled round-robin, so reading order runs across columns, not down them.
 - Text is clamped to 5 lines; the toggle only appears when the text overflows (measured while still clamped).
 - Deliberately no "load more": only `reviews_limit` reviews are rendered, which keeps the page light. For masonry, keep it a multiple of 3 so the columns stay even.

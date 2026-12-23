@@ -1,20 +1,6 @@
-{{ location_count = 0 }}
-{{ if has_locations }}{{ location_count = {collection:count in="locations"} }}{{ /if }}
-{{ if !has_locations && (company:opening_hours:monday || company:opening_hours:tuesday || company:opening_hours:wednesday || company:opening_hours:thursday || company:opening_hours:friday || company:opening_hours:saturday || company:opening_hours:sunday) }}
-    {{# Without the Locations module: the Company global's hours. #}}
+{{ if company:opening_hours:monday || company:opening_hours:tuesday || company:opening_hours:wednesday || company:opening_hours:thursday || company:opening_hours:friday || company:opening_hours:saturday || company:opening_hours:sunday }}
     <div class="footer__col footer__col--opening-hours">
         <p class="footer__heading">{{ heading ?? 'Openingstijden' }}</p>
         {{ partial src="components/opening_hours/table" :hours="company:opening_hours" /}}
-    </div>
-{{ elseif location_count > 0 }}
-    <div class="footer__col footer__col--opening-hours">
-        <p class="footer__heading">{{ heading ?? 'Openingstijden' }}</p>
-        {{ if location_count == 1 }}
-            {{ collection:locations }}
-                {{ partial src="components/opening_hours/table" :hours="opening_hours" /}}
-            {{ /collection:locations }}
-        {{ else }}
-            {{ partial src="shell/footer/columns/locations" /}}
-        {{ /if }}
     </div>
 {{ /if }}

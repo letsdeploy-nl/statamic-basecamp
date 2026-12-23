@@ -27,6 +27,5 @@ tabs:
                             - import: core.link
                             - handle: icon
                               field:
-                                  set: fontawesome
                                   type: icon
                                   display: Icon

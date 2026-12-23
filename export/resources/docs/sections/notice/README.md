@@ -31,4 +31,4 @@ Plus the shared section settings. There is no section header: the notice is the 
 ## Uses
 
 - `core/section`.
-- The `circle-info`, `circle-check`, `triangle-exclamation` and `circle-exclamation` icons in `resources/svg`.
+- Nothing outside its folder: the four icons are inline svg in `icons/_{variant}`.

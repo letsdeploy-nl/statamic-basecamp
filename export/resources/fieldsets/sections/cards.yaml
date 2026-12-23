@@ -24,7 +24,7 @@ fields:
     field:
       type: select
       display: Variant
-      instructions: 'Cover fills the whole card with the image and overlays the title. Location does the same with the address, note, team and button of the Locations collection.'
+      instructions: 'Cover fills the whole card with the image and overlays the title.'
       default: default
       width: 50
       options:
@@ -34,9 +34,6 @@ fields:
         -
           key: cover
           value: 'Cover (image fill)'
-        -
-          key: location
-          value: 'Location (image fill with details)'
   -
     handle: cards_collection
     field:
@@ -115,7 +112,6 @@ fields:
         -
           handle: icon
           field:
-            set: fontawesome
             type: icon
             display: Icon
             instructions: 'Optional. Shown as a tinted chip in place of an image.'

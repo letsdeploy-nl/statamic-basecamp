@@ -1,6 +1,0 @@
-title: Vacancies
-revisions: false
-route: '/vacatures/{slug}'
-structure:
-  root: false
-  max_depth: 1

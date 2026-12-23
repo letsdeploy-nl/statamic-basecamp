@@ -8,8 +8,7 @@ fields:
           fields:
               - handle: icon
                 field:
-                    set: fontawesome
-                    default: check
+                    default: checkmark
                     type: icon
                     display: Icon
                     width: 50

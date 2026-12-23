@@ -21,23 +21,8 @@ fields:
                               - import: core.icon_list
                       opening_hours:
                           display: 'Opening hours'
-                          instructions: 'The hours are edited per entry in the Locations collection. Shows nothing without locations.'
-                          fields:
-                              - handle: variant
-                                field:
-                                    type: button_group
-                                    display: Variant
-                                    default: auto
-                                    instructions: 'Automatic shows one table for a single location, or the per-day overview for several.'
-                                    options:
-                                        - key: auto
-                                          value: Automatic
-                                        - key: single
-                                          value: 'Single location'
-                                        - key: multiple
-                                          value: 'Table per location'
-                                        - key: by_day
-                                          value: 'Per day'
+                          instructions: 'The opening hours from the Company global.'
+                          fields: []
                       video:
                           display: Video
                           instructions: 'Embed a hosted video file or paste a YouTube/Vimeo link.'

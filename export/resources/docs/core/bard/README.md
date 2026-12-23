@@ -32,8 +32,8 @@ For a Bard field with another handle, loop it yourself and dispatch to the same 
 - `resources/views/core/bard/sets/_faq.antlers.html` — `components/faq_accordion/faq`.
 - `resources/views/core/bard/sets/_badges.antlers.html` — `components/social_proof/badges`.
 - `resources/css/core/bard/bard.css` — holds `.prose` (links use `text-link`, the `--color-link` token in `resources/css/theme.css`, default `currentColor`) with its `.prose` rhythm and element styles (headings, paragraphs, lists, links, blockquote, bold), `.figure` (`__image`, `__caption`), `.video` (`__player`, `__embed`, `__iframe`) and `.icon-list`.
-- `resources/fieldsets/core/content.yaml` — fieldset `core.content`: the `content` Bard with the sets `buttons`, `icon_list`, `opening_hours` (`variant`: `auto` default, `single`, `multiple`, `by_day`), `video` (`asset`, `url`, `poster`) and `badges` (no fields; reads the Company global).
-- `resources/fieldsets/core/icon_list.yaml` — fieldset `core.icon_list`: an `icon_list` grid of `icon` (fontawesome, default `check`), `icon_variant` (`success` | `error` | `warning`, optional) and `title`.
+- `resources/fieldsets/core/content.yaml` — fieldset `core.content`: the `content` Bard with the sets `buttons`, `icon_list`, `opening_hours` (no fields; reads the Company global), `video` (`asset`, `url`, `poster`) and `badges` (no fields; reads the Company global).
+- `resources/fieldsets/core/icon_list.yaml` — fieldset `core.icon_list`: an `icon_list` grid of `icon` (Statamic's built-in icon set, default `checkmark`), `icon_variant` (`success` | `error` | `warning`, optional) and `title`.
 
 ## Notes
 

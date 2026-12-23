@@ -29,7 +29,7 @@ Edit `theme.css`; it is this site's file.
 - Full reskin: change the brand ramp. `primary`, `accent` and `ring` derive from it, and the footer from `primary`.
 - Surface tweaks: change the semantic or component colours — a colour that should differ in dark mode becomes `light-dark(<light>, <dark>)`. When you recolor `--color-header` or `--color-footer`, set its `--*-scheme` to match the surface's lightness (it picks the logo).
 - `--radius-media` reshapes images, videos, cards and the form wrapper at once. The hero image keeps its own radius.
-- `--color-overlay` / `--color-overlay-foreground` are the hero overlay and the cover/location card scrims (black and white by default; the strengths are set per component).
+- `--color-overlay` / `--color-overlay-foreground` are the hero overlay and the cover card scrim (black and white by default; the strengths are set per component).
 - Component CSS should only `@apply` semantic utilities, never raw palette colours, so a rebrand reaches everything.
 
 ## Multisite
@@ -47,13 +47,13 @@ This works for every token because the utilities read the variables at runtime. 
 
 ## Updating
 
-The kit ships `theme.css` with its defaults, and re-installing overwrites it. To pick up new tokens, compare the site's copy with `vendor/letsdeploy/statamic-basecamp/export/resources/css/theme.css`: added lines are new tokens — copy them in under the same heading and keep the site's own values.
+The kit ships `theme.css` with its defaults, and re-installing overwrites it. To pick up new tokens, compare the site's copy with `export/resources/css/theme.css` in the kit's repository: added lines are new tokens — copy them in under the same heading and keep the site's own values.
 
 ## Notes
 
 - `theme.css` is the one kit file with comments: short group headings, so the site's values are easy to scan.
 - `--color-primary-foreground` is `brand-950`, not white: the brand cyan is a light surface (L 0.75), white text on it fails contrast (2.2:1), the darkest brand stop gives 6.3:1. Keep at least 4.5:1 when you change either.
-- `--color-ring` is `brand-600`, one stop darker than primary: the focus ring needs 3:1 against white for non-text contrast, which `brand-500` (2.2:1) can't reach. On coloured surfaces it would vanish, so the `primary` section band, the footer, the hero overlay and the cover/location card bodies set `--color-ring: var(--color-ring-on-surface)` (default `currentColor`: the surface's own text colour).
+- `--color-ring` is `brand-600`, one stop darker than primary: the focus ring needs 3:1 against white for non-text contrast, which `brand-500` (2.2:1) can't reach. On coloured surfaces it would vanish, so the `primary` section band, the footer, the hero overlay and the cover card bodies set `--color-ring: var(--color-ring-on-surface)` (default `currentColor`: the surface's own text colour).
 - Dark mode is pure CSS and follows the OS preference: `color-scheme: light dark` on `:root` makes the browser resolve every `light-dark()` itself, so there is no JavaScript, no class and no flash of the light theme. `light-dark()` only holds colours, so the keyword tokens `--header-scheme` / `--footer-scheme` flip in a media rule. There is deliberately no manual toggle; `color-scheme: light` in `theme.css` forces one theme for the colours. Components contain no `dark:` utilities. Needs Chrome 123+, Safari 17.5+, Firefox 120+.
 - A deleted component's tokens stay in `theme.css` until you remove them; Tailwind drops them from the build.
 - The site must load the `Barlow` webfont itself.

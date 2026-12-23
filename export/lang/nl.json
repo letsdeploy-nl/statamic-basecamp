@@ -15,7 +15,6 @@
     "Content": "Inhoud",
     "Stars": "Sterren",
     "Optional. Leave empty for a recommendation without a rating.": "Optioneel. Laat leeg voor een aanbeveling zonder beoordeling.",
-    "The person giving the testimonial.": "De persoon die de aanbeveling geeft.",
     "Default": "Standaard",
     "Cover (image fill)": "Cover (afbeeldingsvulling)",
     "Cover fills the whole card with the image and overlays the title.": "Cover vult de hele kaart met de afbeelding en plaatst de titel eroverheen.",
@@ -50,7 +49,6 @@
     "Show address": "Toon adres",
     "Show opening hours": "Toon openingstijden",
     "Leave empty to show “Contact”.": "Laat leeg om “Contact” te tonen.",
-    "Locations": "Vestigingen",
     "Opening hours": "Openingstijden",
     "Leave empty to show “Openingstijden”.": "Laat leeg om “Openingstijden” te tonen.",
     "Navigation": "Navigatie",
@@ -59,10 +57,9 @@
     "KVK number": "KVK-nummer",
     "VAT number": "BTW-nummer",
     "Shown in the footer contact column when filled.": "Wordt getoond in de contactkolom van de footer wanneer ingevuld.",
-    "The Company contact details. With one location: its address, opening hours and any contact details of its own instead. With several: the Company contact details plus a list of the locations. KVK and VAT numbers show when filled on the Company global.": "De contactgegevens van het bedrijf. Met één vestiging: het adres, de openingstijden en eventuele eigen contactgegevens van die vestiging. Met meerdere: de contactgegevens van het bedrijf plus een lijst van de vestigingen. KVK- en BTW-nummer verschijnen wanneer ingevuld op de Bedrijf-global.",
-    "With one location: its opening hours. With several: a list of the locations, linked to their pages when the Locations collection has a route. Shows nothing without locations.": "Met één vestiging: de openingstijden. Met meerdere: een lijst van de vestigingen, gelinkt naar hun pagina's wanneer de Vestigingen-collectie een route heeft. Toont niets zonder vestigingen.",
     "Contact": "Contact",
-    "How to reach the business: used by the footer, contact sections, the form and the floating WhatsApp button. A location can override these with its own details.": "Hoe het bedrijf bereikbaar is: gebruikt in de footer, contactsecties, het formulier en de zwevende WhatsApp-knop. Een vestiging kan deze overschrijven met eigen gegevens.",
-    "Only when this location has its own details. Empty fields use the Company contact details.": "Alleen wanneer deze vestiging eigen gegevens heeft. Lege velden gebruiken de contactgegevens van het bedrijf.",
-    "The brand's social accounts, shown wherever socials appear (footer, contact blocks).": "De socialmedia-accounts van het merk, getoond waar socials verschijnen (footer, contactblokken)."
+    "The brand's social accounts, shown wherever socials appear (footer, contact blocks).": "De socialmedia-accounts van het merk, getoond waar socials verschijnen (footer, contactblokken).",
+    "The Company address, contact details and opening hours. KVK and VAT numbers show when filled on the Company global.": "Het adres, de contactgegevens en de openingstijden van het bedrijf. KVK- en BTW-nummer verschijnen wanneer ingevuld op de Bedrijf-global.",
+    "The Company opening hours. Shows nothing when no day is filled.": "De openingstijden van het bedrijf. Toont niets wanneer geen enkele dag is ingevuld.",
+    "How to reach the business: used by the footer, contact sections, the form and the floating WhatsApp button.": "Hoe het bedrijf bereikbaar is: gebruikt in de footer, contactsecties, het formulier en de zwevende WhatsApp-knop."
 }

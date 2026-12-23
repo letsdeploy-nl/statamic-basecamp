@@ -2,20 +2,20 @@
     "name": "letsdeploy/statamic-basecamp",
     "autoload": {
         "psr-4": {
-            "Letsdeploy\\StatamicBasecamp\\": "src"
+            "Letsdeploy\\StatamicBasecamp\\Tests\\": "tests"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Letsdeploy\\StatamicBasecamp\\Tests\\": "tests"
+            "App\\": "export/app/"
         }
     },
     "require": {
-        "statamic/cms": "^6.0",
-        "spatie/statamic-responsive-images": "^6.2",
-        "spatie/schema-org": "^4.0"
+        "statamic/cms": "^6.0"
     },
     "require-dev": {
+        "spatie/statamic-responsive-images": "^6.2",
+        "spatie/schema-org": "^4.0",
         "orchestra/testbench": "^10.8",
         "laravel/pint": "^1.29"
     },
@@ -29,11 +29,6 @@
             "name": "Basecamp",
             "description": "Every Statamic summit starts here.",
             "developer": "letsdeploy"
-        },
-        "laravel": {
-            "providers": [
-                "Letsdeploy\\StatamicBasecamp\\ServiceProvider"
-            ]
         }
     },
     "minimum-stability": "dev",

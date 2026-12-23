@@ -52,7 +52,3 @@ body:has(> .footer) {
 .footer__copyright {
     @apply text-center;
 }
-
-.footer__locations {
-    @apply space-y-1;
-}

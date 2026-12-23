@@ -23,8 +23,8 @@ Basecamp is a starter kit for **Statamic 6**: a page builder, a library of Antle
 the CSS to match. Install it, set your brand colors, and start building pages.
 
 It copies everything into your site. From then on the views, fieldsets, stylesheets and scripts are
-your own files — change or delete whatever you like. A `composer update` never changes how your
-site looks.
+your own files — change or delete whatever you like. The kit itself is removed after installing: your
+site does not depend on it, and no `composer update` can change how it looks.
 
 ## What you get
 
@@ -40,7 +40,7 @@ site looks.
 - **One theme file.** Every color, font, width and radius is a token in `resources/css/theme.css`.
 - **Dark mode** that follows the visitor's system setting — pure CSS, no toggle, no flash.
 - **Accessibility built in**: visible focus rings, keyboard-operable menus, a skip link, reduced-motion support.
-- **Optional collections**, picked during install: slices, articles, locations and team, testimonials, vacancies.
+- **Slices** for reusable blocks, and two optional extras picked during install: articles, and Google reviews through an addon.
 - **JSON-LD** for articles and FAQs.
 
 ## Requirements
@@ -67,7 +67,9 @@ php please starter-kit:install letsdeploy/statamic-basecamp
 > Installing into an existing site **overwrites** files at the same paths, including the layout, the
 > default template and the 404 page. Commit your work first.
 
-The installer asks which optional collections you want. Then finish the setup:
+The installer asks which optional collections you want, requires `spatie/statamic-responsive-images`
+and `spatie/schema-org`, and registers `App\Providers\BasecampServiceProvider` in
+`bootstrap/providers.php`. Then finish the setup:
 
 1. **Import the stylesheet** in `resources/css/site.css`:
 
@@ -134,20 +136,20 @@ resources/css/sections/pricing/pricing.css
 Add a `pricing` set to `page_builder.yaml` that imports `sections.pricing`, and a line for the
 stylesheet to `resources/css/basecamp.css`. The page builder picks it up by its handle.
 
-## Optional collections
+## Collections
 
-The installer offers five modules. Each adds a collection and its blueprint; none is required.
+The kit ships the `pages` blueprint and a `slices` collection (reusable page-builder blocks for the
+**Slice** section). The installer offers two extras; neither is required.
 
 | Module | Adds | Show it on a page with |
 | --- | --- | --- |
-| Slices | Reusable page-builder blocks | the **Slice** section |
 | Articles | Dated articles at `/artikelen/{slug}`, with their own detail template | **Cards** → Source: Collection, Variant: Cover (turn on Pagination for an index page) |
-| Locations and team | Places with an address, opening hours and team members | **Location hours**, the footer, and **Cards** for the team |
-| Testimonials | Testimonials with their own page | **Testimonials** → Source: Collection |
-| Vacancies | Orderable vacancies at `/vacatures/{slug}`, built with the page builder | **Cards** → Source: Collection, Variant: Default |
+| Reviews | The [`letsdeploy/statamic-reviews`](https://github.com/letsdeploy-nl/statamic-reviews) addon, which fills a `reviews` collection from Google | the **Reviews** section (it shows nothing without the addon) |
 
-Routes are set in `content/collections/*.yaml` — change them there. Locations and team members have
-no pages by default; add a `route` to their collection file to give them one.
+Anything else — team, vacancies, locations, testimonials — is yours to build. Give a collection's
+blueprint the fields the card reads (`title`, `content`, `featured_image` or `icon`) and the
+**Cards** section lists it; add a `route` and `import: page_builder` for detail pages. The business's
+address, contact details and opening hours live on the Company global.
 
 ## How it is organised
 
@@ -182,18 +184,19 @@ places to start:
 | Section wrapper, variants and spacing | [`core/section`](export/resources/docs/core/section/README.md) |
 | Header navigation and actions | [`shell/header`](export/resources/docs/shell/header/README.md) |
 | Footer columns | [`shell/footer`](export/resources/docs/shell/footer/README.md) |
-| Contact details and locations | [`components/contact`](export/resources/docs/components/contact/README.md) |
+| Contact details, address and opening hours | [`components/contact`](export/resources/docs/components/contact/README.md) |
 | Articles | [`features/articles`](export/resources/docs/features/articles/README.md) |
 | Background patterns | [`core/pattern`](export/resources/docs/core/pattern/README.md) |
 
 ## Updating
 
 Because your site owns the files, updates are never applied for you. To take a fix from a newer
-version, run `composer update`, copy the changed files from
-`vendor/letsdeploy/statamic-basecamp/export/` into your site and review the result with `git diff`.
+version, copy the changed files from this repository's `export/` folder into your site and review the
+result with `git diff`. Or re-run `php please starter-kit:install letsdeploy/statamic-basecamp` on a
+branch and `git checkout` the files you want to keep.
 
 Component stylesheets hold no values of their own, so they can always be replaced wholesale. For
-`theme.css`, compare your copy with the vendor one: added lines are new tokens to copy in.
+`theme.css`, compare your copy with the one in this repository: added lines are new tokens to copy in.
 
 ## Contributing
 

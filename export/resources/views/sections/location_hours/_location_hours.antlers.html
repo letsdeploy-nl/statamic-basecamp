@@ -1,78 +1,17 @@
 {{ partial src="core/section/section" }}
-    {{ on_location = page:collection:handle == 'locations' }}
-    {{ location_count = 0 }}
-    {{ if has_locations }}{{ location_count = on_location ? 1 : {collection:count in="locations"} }}{{ /if }}
-    {{ if location_count > 0 }}
-        <div x-data="locationHours" class="location-hours{{ if show_image }} location-hours--with-image{{ /if }}">
-            {{ if location_count > 1 }}
-                <div x-ref="tabs" class="location-hours__tabs" role="tablist" aria-label="Locaties" @keydown.right.prevent="move(1)" @keydown.left.prevent="move(-1)">
-                    {{ collection:locations }}
-                        <button
-                            type="button"
-                            role="tab"
-                            id="location-hours-tab-{{ id }}"
-                            aria-controls="location-hours-panel-{{ id }}"
-                            class="button location-hours__tab {{ first ? 'button--variant-primary' : 'button--variant-outline' }}"
-                            :class="{ 'button--variant-primary': active === {{ index }}, 'button--variant-outline': active !== {{ index }} }"
-                            :aria-selected="active === {{ index }}"
-                            :tabindex="active === {{ index }} ? 0 : -1"
-                            @click="active = {{ index }}"
-                        >{{ title }}</button>
-                    {{ /collection:locations }}
-                </div>
-            {{ /if }}
-            {{ collection:locations }}
-                {{ if !on_location || id == page:id }}
-                <div
-                    class="location-hours__panel"
-                    {{ if location_count > 1 }}
-                        id="location-hours-panel-{{ id }}"
-                        role="tabpanel"
-                        aria-labelledby="location-hours-tab-{{ id }}"
-                        x-show="active === {{ index }}"
-                        {{ unless first }}style="display: none"{{ /unless }}
-                    {{ /if }}
-                >
-                    <div class="location-hours__card">
-                        <div class="location-hours__details">
-                            <h3 class="location-hours__name">{{ title }}</h3>
-                            {{ partial src="components/contact/address" :source="address" /}}
-                            {{ partial src="components/contact/contact" :source="contact" :fallback="company:contact" /}}
-                        </div>
-                        {{ partial src="components/opening_hours/table" :hours="opening_hours" list="true" highlight_today="true" /}}
-                        {{ if cta:title }}
-                            <div class="location-hours__actions">
-                                {{ cta }}{{ partial src="core/button/button" }}{{ prefix_icon }}{{ title }}{{ suffix_icon }}{{ /partial }}{{ /cta }}
-                            </div>
-                        {{ /if }}
-                    </div>
-                    {{ if show_image && featured_image }}
-                        <div class="location-hours__media">
-                            {{ responsive :src="featured_image" glide:fit="crop_focal" loading="lazy" class="location-hours__image" :alt="featured_image:alt ?? title" }}
-                        </div>
-                    {{ /if }}
-                </div>
-                {{ /if }}
-            {{ /collection:locations }}
-        </div>
-    {{ elseif !has_locations }}
-        {{# Without the Locations module: one card from the Company global. #}}
-        <div class="location-hours{{ if show_image && image }} location-hours--with-image{{ /if }}">
-            <div class="location-hours__panel">
-                <div class="location-hours__card">
-                    <div class="location-hours__details">
-                        <h3 class="location-hours__name">{{ site:name }}</h3>
-                        {{ partial src="components/contact/address" :source="company:address" /}}
-                        {{ partial src="components/contact/contact" :source="company:contact" /}}
-                    </div>
-                    {{ partial src="components/opening_hours/table" :hours="company:opening_hours" list="true" highlight_today="true" /}}
-                </div>
-                {{ if show_image && image }}
-                    <div class="location-hours__media">
-                        {{ responsive :src="image" glide:fit="crop_focal" loading="lazy" class="location-hours__image" :alt="image:alt ?? site:name" }}
-                    </div>
-                {{ /if }}
+    <div class="location-hours{{ if image }} location-hours--with-image{{ /if }}">
+        <div class="location-hours__card">
+            <div class="location-hours__details">
+                <h3 class="location-hours__name">{{ site:name }}</h3>
+                {{ partial src="components/contact/address" :source="company:address" /}}
+                {{ partial src="components/contact/contact" :source="company:contact" /}}
             </div>
+            {{ partial src="components/opening_hours/table" :hours="company:opening_hours" list="true" highlight_today="true" /}}
         </div>
-    {{ /if }}
+        {{ if image }}
+            <div class="location-hours__media">
+                {{ responsive :src="image" glide:fit="crop_focal" loading="lazy" class="location-hours__image" :alt="image:alt ?? site:name" }}
+            </div>
+        {{ /if }}
+    </div>
 {{ /partial }}

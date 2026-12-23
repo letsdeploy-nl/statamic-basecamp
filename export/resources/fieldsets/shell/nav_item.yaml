@@ -31,7 +31,6 @@ fields:
     handle: icon
     field:
       type: icon
-      set: fontawesome
       display: Icon
       width: 50
       if:

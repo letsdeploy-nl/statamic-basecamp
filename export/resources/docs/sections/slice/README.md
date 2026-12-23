@@ -4,7 +4,7 @@ Reuses a "slice": an entry in the `slices` collection holding its own page build
 
 ## Usage
 
-It ships in the page builder as the `slice` set; remove that stanza from `resources/fieldsets/page_builder.yaml` to hide it from editors. It needs the `slices` collection from the optional `slices` starter-kit module (offered by default at install). Build a slice once in the CP, then pick it on any page.
+It ships in the page builder as the `slice` set; remove that stanza from `resources/fieldsets/page_builder.yaml` to hide it from editors. The `slices` collection and its blueprint always ship with the kit. Build a slice once in the CP, then pick it on any page.
 
 ## Fields
 

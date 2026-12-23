@@ -8,7 +8,6 @@ import { reviewCarousel } from './sections/reviews/reviews.js';
 import { heroVideo } from './sections/hero/hero.js';
 import { usps } from './components/social_proof/social-proof.js';
 import { openingHoursToday } from './components/opening_hours/opening-hours.js';
-import { locationHours } from './sections/location_hours/location-hours.js';
 
 export default function basecamp(Alpine) {
     Alpine.plugin(collapse);
@@ -23,5 +22,4 @@ export default function basecamp(Alpine) {
     Alpine.data('heroVideo', heroVideo);
     Alpine.data('usps', usps);
     Alpine.data('openingHoursToday', openingHoursToday);
-    Alpine.data('locationHours', locationHours);
 }

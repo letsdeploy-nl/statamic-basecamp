@@ -24,7 +24,7 @@ tabs:
                         instructions: 'Shown in the footer contact column when filled.'
                         width: 50
             - display: Contact
-              instructions: 'How to reach the business: used by the footer, contact sections, the form and the floating WhatsApp button. A location can override these with its own details.'
+              instructions: 'How to reach the business: used by the footer, contact sections, the form and the floating WhatsApp button.'
               fields:
                   - handle: contact
                     field:
@@ -33,7 +33,7 @@ tabs:
                         fields:
                             - import: components.contact_details
             - display: 'Address & opening hours'
-              instructions: 'For sites without the Locations collection: the business address and opening hours, used by the Location hours section, the Opening hours component and the footer. With locations, each location''s own details are used instead.'
+              instructions: 'The business address and opening hours, used by the Location hours section, the Opening hours block and the footer.'
               fields:
                   - import: components.address
                   - import: components.opening_hours

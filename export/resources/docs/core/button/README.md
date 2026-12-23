@@ -16,7 +16,7 @@ renders every row of a `buttons` grid in scope. A single link button, with the `
 
 ## Files
 
-- `resources/views/core/button/_button.antlers.html` — one `<a class="button button--variant-{variant}">` (or a `<button type="submit">` with `submit="true"`, no href/target) around the slot: whatever the caller puts inside — text, an `{{ svg }}` icon before or after it — is the button's content. No `title` param.
+- `resources/views/core/button/_button.antlers.html` — one `<a class="button button--variant-{variant}">` (or a `<button type="submit">` with `submit="true"`, no href/target) around the slot: whatever the caller puts inside — text, an inline `<svg>` icon before or after it — is the button's content. No `title` param.
 - `resources/views/core/button/_buttons.antlers.html` — loops `{{ buttons }}` and renders `core/button/button` for each row, passing the row's `prefix_icon`, `title` and `suffix_icon` as the slot.
 - `resources/css/core/button/button.css` — uses the button's own tokens from `resources/css/theme.css`, `--color-button` / `--color-button-foreground` (`bg-button` / `text-button-foreground`: the primary fill, ships green, deliberately separate from `--color-primary`; `--color-button` is a `light-dark()` pair, slightly lighter in dark mode). Block `.button` (icons sized `h-4 w-4`, `gap-3` between icon and text) with `--variant-primary` (the `button` token fill), `--variant-outline` (bordered) and `--variant-ghost` (no padding, underlined text; the underline sits on the button and never draws under the icon). Outline and ghost set no text color of their own: they inherit the surrounding foreground, and outline draws its border and hover tint from `currentColor` (`border-current/20`, `hover:bg-current/10`), so both stay legible on dark bands, the header and the footer without per-variant rules.
 - `resources/fieldsets/core/button.yaml` — fieldset `core.button`: `title`, a `show_controls` revealer, and behind it `variant` (`primary` default, `outline`, `ghost`), `link_type` (`entry` default, `url`, `tel`, `email`, `whatsapp`), `url`, `entry`, `target` (`_self` | `_blank`), `prefix_icon` and `suffix_icon` (Font Awesome icon pickers).
@@ -33,7 +33,7 @@ renders every row of a `buttons` grid in scope. A single link button, with the `
 
   ```antlers
   {{ partial src="core/button/button" variant="outline" link_type="whatsapp" :url="contact:whatsapp" }}
-      {{ svg src="whatsapp" }}
+      <svg aria-hidden="true" viewBox="0 0 640 640">…</svg>
       WhatsApp
   {{ /partial }}
   ```

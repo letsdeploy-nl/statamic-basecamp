@@ -6,20 +6,30 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `letsdeploy/statamic-basecamp` is a **Statamic v6 starter theme** ("Basecamp"): a page-builder
 system, a library of Antlers components and matching CSS, distributed as a **Statamic starter
-kit** (`starter-kit.yaml`, `updatable: true`):
+kit** (`starter-kit.yaml`, not `updatable`: the package is removed from the site after install):
 
 - **`starter-kit:install` copies everything into the site**, which owns it from then on.
-  `composer update` never changes how a site renders; customizing = editing the site's files
+  **The package is not a runtime dependency**: nothing of it stays in the site's `composer.json`, so no
+  `composer update` can change how a site renders; customizing = editing the site's files
   (human or AI). Sites trim what they don't use by deleting it. Accepted cost: upstream fixes don't
-  flow to sites automatically — a site copies changed files from `vendor/…/export/` (or re-installs
-  and `git checkout`s its brand/builder/content) and reviews `git diff`.
+  flow to sites automatically — a site copies changed files from this repo's `export/` (or re-installs
+  on a branch and `git checkout`s its brand/builder/content) and reviews `git diff`.
 - **`export/` mirrors a site's tree.** Statamic copies the `export_paths` from `export/` to the same
-  paths in the site — a plain copy, **no transforms**, no manifest, no install state. Five
-  optional **modules** (prompted on install) carry the collection config + blueprint for `slices`
-  (default yes), `articles`, `locations` (the `locations` **and** `team` collections — together, since a
-  location's `team` field picks from `team`), `testimonials` and `vacancies`. `updatable: true` keeps the
-  package in the site's `composer.json` for the runtime PHP. There is no post-install hook; the setup
-  steps (entry lines, font) are in the README.
+  paths in the site — a plain copy, **no transforms**, no manifest, no install state. The `slices`
+  collection always ships. Two optional **modules** (prompted on install): `articles` carries that
+  collection's config + blueprint, and `reviews` copies nothing — it only requires the
+  `letsdeploy/statamic-reviews` addon (module `dependencies`), which provides the `reviews` collection
+  the Reviews section reads. **The kit ships no other collections**: locations, team, testimonials and
+  vacancies were removed — a site that needs one builds it itself, on the same field names the
+  components read (see Card contract below). Don't re-add them. The two composer
+  packages the components need (`spatie/statamic-responsive-images`, `spatie/schema-org`) are the kit's
+  top-level `dependencies`, so they land in the site's own `composer.json`. The setup steps (entry
+  lines, font) are in the README.
+- **The PHP ships as site files too**: `app/Tags/JsonLd.php` (Statamic auto-registers `app/Tags`),
+  `app/Providers/BasecampServiceProvider.php` (the `has_reviews` cascade variable) and `lang/nl.json`
+  (CP translations). `StarterKitPostInstall.php` does the one thing a copy can't: it adds the provider
+  to `bootstrap/providers.php` with Laravel's `ServiceProvider::addProviderToBootstrapFile()`
+  (idempotent). Keep the hook to that — no file transforms.
 - **One folder per component, in `resources/views/{group}/{name}/`** (Angular-style), grouped by
   type (`core`, `components`, `shell`, `sections`, `features`), always the same shape: the entry
   view `_{name}.antlers.html`, other helper partials at the root, and partials dispatched by name
@@ -70,8 +80,11 @@ php please starter-kit:install letsdeploy/statamic-basecamp   # existing site (o
   the site owns the one Alpine instance. **Every CSS file must be order-independent** — no
   rule may rely on another file loading first.
 - `phpunit.xml` provides the testing env (array cache/session, sync queue). Tests extend
-  `tests/TestCase.php`, which boots the addon via `Statamic\Testing\AddonTestCase`. For now the
-  suite covers only the runtime PHP — `tests/JsonLdTagTest.php`. Components have no automated
+  `tests/TestCase.php`, which boots `tests/TestServiceProvider.php` (a test-only stand-in that lists the
+  tag a site would auto-register from `app/Tags`) via `Statamic\Testing\AddonTestCase`; `App\` maps to
+  `export/app/` in `autoload-dev`. The tests namespace sits under `autoload` (not `-dev`) only because
+  `AddonTestCase` looks the provider's namespace up there. For now the
+  suite covers only the PHP — `tests/JsonLdTagTest.php`. Components have no automated
   tests: verify them by installing into a fresh site — `composer create-project statamic/statamic`,
   add this repo as a `path` repository, `php please starter-kit:install letsdeploy/statamic-basecamp
   --local`, wire `site.css`/`site.js`, `npx vite build`.
@@ -81,7 +94,8 @@ php please starter-kit:install letsdeploy/statamic-basecamp   # existing site (o
 ### Package layout
 
 ```
-starter-kit.yaml               # export_paths, the slices/articles/locations/testimonials/vacancies modules, updatable: true
+starter-kit.yaml               # export_paths, dependencies, the articles/reviews modules
+StarterKitPostInstall.php      # registers App\Providers\BasecampServiceProvider in bootstrap/providers.php
 export/                        # everything a site gets, at its site path:
   resources/views/{group}/{name}/  # one folder per component; group = core|components|shell|sections|features
   resources/css/{group}/{name}/    # its stylesheet (mirrors views/)
@@ -91,23 +105,27 @@ export/                        # everything a site gets, at its site path:
   resources/views/layout.antlers.html, default.antlers.html, errors/404.antlers.html
   resources/fieldsets/{group}/*.yaml    # component fieldsets
   resources/fieldsets/page_builder.yaml # every section's stanza
-  resources/blueprints/…       # page, globals, main_nav (+ slice/articles/locations/team/testimonials/vacancies via modules)
+  resources/blueprints/…       # page, slice, globals, main_nav (+ articles via its module)
   resources/css/basecamp.css, resources/js/basecamp.js   # the entries (export_paths ship all of resources/css + resources/js)
-  resources/svg/…              # the icon set
-  content/globals|navigation/… # global sets, nav definitions (+ collections via modules)
-resources/lang/nl.json         # CP translations (runtime, stays in the package)
-src/Tags/JsonLd.php            # the one runtime tag
+  content/globals|navigation/… # global sets, nav definitions, the slices collection (+ articles via its module)
+  app/Tags/JsonLd.php          # the json_ld tag
+  app/Providers/BasecampServiceProvider.php  # has_reviews
+  lang/nl.json                 # CP translations
 ```
 
 Paths elsewhere in this file are **site paths** (`resources/views/…`); in this repo they live
 under `export/`. A new top-level export dir must be added to `export_paths` (or a module).
 
-### Runtime surface (src/ServiceProvider.php)
+### PHP surface (site files, no package runtime)
 
-Deliberately tiny — it's all `composer update` can still change on a site:
-- the `json_ld` tag (autoloaded), `nl.json` CP translations, and the `fontawesome` icon set over
-  the host's `resources/svg`. The payload sits in `export/`, not `resources/`, so Statamic's addon
-  auto-registration finds no views/fieldsets/blueprints to register — nothing to switch off.
+Deliberately tiny, and all of it copied into the site like everything else:
+- `app/Tags/JsonLd.php` — the `json_ld` tag;
+- `app/Providers/BasecampServiceProvider.php` — sets the `has_reviews` cascade variable;
+- `lang/nl.json` — CP translations: Laravel loads the app's JSON translations and Statamic passes them
+  to the CP's `__()` helper. A site with its own `lang/nl.json` gets it overwritten on install.
+
+This repo has no `src/` and no service provider of its own. An earlier version kept this PHP in the
+package (`updatable: true`); dropped so a site doesn't need Basecamp installed to run. Don't re-propose.
 
 ### Installing (Statamic's starter-kit installer)
 
@@ -116,7 +134,12 @@ Deliberately tiny — it's all `composer update` can still change on a site:
 replaces the scaffold's layout, default template and 404). On a live site, re-installing overwrites
 the brand (`resources/css/theme.css`), the trimmed `page_builder.yaml` and collection/global config — entries
 and global values live elsewhere and survive. Non-interactive installs take each module's
-`default` (slices yes, articles/locations/testimonials/vacancies no).
+`default` (articles and reviews: no).
+
+**Modules never gate component files.** `page_builder.yaml`, `basecamp.css` and `basecamp.js` reference
+every section and the installer can't edit them, so a section's files always ship; a module only adds
+what nothing references (collection config, blueprints) or a composer dependency. A section that needs
+something optional guards itself (`has_reviews`) and renders nothing without it.
 
 ### Dependencies between components
 
@@ -136,8 +159,7 @@ text renders through the bard loop, and the bard sets render `faq_accordion`, `s
   `fields: [{import: sections.{handle}}]`). Groups are editor-facing only — saved content stores just
   the set `type`, so moving a set between groups never breaks content. Sites remove the stanzas
   they don't want.
-- The page blueprint imports it unqualified: `import: page_builder`. Same for the slice and
-  testimonials blueprints.
+- The page blueprint imports it unqualified: `import: page_builder`. Same for the slice blueprint.
 - The loop `core/page_builder/_page_builder.antlers.html` dispatches each set to
   `{{ partial src="sections/{type}/{type}" }}` → `resources/views/sections/{type}/_{type}.antlers.html`
   (the partial tag only underscores the last segment). So **folder name = set handle, snake_case**,
@@ -224,7 +246,7 @@ and section-header text renders through the bard loop — which is why the bard 
 - Templates carry **only BEM classes — no inline Tailwind**. Exception: the `layout.antlers.html`
   stub is host scaffolding — its skip link uses `sr-only focus:not-sr-only` utilities.
 - **Design tokens: one file, one `@theme` block.** `resources/css/theme.css` (shipped, site-owned, imported
-  first by `basecamp.css`; re-installing overwrites it, updates are merged by diffing it against the vendor
+  first by `basecamp.css`; re-installing overwrites it, updates are merged by diffing it against the kit repo's
   copy) declares **every token directly as a Tailwind theme variable** — `--color-primary`, `--color-footer`,
   `--radius-media`, `--header-logo-height`, … — so each is a CSS variable and a utility at once
   (`bg-footer`, `rounded-media`). No shadcn `--x` + `@theme inline { --color-x: var(--x) }` mapping layer
@@ -236,7 +258,7 @@ and section-header text renders through the bard loop — which is why the bard 
   **No other stylesheet declares a value** — a site must be able to replace any component stylesheet with
   upstream's; a new token goes in `theme.css` under its heading. Component CSS may *re-point* a token on a
   surface (`--color-ring: var(--color-ring-on-surface)` on the primary band, footer, hero overlay,
-  cover/location card bodies) but never set a literal. Keyframes live with their one user (`logos.css`).
+  cover card bodies) but never set a literal. Keyframes live with their one user (`logos.css`).
   Tailwind drops tokens nothing uses. **Multisite**: the layout's `<html data-site="{{ site:handle }}">`;
   a site's extra brands are `[data-site="x"] {…}` blocks at the end of `theme.css`. Colors use
   **surface + `*-foreground` pairing**: `background`/`foreground`, `card`, `popover`, `primary`,
@@ -245,7 +267,7 @@ and section-header text renders through the bard loop — which is why the bard 
   Convention: **`accent`** = light brand tint, **`muted`** = neutral hover/subtle surface + dim text,
   **`button`** = the primary-button fill (separate from `primary`; ships green), **`footer`** (defaults to
   `primary`), **`header`** (defaults to `background`), **`page-header`** (defaults to `accent`),
-  **`overlay`** = the dark layer over images (hero overlay, cover/location scrims; strengths stay per
+  **`overlay`** = the dark layer over images (hero overlay, the cover card scrim; strengths stay per
   component). Repeated light values are references (`--color-card: var(--color-background)`), and colors
   that differ in dark mode are one `light-dark(<light>, <dark>)` value each. Widths are
   `--container-{narrow|content|wide|page}` (`max-w-*`), the section gap is `--spacing-section`;
@@ -280,14 +302,12 @@ and section-header text renders through the bard loop — which is why the bard 
   `core/button/_button`, which builds `tel:`/`mailto:`/wa.me hrefs from the button fieldset's `link_type` — its
   keys are `tel`/`email`, unlike the *link* fieldset's `mail`. One file: `submit="true"` swaps the `<a>`
   for a `<button type="submit">`. It takes **no `title` param**: it is always a pair and renders just
-  `{{ slot }}` — text, and an `{{ svg }}` icon before or after it if wanted (no icon fields, so editors
+  `{{ slot }}` — text, and an inline `<svg>` icon before or after it if wanted (no icon fields, so editors
   can't add icons in the CP). Content-driven buttons pass the `core.button` `title` field as the slot:
   `{{ partial src="core/button/button" }}{{ title }}{{ /partial }}`.
 - **Composable footer.** Driven by the `footer` global's `columns` replicator; `shell/footer/_footer`
-  dispatches each set to `shell/footer/columns/_{type}.antlers.html`. Column sets: `about`, `contact` (one location → its
-  address, hours and contact with `company:contact` as `:fallback`; otherwise `company:contact`, plus a
-  `.footer__locations` list of names (linked when routed) for several — deliberately not every location in
-  full; ends with `components/contact/_business_ids`), `opening_hours` (no output without locations), `nav` (one column per top-level nav item; picker falls back `menu:handle ?? menu ?? 'footer_nav'`).
+  dispatches each set to `shell/footer/columns/_{type}.antlers.html`. Column sets: `about`, `contact` (the Company address, contact,
+  hours, socials and `components/contact/_business_ids`), `opening_hours` (the Company hours; no output when no day is filled), `nav` (one column per top-level nav item; picker falls back `menu:handle ?? menu ?? 'footer_nav'`).
   `.footer__grid` uses `repeat(auto-fit, minmax(11rem,1fr))` at `lg`. **Toggle gotcha:** never
   `{{ if show_x ?? true }}` — `??` is non-strict, a saved `false` falls through; defaults live in
   the blueprint (`default: true`) and templates read the toggle plainly. The footer renders
@@ -305,55 +325,31 @@ and section-header text renders through the bard loop — which is why the bard 
   through **one** partial, `components/testimonial/_testimonial.antlers.html` — presence-driven (`stars`
   optional → the star row *is* the review-ness; `url` renders "Verder lezen" else the Alpine clamp
   toggle, `x-data="review"` from `resources/js/components/review_clamp/review-clamp.js`). `components.testimonial` is the
-  single source of truth: the inline grid imports it, and so does the `testimonials_collection`
-  feature's blueprint (a dated **routed** collection, tabbed with a full page builder for detail
-  pages). Grid `name`/`url` map to entry `title`/`permalink`. The Google `reviews` section
-  (`sections/reviews/_review` in `_review_masonry` or the autoplaying `_review_carousel`, picked by `reviews_variant`; collection-only) is a *different shape* and stays separate.
+  single source of truth: the inline grid imports it, and a site's own testimonials collection
+  (the kit ships none) imports it in its blueprint. Grid `name`/`url` map to entry `title`/`permalink`. The Google `reviews` section
+  (`sections/reviews/_review` in `_review_masonry` or the autoplaying `_review_carousel`, picked by `reviews_variant`; collection-only) is a *different shape* and stays separate. Its `reviews`
+  collection comes from the optional `letsdeploy/statamic-reviews` addon (the `reviews` module), so
+  `_reviews` wraps everything in `{{ if has_reviews }}` and renders nothing without it.
 - **Floating corner action.** Configured by the `floating_action` global,
   `shell/floating_action/_floating_action.antlers.html`, included once from `shell/footer/_footer`. `type`
   switch: `whatsapp` (default; `company:contact:whatsapp`) or `button` (labelled pill from a `button`
   group). No global → WhatsApp branch.
-- **Locations.** Optional (`locations` module, installs `team` too). Templates guard every
-  `{{ collection:locations }}` / `collection:count` with `has_locations` — a cascade variable set in
-  `ServiceProvider` (`Collection::handleExists('locations')`) — because the collection tag throws on a
-  missing collection: `{{ location_count = 0 }}{{ if has_locations }}{{ location_count = {collection:count in="locations"} }}{{ /if }}`
-  (assignments inside `if` persist). Physical places are entries in the `locations` collection (orderable, unrouted by
-  default — a site opts into location pages by adding a `route`); people are entries in `team`, picked
-  per location through an entries field (one person can work at several places). There is **no default
-  location**: a single-location site simply has one entry. Templates never branch on "single vs multiple" data shape — they count
-  (`{{ location_count = {collection:count in="locations"} }}`, a tag result that *does* capture fine)
-  and loop `{{ collection:locations }}`. A location: `title`, `featured_image`, `team` + `team_label`,
-  `cta` (a `core.button` group), `opening_hours` (`components.opening_hours`), and two CP sections — `contact`
-  (group of `components.contact_details`: phone, email, whatsapp) and `address` (`components.address`)
-  — plus a Page tab with the page builder for routed sites. Inside a
-  location loop, an unrouted entry's `url` is empty and does **not** fall through to the page's `url`.
-- **Team.** Ships in the `locations` module (config + blueprint only). People are entries in the `team` collection (orderable, unrouted by default — like locations, a
-  site opts into member pages by adding a `route`). A member: `title` (name), `role`, `content` (short
-  textarea description) and `featured_image` in the sidebar, plus a Page tab with the page builder for
-  routed sites. `title`/`content`/`featured_image` are the plain card field names, so the `cards` section
-  lists members with the ordinary `default` card (`cards_collection: team`) — no team-specific variant;
-  routed members link their card. `role` is not rendered on cards.
-- **Contact details belong to the Company; a location may override them.** `company:contact` (a group of
-  `components.contact_details`: phone, email, whatsapp) is the business's contact and works without
-  locations (a zzp'er). A location's `contact` group is an optional per-field override; its `address` is
-  location-only. Socials exist only on the Company global (no per-location socials for now). The Company
-  global also holds `info`, `registration_date`, `kvk`/`btw`, `badges` and `socials` (`components.socials`).
-  `_contact` takes `:source` plus an optional `:fallback` (per field `source:x ?? fallback:x`); `_address`
-  takes `:source` and renders nothing without it; `_socials` takes no source and always shows
-  `company:socials`. Rule: **location-bound** spots (`location_hours`, footer contact with one location)
-  pass `:source="contact" :fallback="company:contact"`; **business-wide** spots (floating WhatsApp, form
-  WhatsApp CTA) read `company:contact` only; `asset_with_contact` lists `company:contact` unprefixed and
-  then each location's own `contact` prefixed with its title (only fields the location fills). wa.me links use `regex_replace('[^0-9]', '')`
-  (POSIX ERE — no delimiters). The social icon svgs ship in `resources/svg`. **Opening hours** live
-  only on locations (no company fallback); `components/opening_hours` picks `single` for one location and
-  `by_day` (per-weekday rows listing every location, via `opening_hours[day]`) for several;
-  `_table` is presence-driven and takes an optional `caption` param.
-- **Vacancies.** The `vacancies` module is config + blueprint only: `content/collections/vacancies.yaml`
-  (route `/vacatures/{slug}`, `structure` with `max_depth: 1` for manual order, no `template`, so the
-  default page-builder template renders it) and `resources/blueprints/collections/vacancies/vacancy.yaml`
-  (`title` "Job title", `content` textarea "Summary", `import: page_builder`, sidebar `icon` xor
-  `featured_image`, `slug`). The field names match what `components/card` reads, so the listing is
-  the `cards` set with Source → Collection, Vacancies, Variant → Default. No views, no section.
+- **Company is the only source of business details.** The Company global holds `contact` (a group of
+  `components.contact_details`: phone, email, whatsapp), `address` (`components.address`),
+  `opening_hours` (`components.opening_hours`), `socials` (`components.socials`), plus `info`,
+  `registration_date`, `kvk`/`btw`, `badges` and `usps`. One business, one address, one set of hours:
+  there is **no locations or team collection** and no per-location override. `_contact`, `_address`
+  and `opening_hours/_table` still take their data as a param (`:source` / `:hours`) and render nothing
+  without it — the kit always passes the Company groups, and the param is the extension point for a
+  site that builds its own locations. `_socials` and `_business_ids` read the Company global directly.
+  `location_hours` is one card (address, contact, hours with today highlighted, optional image);
+  `asset_with_contact` lists the Company phone/WhatsApp/email. wa.me links use `regex_replace('[^0-9]', '')`
+  (POSIX ERE — no delimiters). `_table` is
+  presence-driven and takes optional `caption`, `list` and `highlight_today` params.
+- **Card contract (how a site adds its own collection).** `components/card` reads `title`, `content`
+  or `excerpt`, `featured_image`, `icon`, `date`, `url` and `card_meta` from the entry. A site-built
+  collection (team, vacancies, treatments…) that uses those handles is listed by the `cards` set with
+  Source → Collection and needs no views; give it a `route` and `import: page_builder` for detail pages.
 - **Articles.** The `articles` feature ships a dated `articles` collection (`content/collections/articles.yaml`,
   route `/artikelen/{slug}`, template `features/articles/show`), its blueprint (`import: features.article`) and
   the folder — whose `show.antlers.html` *is* the collection template (a non-underscored view, so
@@ -374,8 +370,8 @@ and section-header text renders through the bard loop — which is why the bard 
   (`x-trap` on the open mobile menu) plugins — `basecamp.js` calls `Alpine.plugin(…)` for both, which doesn't break the
   never-import-`alpinejs` rule; the header additionally uses **GSAP** (sidenav stagger), the stories section
   **Embla Carousel** and the reviews `carousel` variant Embla plus **`embla-carousel-autoplay`** — all host-bundle deps. Images use **spatie/statamic-responsive-images** (`type: responsive`,
-  `{{ responsive:image }}`), required by the package.
-- **JSON-LD is built in PHP, never inlined in Antlers.** `src/Tags/JsonLd.php` (spatie/schema-org
+  `{{ responsive:image }}`), one of the kit's `dependencies`.
+- **JSON-LD is built in PHP, never inlined in Antlers.** `app/Tags/JsonLd.php` (spatie/schema-org
   fluent builders) reads everything from the cascade via `$this->context`, so call sites take no
   params: `{{ push:json_ld }}{{ json_ld:article }}{{ /push:json_ld }}` (likewise `json_ld:faq`;
   renders nothing when the questions grid is empty). The layout stub renders `{{ stack:json_ld }}`
@@ -399,6 +395,13 @@ and section-header text renders through the bard loop — which is why the bard 
 5. Install the kit into a fresh site and check it renders (see Commands).
 
 ## Conventions & gotchas
+
+- **No icon files, no icon set.** The kit ships no `resources/svg`. Every icon a template renders is
+  inline `<svg … aria-hidden="true" viewBox="0 0 640 640">` markup carrying the
+  component's BEM class; the drawings are the few Font Awesome icons the templates need (see
+  `resources/docs/icons/README.md`). Icon *fields* use Statamic's built-in set (no `set:` key). The kit
+  once shipped the full Font Awesome set, which breaks their terms; it was purged from the git
+  history. Never bring back an icon folder or ship an icon set as files — a site with its own licence adds its icons in its own repo.
 
 - **No inline comments in component files** (Antlers `{{# #}}`, CSS `/* */`, JS `//`). Everything
   worth explaining — params, presence rules, gotchas, accessibility reasons — goes in the

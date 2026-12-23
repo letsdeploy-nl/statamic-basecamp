@@ -1,6 +1,6 @@
 <?php
 
-namespace Letsdeploy\StatamicBasecamp\Tags;
+namespace App\Tags;
 
 use Spatie\SchemaOrg\Schema;
 use Statamic\Fields\Value;

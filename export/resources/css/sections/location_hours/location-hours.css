@@ -1,20 +1,8 @@
 .location-hours {
-    @apply flex flex-col gap-6;
-}
-
-.location-hours__tabs {
-    @apply grid grid-cols-2 gap-2 sm:flex sm:flex-wrap;
-}
-
-.location-hours__tab {
-    @apply justify-center;
-}
-
-.location-hours__panel {
     @apply grid grid-cols-1 gap-6;
 }
 
-.location-hours--with-image .location-hours__panel {
+.location-hours--with-image {
     @apply md:grid-cols-2;
 }
 
@@ -32,14 +20,6 @@
 
 .location-hours__details .contact {
     @apply mt-2 flex-row flex-wrap gap-3;
-}
-
-.location-hours__actions {
-    @apply mt-auto pt-2;
-}
-
-.location-hours__actions .button {
-    @apply w-full justify-center;
 }
 
 .location-hours__media {

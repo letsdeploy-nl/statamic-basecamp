@@ -2,10 +2,6 @@
     @apply flex flex-col items-start gap-2;
 }
 
-.contact__location-name {
-    @apply font-medium text-foreground;
-}
-
 .address {
     @apply flex flex-col not-italic;
 }

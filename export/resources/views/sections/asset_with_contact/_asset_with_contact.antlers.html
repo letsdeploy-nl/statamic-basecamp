@@ -4,12 +4,7 @@
             {{ responsive:image class="asset-with-contact__image" }}
         </div>
         <ul class="asset-with-contact__list">
-            {{ partial src="sections/asset_with_contact/links" :source="company:contact" prefix="" /}}
-            {{ if has_locations }}
-                {{ collection:locations }}
-                    {{ partial src="sections/asset_with_contact/links" :source="contact" :prefix="title" /}}
-                {{ /collection:locations }}
-            {{ /if }}
+            {{ partial src="sections/asset_with_contact/links" :source="company:contact" /}}
         </ul>
     </div>
 {{ /partial }}

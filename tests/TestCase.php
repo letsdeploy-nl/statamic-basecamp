@@ -2,13 +2,12 @@
 
 namespace Letsdeploy\StatamicBasecamp\Tests;
 
-use Letsdeploy\StatamicBasecamp\ServiceProvider;
 use Statamic\Addons\Manifest;
 use Statamic\Testing\AddonTestCase;
 
 abstract class TestCase extends AddonTestCase
 {
-    protected string $addonServiceProvider = ServiceProvider::class;
+    protected string $addonServiceProvider = TestServiceProvider::class;
 
     protected function getPackageProviders($app)
     {

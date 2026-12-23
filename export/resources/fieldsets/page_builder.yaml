@@ -102,7 +102,7 @@ fields:
             reviews:
               display: Reviews
               icon: favorite-star
-              instructions: 'Pulls customer reviews from the reviews source and displays them in this section.'
+              instructions: 'Shows the newest Google reviews. Needs the Reviews addon (letsdeploy/statamic-reviews); shows nothing without it.'
               fields:
                 -
                   import: sections.reviews
@@ -133,14 +133,14 @@ fields:
             asset_with_contact:
               display: 'Asset with contact'
               icon: layout-split-right
-              instructions: 'Image beside the Company contact links. Locations with contact details of their own add their own labelled links.'
+              instructions: 'Image beside the Company contact links: phone, WhatsApp and email.'
               fields:
                 -
                   import: sections.asset_with_contact
             location_hours:
               display: 'Location hours'
               icon: time-clock
-              instructions: 'Opening hours, address and booking button per location, with today highlighted. Several locations get tabs. Needs the Locations collection.'
+              instructions: 'The Company address, contact details and opening hours in one card, with today highlighted and an optional image.'
               fields:
                 -
                   import: sections.location_hours

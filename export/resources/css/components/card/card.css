@@ -107,21 +107,3 @@
 .card--variant-cover .card__cta-icon {
     @apply w-5;
 }
-
-.card--variant-location {
-    @apply flex min-h-[32rem] flex-col justify-end;
-}
-
-.card--variant-location .card__media {
-    @apply absolute inset-0 -z-10 aspect-auto;
-}
-
-.card--variant-location .card__body {
-    --color-ring: var(--color-ring-on-surface);
-    @apply space-y-3 p-6 pt-32;
-    @apply bg-linear-to-t from-overlay/85 via-overlay/60 to-transparent text-overlay-foreground;
-}
-
-.card--variant-location .card__team strong {
-    @apply font-semibold;
-}

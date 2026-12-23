@@ -3,13 +3,6 @@ fields:
   -
     import: core.section_header
   -
-    handle: show_image
-    field:
-      type: toggle
-      display: 'Show image'
-      instructions: 'Show each location''s featured image next to its opening hours (below the card on mobile).'
-      default: true
-  -
     handle: image
     field:
       type: assets
@@ -17,8 +10,6 @@ fields:
       max_files: 1
       mode: list
       display: Image
-      instructions: 'For sites without the Locations collection: shown next to the Company opening hours card (below the card on mobile). With locations, each location''s featured image is used.'
-      if:
-        show_image: 'equals true'
+      instructions: 'Optional. Shown next to the opening hours card (below it on mobile).'
   -
     import: core.section_settings

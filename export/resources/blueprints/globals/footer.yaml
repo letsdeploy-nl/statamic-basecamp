@@ -42,7 +42,7 @@ tabs:
                             instructions: 'Leave empty to use the company info text.'
                     contact:
                       display: Contact
-                      instructions: 'The Company contact details. With one location: its address, opening hours and any contact details of its own instead. With several: the Company contact details plus a list of the locations. KVK and VAT numbers show when filled on the Company global.'
+                      instructions: 'The Company address, contact details and opening hours. KVK and VAT numbers show when filled on the Company global.'
                       fields:
                         -
                           handle: heading
@@ -73,7 +73,7 @@ tabs:
                             width: 50
                     opening_hours:
                       display: 'Opening hours'
-                      instructions: 'With one location: its opening hours. With several: a list of the locations, linked to their pages when the Locations collection has a route. Shows nothing without locations.'
+                      instructions: 'The Company opening hours. Shows nothing when no day is filled.'
                       fields:
                         -
                           handle: heading

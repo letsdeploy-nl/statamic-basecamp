@@ -4,7 +4,7 @@ A grid (1 / 2 / 3 columns at mobile / `md` / `lg`) of testimonial cards, authore
 
 ## Usage
 
-It ships in the page builder as the `testimonials` set; remove that stanza from `resources/fieldsets/page_builder.yaml` to hide it from editors. To source from a collection, install the optional `testimonials` starter-kit module (a dated, routed `testimonials` collection at `/testimonials/{slug}`) or use any collection whose blueprint imports `components.testimonial`. The clamp toggle needs the `review_clamp` JS (imported from `resources/js/basecamp.js`, Alpine.js required).
+It ships in the page builder as the `testimonials` set; remove that stanza from `resources/fieldsets/page_builder.yaml` to hide it from editors. The kit ships no testimonials collection. To source from one, create a collection whose blueprint does `import: components.testimonial` next to a `title` (the name); a dated one sorts newest first.
 
 ## Fields
 
@@ -26,7 +26,7 @@ Plus the shared section header and section settings.
 
 ## Notes
 
-- The card reads `name ?? title` and `url`, so inline items and collection entries render through the same partial. A routed collection entry always has a `url`, so collection cards always show the "Verder lezen" link to the entry's detail page.
+- The card reads `name ?? title` and `url`, so inline items and collection entries render through the same partial. An entry of a routed collection has a `url`, so its card shows the "Verder lezen" link to the entry's page; entries of an unrouted collection get the clamp toggle instead.
 - The card is presence-driven: the star row only renders with `stars`; with a `url` the footer shows a "Verder lezen" link, otherwise a "Lees verder" / "Lees minder" clamp toggle that only appears when the text overflows.
 - The Google `reviews` masonry is a different shape and a separate section.
 

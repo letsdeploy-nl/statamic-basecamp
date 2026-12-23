@@ -37,7 +37,7 @@ Article listings are not part of this component. Use the `cards` page-builder se
 - Read time is `content | bard_text | strip_tags | word_count | divide:200 | ceil`, followed by "min leestijd". `bard_text` receives the augmented Bard array, so `strip_tags` comes after it. A bare `strip_tags` on Bard with sets throws a TypeError.
 - The date's `datetime` attribute is `Y-m-d` and the visible date is `d-m-Y`. The avatar only renders when the user has an `avatar`.
 - Share links go to WhatsApp, LinkedIn, Facebook and X with the URL-encoded `permalink` (X also gets the title). They open in a new tab. They are icon-only with Dutch `aria-label`s ("Deel via …"), and the icons come from `resources/svg`.
-- JSON-LD is built in PHP, not inlined in Antlers. The `json_ld:article` tag (`src/Tags/JsonLd.php`) reads title, content, date, last modified, permalink, featured image and author from the entry. The layout prints the result in `<head>` via `{{ stack:json_ld }}`.
+- JSON-LD is built in PHP, not inlined in Antlers. The `json_ld:article` tag (`app/Tags/JsonLd.php`) reads title, content, date, last modified, permalink, featured image and author from the entry. The layout prints the result in `<head>` via `{{ stack:json_ld }}`.
 - The related block takes the collection from the current entry (`collection:handle`), so it works for any collection that uses this template.
 - The user-facing strings are hard-coded in Dutch: "min leestijd", "Deel dit artikel", "Meer artikelen".
 
