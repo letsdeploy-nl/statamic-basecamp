@@ -214,7 +214,7 @@ and section-header text renders through the bard loop — which is why the bard 
   that render another component (`_faq`, `_badges`, `_opening_hours`, `_buttons`) delegate to it,
   hence bard uses them.
 
-### Styling: BEM + Tailwind `@apply` (see README.md for the full token contract)
+### Styling: BEM + Tailwind `@apply` (see `resources/docs/theme/README.md` for the full token contract)
 
 - **One stylesheet per component**, named after it in kebab-case (`section-header.css`), holding all
   its BEM blocks — base block first, then variants. The `--variant-{v}` modifier mirrors the
