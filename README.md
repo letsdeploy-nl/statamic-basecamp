@@ -40,8 +40,8 @@ site does not depend on it, and no `composer update` can change how it looks.
 - **One theme file.** Every color, font, width and radius is a token in `resources/css/theme.css`.
 - **Dark mode** that follows the visitor's system setting — pure CSS, no toggle, no flash.
 - **Accessibility built in**: visible focus rings, keyboard-operable menus, a skip link, reduced-motion support.
-- **Slices** for reusable blocks, and two optional extras picked during install: articles, and Google reviews through an addon.
-- **JSON-LD** for articles and FAQs.
+- **Slices** for reusable blocks, and optional Google reviews through an addon.
+- **JSON-LD** for FAQs.
 
 ## Requirements
 
@@ -139,14 +139,11 @@ stylesheet to `resources/css/basecamp.css`. The page builder picks it up by its 
 ## Collections
 
 The kit ships the `pages` blueprint and a `slices` collection (reusable page-builder blocks for the
-**Slice** section). The installer offers two extras; neither is required.
+**Slice** section). The installer offers one extra: the
+[`letsdeploy/statamic-reviews`](https://github.com/letsdeploy-nl/statamic-reviews) addon, which fills a
+`reviews` collection from Google for the **Reviews** section (it shows nothing without the addon).
 
-| Module | Adds | Show it on a page with |
-| --- | --- | --- |
-| Articles | Dated articles at `/artikelen/{slug}`, with their own detail template | **Cards** → Source: Collection, Variant: Cover (turn on Pagination for an index page) |
-| Reviews | The [`letsdeploy/statamic-reviews`](https://github.com/letsdeploy-nl/statamic-reviews) addon, which fills a `reviews` collection from Google | the **Reviews** section (it shows nothing without the addon) |
-
-Anything else — team, vacancies, locations, testimonials — is yours to build. Give a collection's
+Anything else — articles, team, vacancies, locations, testimonials — is yours to build. Give a collection's
 blueprint the fields the card reads (`title`, `content`, `featured_image` or `icon`) and the
 **Cards** section lists it; add a `route` and `import: page_builder` for detail pages. The business's
 address, contact details and opening hours live on the Company global.
@@ -166,8 +163,7 @@ resources/
 ```
 
 Components are grouped as `core` (section wrapper, buttons, rich text), `components` (cards,
-contact details, opening hours…), `shell` (header, footer), `sections` (the page-builder blocks) and
-`features` (articles).
+contact details, opening hours…), `shell` (header, footer) and `sections` (the page-builder blocks).
 
 Templates use BEM class names only; the styling lives in the component's stylesheet, written with
 Tailwind's `@apply` and the theme tokens.
@@ -185,7 +181,6 @@ places to start:
 | Header navigation and actions | [`shell/header`](export/resources/docs/shell/header/README.md) |
 | Footer columns | [`shell/footer`](export/resources/docs/shell/footer/README.md) |
 | Contact details, address and opening hours | [`components/contact`](export/resources/docs/components/contact/README.md) |
-| Articles | [`features/articles`](export/resources/docs/features/articles/README.md) |
 | Background patterns | [`core/pattern`](export/resources/docs/core/pattern/README.md) |
 
 ## Updating

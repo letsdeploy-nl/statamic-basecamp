@@ -2,7 +2,6 @@
 
 namespace Letsdeploy\StatamicBasecamp\Tests;
 
-use Illuminate\Support\Carbon;
 use Statamic\Facades\Antlers;
 
 class JsonLdTagTest extends TestCase
@@ -46,54 +45,5 @@ class JsonLdTagTest extends TestCase
     public function test_faq_renders_nothing_without_questions(): void
     {
         $this->assertNull($this->schema('json_ld:faq', ['questions' => []]));
-    }
-
-    public function test_article_omits_optional_properties_when_absent(): void
-    {
-        $schema = $this->schema('json_ld:article', [
-            'title' => 'Titel & zo',
-            'content' => [
-                ['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'Inhoud.']]],
-            ],
-            'date' => Carbon::parse('2026-01-02T10:00:00+00:00'),
-            'last_modified' => Carbon::parse('2026-01-03T11:00:00+00:00'),
-            'permalink' => 'https://example.com/artikelen/titel',
-        ]);
-
-        $this->assertEquals('Article', $schema['@type']);
-        $this->assertEquals('Titel & zo', $schema['headline']);
-        $this->assertEquals('Inhoud.', $schema['description']);
-        $this->assertEquals('2026-01-02T10:00:00+00:00', $schema['datePublished']);
-        $this->assertEquals('2026-01-03T11:00:00+00:00', $schema['dateModified']);
-        $this->assertEquals('https://example.com/artikelen/titel', $schema['mainEntityOfPage']);
-
-        // No featured image or author → keys omitted entirely, not null.
-        $this->assertArrayNotHasKey('image', $schema);
-        $this->assertArrayNotHasKey('author', $schema);
-    }
-
-    public function test_article_includes_the_featured_image_when_present(): void
-    {
-        // Augmented shape: the responsive fieldtype yields ['src' => <asset>].
-        $asset = new class
-        {
-            public function absoluteUrl(): string
-            {
-                return 'https://example.com/img/hero.jpg';
-            }
-        };
-
-        $schema = $this->schema('json_ld:article', [
-            'title' => 'Titel',
-            'content' => [
-                ['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'Inhoud.']]],
-            ],
-            'date' => Carbon::parse('2026-01-02T10:00:00+00:00'),
-            'last_modified' => Carbon::parse('2026-01-03T11:00:00+00:00'),
-            'permalink' => 'https://example.com/artikelen/titel',
-            'featured_image' => ['src' => $asset],
-        ]);
-
-        $this->assertEquals('https://example.com/img/hero.jpg', $schema['image']);
     }
 }

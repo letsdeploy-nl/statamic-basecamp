@@ -18,7 +18,7 @@ Editors configure it in the Floating action global. `type` picks the variant (`w
 - `resources/css/shell/floating_action/floating-action.css` holds `.floating-action` (fixed `right-3 bottom-3`, `z-20` so it stays under the sticky header (`z-30`) and its mobile menu, shadow) and the modifiers `--variant-whatsapp` (a 16×16 round button on the `--color-whatsapp` / `--color-whatsapp-foreground` tokens in `resources/css/theme.css`) and `--variant-button` (a rounded pill on the `button` color tokens). It also has the elements `__icon` and `__label` (`whitespace-nowrap`).
 - Related files outside the folder:
   - `resources/blueprints/globals/floating_action.yaml` defines the Floating action global. Its `type` field is a button group (`whatsapp` | `button`). Its `button` group has the fields `import: core.link` and `icon` (an icon field from the `site` set) and only shows when `type` is `button`.
-  - `resources/fieldsets/shell/floating_action.yaml` holds the `hide_floating_action` toggle (default off), imported in the sidebar of the page and article blueprints. Import it into any other routed collection's blueprint to get the toggle there.
+  - `resources/fieldsets/shell/floating_action.yaml` holds the `hide_floating_action` toggle (default off), imported in the sidebar of the page blueprint. Import it into any other routed collection's blueprint to get the toggle there.
   - `content/globals/floating_action.yaml` is the global set file. The CP needs it for the global to appear.
 
 ## Notes

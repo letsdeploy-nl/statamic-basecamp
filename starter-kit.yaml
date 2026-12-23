@@ -18,11 +18,6 @@ export_paths:
   - content/globals
   - content/navigation
 modules:
-  articles:
-    prompt: 'Add articles (dated `articles` collection at /artikelen/{slug})?'
-    export_paths:
-      - content/collections/articles.yaml
-      - resources/blueprints/collections/articles
   reviews:
     prompt: 'Add Google reviews (installs letsdeploy/statamic-reviews, which fills the `reviews` collection the Reviews section reads)?'
     dependencies:

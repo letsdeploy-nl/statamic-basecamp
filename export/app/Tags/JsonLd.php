@@ -3,39 +3,12 @@
 namespace App\Tags;
 
 use Spatie\SchemaOrg\Schema;
-use Statamic\Fields\Value;
 use Statamic\Modifiers\Modify;
 use Statamic\Tags\Tags;
 
 class JsonLd extends Tags
 {
     protected static $handle = 'json_ld';
-
-    /**
-     * {{ json_ld:article }}
-     *
-     * Article schema, read from the article entry's cascade (the article
-     * fieldset). Optional fields (featured_image, author) are omitted, not null.
-     */
-    public function article(): string
-    {
-        $schema = Schema::article()
-            ->headline((string) $this->context->value('title'))
-            ->description($this->plainText($this->context->get('content'), truncate: 160))
-            ->datePublished($this->context->value('date'))
-            ->dateModified($this->context->value('last_modified'))
-            ->mainEntityOfPage((string) $this->context->value('permalink'));
-
-        if ($image = $this->featuredImageUrl()) {
-            $schema->image($image);
-        }
-
-        if ($author = $this->context->value('author')) {
-            $schema->author(Schema::person()->name($author->name()));
-        }
-
-        return $schema->toScript();
-    }
 
     /**
      * {{ json_ld:faq }}
@@ -70,17 +43,5 @@ class JsonLd extends Tags
         }
 
         return (string) $text;
-    }
-
-    private function featuredImageUrl(): ?string
-    {
-        // The responsive fieldtype augments to an array of Values; `src` wraps the Asset.
-        $asset = $this->context->value('featured_image')['src'] ?? null;
-
-        if ($asset instanceof Value) {
-            $asset = $asset->value();
-        }
-
-        return $asset?->absoluteUrl();
     }
 }

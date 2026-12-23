@@ -4,7 +4,7 @@ A grid of cards (1 / 2 / 3 columns at mobile / `md` / `lg`), either pulled from 
 
 ## Usage
 
-It ships in the page builder as the `cards` set; remove that stanza from `resources/fieldsets/page_builder.yaml` to hide it from editors. This is also the listing for the articles feature: point it at the articles collection.
+It ships in the page builder as the `cards` set; remove that stanza from `resources/fieldsets/page_builder.yaml` to hide it from editors. It is the listing for any collection a site builds: point it at the collection.
 
 ## Fields
 
@@ -31,7 +31,7 @@ Plus the shared section header and section settings.
 ## Notes
 
 - **Grid:** `.cards` is a CSS grid with 1 / 2 / 3 columns (base / `md` / `lg`). A row with fewer cards (a single row of two, or the last row of seven) starts at the left. Cards in a row share the row's height.
-- Collection entries use the collection's own sort order: newest first for dated collections like articles, the drag-and-drop order for orderable (structured) ones.
+- Collection entries use the collection's own sort order: newest first for dated collections, the drag-and-drop order for orderable (structured) ones.
 - Paginating changes the `collection` tag's shape: entries nest in `{{ entries }}` and the page meta lands in scope as `{{ paginate }}`. That is why the paginated branch is separate and renders `components/pagination/pagination` inside the tag pair.
 - Entry cards read `title`, `excerpt` (falling back to `content`), `featured_image`, `url` and an optional `card_meta` from the entry, the same names the custom grid uses.
 - Picked entries are augmented entries, so they render exactly like collection cards; unpublished entries are left out by the entries fieldtype.

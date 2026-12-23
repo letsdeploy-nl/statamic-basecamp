@@ -16,12 +16,12 @@ kit** (`starter-kit.yaml`, not `updatable`: the package is removed from the site
   on a branch and `git checkout`s its brand/builder/content) and reviews `git diff`.
 - **`export/` mirrors a site's tree.** Statamic copies the `export_paths` from `export/` to the same
   paths in the site — a plain copy, **no transforms**, no manifest, no install state. The `slices`
-  collection always ships. Two optional **modules** (prompted on install): `articles` carries that
-  collection's config + blueprint, and `reviews` copies nothing — it only requires the
+  collection always ships. One optional **module** (prompted on install): `reviews` copies nothing — it only requires the
   `letsdeploy/statamic-reviews` addon (module `dependencies`), which provides the `reviews` collection
-  the Reviews section reads. **The kit ships no other collections**: locations, team, testimonials and
-  vacancies were removed — a site that needs one builds it itself, on the same field names the
-  components read (see Card contract below). Don't re-add them. The two composer
+  the Reviews section reads. **The kit is the website, not its content types**: it ships no other
+  collections. Articles, locations, team, testimonials and vacancies were all removed — a site that
+  needs one builds it itself, on the same field names the components read (see Card contract below).
+  Don't re-add them. The two composer
   packages the components need (`spatie/statamic-responsive-images`, `spatie/schema-org`) are the kit's
   top-level `dependencies`, so they land in the site's own `composer.json`. The setup steps (entry
   lines, font) are in the README.
@@ -31,7 +31,7 @@ kit** (`starter-kit.yaml`, not `updatable`: the package is removed from the site
   to `bootstrap/providers.php` with Laravel's `ServiceProvider::addProviderToBootstrapFile()`
   (idempotent). Keep the hook to that — no file transforms.
 - **One folder per component, in `resources/views/{group}/{name}/`** (Angular-style), grouped by
-  type (`core`, `components`, `shell`, `sections`, `features`), always the same shape: the entry
+  type (`core`, `components`, `shell`, `sections`), always the same shape: the entry
   view `_{name}.antlers.html`, other helper partials at the root, and partials dispatched by name
   in a named subfolder — `variants/` (section_header, hero, card), `sets/` (bard), `columns/`
   (footer), `nav/` (header). Only views live here.
@@ -59,7 +59,7 @@ composer install                 # PHP deps (Statamic 6, spatie/statamic-respons
 bun install                      # JS deps (only @tailwindcss/typography + TS types; no build step)
 
 vendor/bin/phpunit               # run tests (Orchestra Testbench + Statamic AddonTestCase)
-vendor/bin/phpunit --filter test_article   # run a single test
+vendor/bin/phpunit --filter test_faq       # run a single test
 composer pint                    # code style
 ```
 
@@ -94,10 +94,10 @@ php please starter-kit:install letsdeploy/statamic-basecamp   # existing site (o
 ### Package layout
 
 ```
-starter-kit.yaml               # export_paths, dependencies, the articles/reviews modules
+starter-kit.yaml               # export_paths, dependencies, the reviews module
 StarterKitPostInstall.php      # registers App\Providers\BasecampServiceProvider in bootstrap/providers.php
 export/                        # everything a site gets, at its site path:
-  resources/views/{group}/{name}/  # one folder per component; group = core|components|shell|sections|features
+  resources/views/{group}/{name}/  # one folder per component; group = core|components|shell|sections
   resources/css/{group}/{name}/    # its stylesheet (mirrors views/)
   resources/css/theme.css        # every token, one @theme block — the site's brand
   resources/js/{group}/{name}/     # its script, if any
@@ -105,9 +105,9 @@ export/                        # everything a site gets, at its site path:
   resources/views/layout.antlers.html, default.antlers.html, errors/404.antlers.html
   resources/fieldsets/{group}/*.yaml    # component fieldsets
   resources/fieldsets/page_builder.yaml # every section's stanza
-  resources/blueprints/…       # page, slice, globals, main_nav (+ articles via its module)
+  resources/blueprints/…       # page, slice, globals, main_nav
   resources/css/basecamp.css, resources/js/basecamp.js   # the entries (export_paths ship all of resources/css + resources/js)
-  content/globals|navigation/… # global sets, nav definitions, the slices collection (+ articles via its module)
+  content/globals|navigation/… # global sets, nav definitions, the slices collection
   app/Tags/JsonLd.php          # the json_ld tag
   app/Providers/BasecampServiceProvider.php  # has_reviews
   lang/nl.json                 # CP translations
@@ -134,7 +134,7 @@ package (`updatable: true`); dropped so a site doesn't need Basecamp installed t
 replaces the scaffold's layout, default template and 404). On a live site, re-installing overwrites
 the brand (`resources/css/theme.css`), the trimmed `page_builder.yaml` and collection/global config — entries
 and global values live elsewhere and survive. Non-interactive installs take each module's
-`default` (articles and reviews: no).
+`default` (reviews: no).
 
 **Modules never gate component files.** `page_builder.yaml`, `basecamp.css` and `basecamp.js` reference
 every section and the installer can't edit them, so a section's files always ship; a module only adds
@@ -220,7 +220,7 @@ Fieldsets live in `resources/fieldsets/{group}/` and are imported by plain handl
 `core.section_header`, `core.intro` [section_header], `core.section_settings`, `core.section_overrides`
 [section], `core.pattern` [pattern], `core.button`, `core.buttons` [button], `core.link` [link], `core.content`, `core.icon_list`
 [bard], `components.faq` [faq_accordion], `components.testimonial`, `components.contact_details`, `components.address`,
-`components.socials` [contact], `shell.nav_item` [header], `features.article`, `features.article_content` [articles], plus each
+`components.socials` [contact], `shell.nav_item` [header], plus each
 section's `sections.{handle}`. Composition
 through `import:` is the primary authoring mechanism — prefer it over duplicating fields. Note the
 transitive core surface: `section_header` imports `intro` + `buttons`, `intro` imports `icon_list`,
@@ -350,22 +350,18 @@ and section-header text renders through the bard loop — which is why the bard 
   or `excerpt`, `featured_image`, `icon`, `date`, `url` and `card_meta` from the entry. A site-built
   collection (team, vacancies, treatments…) that uses those handles is listed by the `cards` set with
   Source → Collection and needs no views; give it a `route` and `import: page_builder` for detail pages.
-- **Articles.** The `articles` feature ships a dated `articles` collection (`content/collections/articles.yaml`,
-  route `/artikelen/{slug}`, template `features/articles/show`), its blueprint (`import: features.article`) and
-  the folder — whose `show.antlers.html` *is* the collection template (a non-underscored view, so
-  the CP template picker lists it). No page builder on articles. Field contract `features.article`
-  (`featured_image` responsive, `author` users max 1, `import: features.article_content`);
-  `article_content.yaml` is a dedicated Bard keeping the default `content` handle so the
-  excerpt/read-time idioms apply (`content | bard_text | strip_tags | word_count | divide:200 |
-  ceil` — `bard_text` receives the *augmented* array, hence `strip_tags` after it; bare `strip_tags`
-  on bard-with-sets TypeErrors). There is **no `articles` section** — the `cards` set is the listing
-  (`cards_variant` `default`|`cover`, `cards_paginate` collection-only; `cards_limit` becomes
-  per-page). **Cover cards**: `card--variant-cover` fills a 4/5 frame, title on a fixed black scrim;
-  `components/card/_card` normalizes the variant once and dispatches `components/card/variants/{variant}` (one file per variant
+- **Cards are the listing for any collection.** There is no articles feature and no listing section
+  per content type: the `cards` set lists whatever collection a site builds (`cards_variant`
+  `default`|`cover`, `cards_paginate` collection-only; `cards_limit` becomes per-page). **Cover cards**:
+  `card--variant-cover` fills a 4/5 frame, title on a fixed black scrim; `components/card/_card`
+  normalizes the variant once and dispatches `components/card/variants/{variant}` (one file per variant
   — never branch variants inside one template). The card `<img>` reads
-  `{{ featured_image:src ?? featured_image }}`. **Pagination**: `paginate="true"` changes the
-  collection tag's shape (entries nest in `{{ entries }}`), so `sections/cards/_cards` has a dedicated branch
-  and `components/pagination/_pagination` renders *inside* the tag pair.
+  `{{ featured_image:src ?? featured_image }}`, so both an assets field and a `responsive` field work.
+  Excerpts run `content | bard_text | strip_tags` — `bard_text` receives the *augmented* array, hence
+  `strip_tags` after it; bare `strip_tags` on bard-with-sets TypeErrors. **Pagination**:
+  `paginate="true"` changes the collection tag's shape (entries nest in `{{ entries }}`), so
+  `sections/cards/_cards` has a dedicated branch and `components/pagination/_pagination` renders
+  *inside* the tag pair.
 - Interactivity uses **Alpine.js** plus its **`@alpinejs/collapse`** (FAQ `x-collapse`) and **`@alpinejs/focus`**
   (`x-trap` on the open mobile menu) plugins — `basecamp.js` calls `Alpine.plugin(…)` for both, which doesn't break the
   never-import-`alpinejs` rule; the header additionally uses **GSAP** (sidenav stagger), the stories section
@@ -373,7 +369,7 @@ and section-header text renders through the bard loop — which is why the bard 
   `{{ responsive:image }}`), one of the kit's `dependencies`.
 - **JSON-LD is built in PHP, never inlined in Antlers.** `app/Tags/JsonLd.php` (spatie/schema-org
   fluent builders) reads everything from the cascade via `$this->context`, so call sites take no
-  params: `{{ push:json_ld }}{{ json_ld:article }}{{ /push:json_ld }}` (likewise `json_ld:faq`;
+  params: `{{ push:json_ld }}{{ json_ld:faq }}{{ /push:json_ld }}` (the one schema the kit ships;
   renders nothing when the questions grid is empty). The layout stub renders `{{ stack:json_ld }}`
   in its `<head>`. Optional properties are omitted (not `null`), Bard text goes through
   `Modify::value(...)->bardText()->stripTags()->decode()`, and spatie's `toScript()` encodes with
