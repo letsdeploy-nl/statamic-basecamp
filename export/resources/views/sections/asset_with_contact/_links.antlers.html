@@ -1,0 +1,37 @@
+{{ phone = source:phone }}
+{{ email = source:email }}
+{{ whatsapp = source:whatsapp }}
+
+{{ if phone }}
+    <li class="asset-with-contact__item">
+        <a class="asset-with-contact__link" href="tel:{{ phone | regex_replace('[^0-9+]', '') }}">
+            <span class="asset-with-contact__text">
+                <span class="asset-with-contact__label">{{ if prefix }}Bel {{ prefix }}{{ else }}Bel ons{{ /if }}</span>
+                <span class="asset-with-contact__value">{{ phone }}</span>
+            </span>
+            {{ svg:arrow-right class="asset-with-contact__icon" }}
+        </a>
+    </li>
+{{ /if }}
+{{ if whatsapp }}
+    <li class="asset-with-contact__item">
+        <a class="asset-with-contact__link" href="https://wa.me/{{ whatsapp | regex_replace('[^0-9]', '') }}" target="_blank">
+            <span class="asset-with-contact__text">
+                <span class="asset-with-contact__label">{{ if prefix }}WhatsApp {{ prefix }}{{ else }}WhatsApp{{ /if }}</span>
+                <span class="asset-with-contact__value">{{ whatsapp }}</span>
+            </span>
+            {{ svg:arrow-right class="asset-with-contact__icon" }}
+        </a>
+    </li>
+{{ /if }}
+{{ if email }}
+    <li class="asset-with-contact__item">
+        <a class="asset-with-contact__link" href="mailto:{{ email }}">
+            <span class="asset-with-contact__text">
+                <span class="asset-with-contact__label">{{ if prefix }}Mail {{ prefix }}{{ else }}Mail ons{{ /if }}</span>
+                <span class="asset-with-contact__value">{{ email }}</span>
+            </span>
+            {{ svg:arrow-right class="asset-with-contact__icon" }}
+        </a>
+    </li>
+{{ /if }}

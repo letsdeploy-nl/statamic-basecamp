@@ -1,0 +1,37 @@
+title: Panels
+fields:
+  -
+    import: core.section_header
+  -
+    handle: panels
+    field:
+      type: grid
+      display: Panels
+      mode: stacked
+      fields:
+        -
+          handle: image
+          field:
+            container: assets
+            use_breakpoints: false
+            allow_ratio: false
+            type: responsive
+            display: Image
+        -
+          handle: image_position
+          field:
+            type: button_group
+            display: 'Image position'
+            instructions: 'Which side the image sits on from tablet width up. On mobile the image always sits below the text.'
+            default: left
+            options:
+              -
+                key: left
+                value: Left
+              -
+                key: right
+                value: Right
+        -
+          import: core.content
+  -
+    import: core.section_settings

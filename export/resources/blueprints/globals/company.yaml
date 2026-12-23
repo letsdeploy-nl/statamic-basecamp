@@ -1,0 +1,69 @@
+tabs:
+    main:
+        display: Main
+        sections:
+            - fields:
+                  - handle: info
+                    field:
+                        type: markdown
+                        display: Info
+                  - handle: registration_date
+                    field:
+                        type: date
+                        display: 'Registration Date'
+                  - handle: kvk
+                    field:
+                        type: text
+                        display: 'KVK number'
+                        instructions: 'Shown in the footer contact column when filled.'
+                        width: 50
+                  - handle: btw
+                    field:
+                        type: text
+                        display: 'VAT number'
+                        instructions: 'Shown in the footer contact column when filled.'
+                        width: 50
+            - display: Contact
+              instructions: 'How to reach the business: used by the footer, contact sections, the form and the floating WhatsApp button. A location can override these with its own details.'
+              fields:
+                  - handle: contact
+                    field:
+                        type: group
+                        display: Contact
+                        fields:
+                            - import: components.contact_details
+            - display: 'Address & opening hours'
+              instructions: 'For sites without the Locations collection: the business address and opening hours, used by the Location hours section, the Opening hours component and the footer. With locations, each location''s own details are used instead.'
+              fields:
+                  - import: components.address
+                  - import: components.opening_hours
+            - display: Socials
+              instructions: 'The brand''s social accounts, shown wherever socials appear (footer, contact blocks).'
+              fields:
+                  - import: components.socials
+            - display: Badges
+              instructions: 'Trust badges / keurmerken used as social proof. Toggle them on per hero or page header, or drop them into rich text via the Badges block.'
+              fields:
+                  - handle: badges
+                    field:
+                        type: grid
+                        display: Badges
+                        mode: stacked
+                        reorderable: true
+                        add_row: 'Add badge'
+                        fields:
+                            - handle: image
+                              field:
+                                  container: assets
+                                  max_files: 1
+                                  type: assets
+                                  display: Image
+                                  validate: required
+                            - import: core.link
+            - display: 'Selling points'
+              instructions: 'Short USPs shown with a check mark after the reviews and badges. Toggle them on per hero or page header.'
+              fields:
+                  - handle: usps
+                    field:
+                        type: list
+                        display: 'Selling points'

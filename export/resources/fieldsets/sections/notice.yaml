@@ -1,0 +1,39 @@
+title: Notice
+fields:
+  -
+    handle: notice_variant
+    field:
+      type: button_group
+      display: Variant
+      default: info
+      options:
+        -
+          key: info
+          value: Info
+        -
+          key: success
+          value: Success
+        -
+          key: warning
+          value: Warning
+        -
+          key: error
+          value: Error
+  -
+    handle: title
+    field:
+      type: text
+      display: Title
+      instructions: 'Optional bold first line.'
+  -
+    handle: text
+    field:
+      type: bard
+      display: Text
+      buttons:
+        - bold
+        - italic
+        - anchor
+      remove_empty_nodes: true
+  -
+    import: core.section_settings

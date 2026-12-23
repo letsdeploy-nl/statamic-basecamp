@@ -1,0 +1,31 @@
+.section-header__title {
+    @apply text-h2 font-semibold;
+}
+
+.section-header--variant-left {
+    @apply flex flex-col items-start gap-6 text-left;
+}
+
+.section-header--variant-left .section-header__content {
+    @apply max-w-content;
+}
+
+.section-header--variant-narrow {
+    @apply mx-auto flex max-w-content flex-col items-start gap-3 text-left;
+}
+
+.section-header--variant-split {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-[2fr_3fr] md:items-start;
+}
+
+.section-header--variant-split .section-header__title {
+    @apply md:col-start-1;
+}
+
+.section-header--variant-split .section-header__content {
+    @apply md:col-start-2 md:row-span-2;
+}
+
+.section-header--variant-split .section-header__actions {
+    @apply md:col-start-1;
+}

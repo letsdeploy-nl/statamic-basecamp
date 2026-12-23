@@ -1,0 +1,42 @@
+updatable: true
+export_paths:
+  - resources/views
+  - resources/fieldsets
+  - resources/blueprints/collections/pages
+  - resources/blueprints/globals
+  - resources/blueprints/navigation
+  - resources/css
+  - resources/js
+  - resources/svg
+  - resources/docs
+  - content/globals
+  - content/navigation
+modules:
+  slices:
+    prompt: 'Add the slices collection (reusable page-builder blocks for the Slice section)?'
+    default: true
+    export_paths:
+      - content/collections/slices.yaml
+      - resources/blueprints/collections/slices
+  articles:
+    prompt: 'Add articles (dated `articles` collection at /artikelen/{slug})?'
+    export_paths:
+      - content/collections/articles.yaml
+      - resources/blueprints/collections/articles
+  locations:
+    prompt: 'Add locations and team (`locations` with address and opening hours, `team` members picked per location)?'
+    export_paths:
+      - content/collections/locations.yaml
+      - resources/blueprints/collections/locations
+      - content/collections/team.yaml
+      - resources/blueprints/collections/team
+  testimonials:
+    prompt: 'Add a routed testimonials collection?'
+    export_paths:
+      - content/collections/testimonials.yaml
+      - resources/blueprints/collections/testimonials
+  vacancies:
+    prompt: 'Add vacancies (orderable `vacancies` collection at /vacatures/{slug}, page builder pages)?'
+    export_paths:
+      - content/collections/vacancies.yaml
+      - resources/blueprints/collections/vacancies

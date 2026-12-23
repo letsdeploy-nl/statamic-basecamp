@@ -1,0 +1,15 @@
+{{ article_collection = collection:handle }}
+{{ collection :from="article_collection" :id:isnt="id" limit="3" sort="date:desc" as="articles" }}
+    {{ unless no_results }}
+        {{ partial src="core/section/section" }}
+            <div class="article-related">
+                <h2 class="article-related__title">Meer artikelen</h2>
+                <div class="cards">
+                    {{ articles }}
+                        {{ partial src="components/card/card" variant="cover" /}}
+                    {{ /articles }}
+                </div>
+            </div>
+        {{ /partial }}
+    {{ /unless }}
+{{ /collection }}

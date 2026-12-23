@@ -1,0 +1,60 @@
+title: 'Section header'
+fields:
+    - handle: header_enabled
+      field:
+          default: true
+          type: toggle
+          display: 'Header enabled'
+    - handle: header
+      field:
+          type: group
+          display: Header
+          if:
+              header_enabled: 'equals true'
+          fields:
+              - handle: variant
+                field:
+                    options:
+                        - key: left
+                          value: Left
+                        - key: narrow
+                          value: Narrow
+                        - key: split
+                          value: Split
+                    type: button_group
+                    display: Variant
+                    default: left
+                    validate:
+                        - sometimes
+                        - required
+                    width: 50
+              - handle: heading
+                field:
+                    options:
+                        - key: h1
+                          value: H1
+                        - key: h2
+                          value: H2
+                        - key: h3
+                          value: H3
+                        - key: h4
+                          value: H4
+                        - key: h5
+                          value: H5
+                        - key: h6
+                          value: H6
+                    type: button_group
+                    display: Heading
+                    default: h2
+                    width: 50
+                    validate:
+                        - sometimes
+                        - required
+              - handle: title
+                field:
+                    type: text
+                    display: Title
+                    instructions: 'Optional. Leave empty for a header with only an intro and/or buttons.'
+                    always_save: false
+              - import: core.intro
+              - import: core.buttons

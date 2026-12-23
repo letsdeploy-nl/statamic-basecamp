@@ -1,0 +1,59 @@
+.notice {
+    @apply flex gap-3 rounded-media border p-4 text-foreground;
+}
+
+.notice__icon {
+    @apply mt-0.5 size-5 shrink-0;
+}
+
+.notice__label {
+    @apply sr-only;
+}
+
+.notice__body {
+    @apply min-w-0 flex-1 space-y-1;
+}
+
+.notice__title {
+    @apply font-medium;
+}
+
+.notice__text :where(p + p) {
+    @apply mt-2;
+}
+
+.notice__text :where(a) {
+    @apply underline;
+}
+
+.notice--variant-info {
+    @apply border-info/40 bg-info/10;
+}
+
+.notice--variant-info .notice__icon {
+    @apply text-info;
+}
+
+.notice--variant-success {
+    @apply border-success/40 bg-success/10;
+}
+
+.notice--variant-success .notice__icon {
+    @apply text-success;
+}
+
+.notice--variant-warning {
+    @apply border-warning/40 bg-warning/10;
+}
+
+.notice--variant-warning .notice__icon {
+    @apply text-warning;
+}
+
+.notice--variant-error {
+    @apply border-destructive/40 bg-destructive/10;
+}
+
+.notice--variant-error .notice__icon {
+    @apply text-destructive;
+}

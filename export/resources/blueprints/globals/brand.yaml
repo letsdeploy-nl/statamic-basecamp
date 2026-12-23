@@ -1,0 +1,28 @@
+title: Brand
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        display: Logo
+        fields:
+          -
+            handle: logo_on_light
+            field:
+              container: assets
+              max_files: 1
+              min_files: 1
+              type: assets
+              display: 'Logo (lightmode)'
+              localizable: false
+              width: 50
+          -
+            handle: logo_on_dark
+            field:
+              container: assets
+              max_files: 1
+              min_files: 1
+              type: assets
+              display: 'Logo (darkmode)'
+              localizable: false
+              width: 50

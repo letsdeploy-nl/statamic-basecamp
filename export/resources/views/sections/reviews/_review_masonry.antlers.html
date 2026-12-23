@@ -1,0 +1,27 @@
+<div class="review-masonry">
+    <div class="review-masonry__grid">
+        {{ collection:reviews as="reviews" :limit="reviews_limit ?? 12" sort="created_at:desc" content:is_empty="false" }}
+            <div class="review-masonry__column">
+                {{ reviews }}
+                    {{ if index % 3 == 0 }}
+                        {{ partial src="sections/reviews/review" /}}
+                    {{ /if }}
+                {{ /reviews }}
+            </div>
+            <div class="review-masonry__column">
+                {{ reviews }}
+                    {{ if index % 3 == 1 }}
+                        {{ partial src="sections/reviews/review" /}}
+                    {{ /if }}
+                {{ /reviews }}
+            </div>
+            <div class="review-masonry__column">
+                {{ reviews }}
+                    {{ if index % 3 == 2 }}
+                        {{ partial src="sections/reviews/review" /}}
+                    {{ /if }}
+                {{ /reviews }}
+            </div>
+        {{ /collection:reviews }}
+    </div>
+</div>

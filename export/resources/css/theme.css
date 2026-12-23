@@ -1,0 +1,128 @@
+@theme {
+    /* Brand ramp */
+
+    --color-brand-50: oklch(0.977 0.013 220.4);
+    --color-brand-100: oklch(0.951 0.028 220.4);
+    --color-brand-200: oklch(0.906 0.052 220.4);
+    --color-brand-300: oklch(0.856 0.085 220.4);
+    --color-brand-400: oklch(0.801 0.115 220.4);
+    --color-brand-500: oklch(0.748 0.134 220.4);
+    --color-brand-600: oklch(0.65 0.126 220.4);
+    --color-brand-700: oklch(0.56 0.108 220.4);
+    --color-brand-800: oklch(0.47 0.088 220.4);
+    --color-brand-900: oklch(0.39 0.07 220.4);
+    --color-brand-950: oklch(0.3 0.055 220.4);
+
+    /* Colors */
+
+    --color-background: light-dark(oklch(1 0 0), oklch(0.18 0 0));
+    --color-foreground: light-dark(oklch(0.21 0 0), oklch(0.96 0 0));
+
+    --color-card: light-dark(var(--color-background), oklch(0.22 0 0));
+    --color-card-foreground: var(--color-foreground);
+
+    --color-popover: var(--color-card);
+    --color-popover-foreground: var(--color-card-foreground);
+
+    --color-muted: light-dark(oklch(0.97 0 0), oklch(0.27 0 0));
+    --color-muted-foreground: light-dark(oklch(0.5 0 0), oklch(0.7 0 0));
+
+    --color-secondary: var(--color-muted);
+    --color-secondary-foreground: var(--color-foreground);
+
+    --color-border: light-dark(oklch(0.92 0 0), oklch(1 0 0 / 0.12));
+
+    --color-primary: var(--color-brand-500);
+    --color-primary-foreground: var(--color-brand-950);
+
+    --color-accent: light-dark(var(--color-brand-50), oklch(0.3 0.03 220.4));
+    --color-accent-foreground: var(--color-foreground);
+
+    --color-ring: var(--color-brand-600);
+    --color-ring-on-surface: currentColor;
+
+    --color-overlay: oklch(0 0 0);
+    --color-overlay-foreground: oklch(1 0 0);
+
+    --color-destructive: light-dark(oklch(0.64 0.24 25), oklch(0.68 0.21 25));
+    --color-success: light-dark(oklch(0.72 0.2 150), oklch(0.75 0.18 150));
+    --color-info: light-dark(oklch(0.58 0.15 245), oklch(0.72 0.13 245));
+    --color-warning: light-dark(oklch(0.77 0.19 70), oklch(0.8 0.17 75));
+
+    --color-rating: oklch(0.85 0.19 92);
+    --color-verified: oklch(0.75 0.15 233);
+
+    /* Components */
+
+    --color-link: currentColor;
+
+    --color-button: light-dark(oklch(0.6 0.14 152), oklch(0.64 0.15 152));
+    --color-button-foreground: oklch(0.98 0 0);
+
+    --color-header: var(--color-background);
+    --color-header-foreground: var(--color-foreground);
+    --header-logo-height: 2rem;
+
+    --color-page-header: var(--color-accent);
+    --color-page-header-foreground: var(--color-accent-foreground);
+
+    --color-footer: light-dark(var(--color-primary), var(--color-background));
+    --color-footer-foreground: light-dark(var(--color-primary-foreground), var(--color-foreground));
+    --footer-logo-height: var(--header-logo-height, 2rem);
+
+    --color-whatsapp: oklch(0.761 0.201 149.7);
+    --color-whatsapp-foreground: oklch(1 0 0);
+
+    --pattern-opacity: 0.08;
+
+    /* Typography */
+
+    --font-sans: 'Barlow', sans-serif;
+    --font-quote: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+
+    --text-display: 2.25rem;
+    --text-display--line-height: 1.1;
+    --text-h1: 1.875rem;
+    --text-h1--line-height: 1.15;
+    --text-h2: 1.5rem;
+    --text-h2--line-height: 1.2;
+    --text-h3: 1.25rem;
+    --text-h3--line-height: 1.3;
+    --text-h4: 1.125rem;
+    --text-h4--line-height: 1.4;
+    --text-lead: 1.125rem;
+    --text-lead--line-height: 1.6;
+
+    /* Layout and shape */
+
+    --container-narrow: 600px;
+    --container-content: 800px;
+    --container-wide: 1200px;
+    --container-page: 1400px;
+
+    --spacing-section: calc(16 * var(--spacing));
+
+    --radius-media: 0.75rem;
+    --radius-review: 1rem;
+
+    /* Motion */
+
+    --animate-full-tl: full-tl 45s linear infinite;
+    --animate-full-tr: full-tr 45s linear infinite;
+}
+
+/* Color scheme and logo variants */
+
+:root {
+    color-scheme: light dark;
+
+    --header-scheme: light;
+    --footer-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --header-scheme: dark;
+        --footer-scheme: dark;
+    }
+}

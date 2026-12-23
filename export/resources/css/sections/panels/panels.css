@@ -1,0 +1,24 @@
+.panels {
+    @apply space-y-6;
+}
+
+.panels__item {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-12;
+}
+
+.panels__media {
+    @apply relative order-last min-h-60 overflow-hidden rounded-media md:order-first md:min-h-90 lg:min-h-120;
+}
+
+.panels__image {
+    @apply absolute inset-0 size-full object-cover;
+    object-position: var(--media-focus, 50% 50%);
+}
+
+.panels__content {
+    @apply flex flex-col items-start justify-center;
+}
+
+.panels__item--image-right .panels__media {
+    @apply md:order-last;
+}

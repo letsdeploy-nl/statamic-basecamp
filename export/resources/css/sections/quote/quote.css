@@ -1,0 +1,11 @@
+.quote {
+    @apply mx-auto flex max-w-narrow flex-col items-center gap-6 text-center;
+}
+
+.quote__text {
+    @apply font-quote text-h2 md:text-h1 leading-snug italic;
+}
+
+.quote__cite {
+    @apply text-sm font-medium opacity-70;
+}

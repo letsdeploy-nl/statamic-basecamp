@@ -1,0 +1,9 @@
+<div x-data="marquee" class="logos__marquee">
+    <div x-ref="track" class="logos__track">
+        <ul x-ref="list" class="logos__list">
+            {{ logos }}
+                <li>{{ partial src="sections/logos/item" /}}</li>
+            {{ /logos }}
+        </ul>
+    </div>
+</div>

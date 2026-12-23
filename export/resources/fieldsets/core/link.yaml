@@ -1,0 +1,45 @@
+title: Link
+fields:
+  -
+    handle: link_type
+    field:
+      options:
+        -
+          key: entry
+          value: Entry
+        -
+          key: url
+          value: Url
+        -
+          key: mail
+          value: Mail
+        -
+          key: tel
+          value: Phone
+      default: entry
+      type: select
+      display: 'Link type'
+      width: 33
+  -
+    handle: label
+    field:
+      type: text
+      display: Label
+      width: 66
+      antlers: true
+  -
+    handle: url
+    field:
+      antlers: true
+      type: text
+      display: Url
+      if:
+        link_type: 'contains_any url,tel,mail'
+  -
+    handle: entry
+    field:
+      type: entries
+      display: Entry
+      max_items: 1
+      if:
+        link_type: 'equals entry'

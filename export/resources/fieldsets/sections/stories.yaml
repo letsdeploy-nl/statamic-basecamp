@@ -1,0 +1,16 @@
+title: Stories
+fields:
+  -
+    import: core.section_header
+  -
+    handle: images
+    field:
+      type: assets
+      container: assets
+      mode: grid
+      display: Photos
+      instructions: 'Portrait photos, shown as 3:4 cards in a swipeable row.'
+      validate:
+        - required
+  -
+    import: core.section_settings

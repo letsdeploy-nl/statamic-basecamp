@@ -1,0 +1,13 @@
+{{ partial src="core/section/section" content_width="narrow" }}
+    <div class="notice notice--variant-{{ notice_variant ?? 'info' }}">
+        {{ partial src="sections/notice/icons/{notice_variant ?? 'info'}" /}}
+        <div class="notice__body">
+            {{ if title }}
+                <p class="notice__title">{{ title }}</p>
+            {{ /if }}
+            {{ if text }}
+                <div class="notice__text">{{ text }}</div>
+            {{ /if }}
+        </div>
+    </div>
+{{ /partial }}

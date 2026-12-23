@@ -1,0 +1,32 @@
+.asset-with-links {
+    @apply grid grid-cols-1 gap-3 md:grid-cols-5;
+}
+
+.asset-with-links__media {
+    @apply relative min-h-60 overflow-hidden rounded-media md:col-span-3 md:min-h-90 lg:min-h-120;
+}
+
+.asset-with-links__image {
+    @apply absolute inset-0 size-full object-cover;
+    object-position: var(--media-focus, 50% 50%);
+}
+
+.asset-with-links__list {
+    @apply space-y-3 md:col-span-2;
+}
+
+.asset-with-links__link {
+    @apply flex items-center justify-between gap-4 rounded-media border border-border p-3 transition-colors hover:bg-muted;
+}
+
+.asset-with-links__text {
+    @apply flex flex-col gap-1;
+}
+
+.asset-with-links__description {
+    @apply text-sm text-muted-foreground;
+}
+
+.asset-with-links__icon {
+    @apply w-6 shrink-0;
+}

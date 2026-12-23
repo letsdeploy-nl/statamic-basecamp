@@ -1,0 +1,31 @@
+title: 'Icon list'
+fields:
+    - handle: icon_list
+      field:
+          type: grid
+          display: 'Icon list'
+          mode: stacked
+          fields:
+              - handle: icon
+                field:
+                    set: fontawesome
+                    default: check
+                    type: icon
+                    display: Icon
+                    width: 50
+              - handle: icon_variant
+                field:
+                    options:
+                        - key: success
+                          value: Success
+                        - key: error
+                          value: Error
+                        - key: warning
+                          value: Warning
+                    type: button_group
+                    display: 'Icon variant'
+                    width: 50
+              - handle: title
+                field:
+                    type: text
+                    display: Title

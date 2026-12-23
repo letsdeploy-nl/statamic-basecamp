@@ -1,0 +1,8 @@
+title: Content
+fields:
+  -
+    import: core.section_header
+  -
+    import: core.content
+  -
+    import: core.section_settings

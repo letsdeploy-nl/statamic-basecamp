@@ -1,0 +1,22 @@
+<section class="hero hero--variant-stacked">
+    <div class="hero__inner">
+        <div class="hero__header">
+            {{ partial src="sections/hero/banner" /}}
+            <h1 class="hero__title">{{ title }}</h1>
+            <div class="hero__lead">{{ content }}</div>
+        </div>
+        <div class="hero__actions">
+            {{ partial src="core/button/buttons" /}}
+        </div>
+        {{ partial src="components/social_proof/social_proof" /}}
+    </div>
+    {{ if video }}
+        <div class="hero__media">
+            {{ partial src="sections/hero/video" /}}
+        </div>
+    {{ elseif image }}
+        <div class="hero__media">
+            {{ responsive:image class="hero__image" }}
+        </div>
+    {{ /if }}
+</section>

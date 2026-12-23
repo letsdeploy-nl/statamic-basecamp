@@ -1,0 +1,10 @@
+{{ if company:usps }}
+    <ul x-data="usps" class="usps">
+        {{ company:usps }}
+            <li class="usps__item">
+                {{ svg src="check" class="usps__icon" aria-hidden="true" }}
+                {{ value }}
+            </li>
+        {{ /company:usps }}
+    </ul>
+{{ /if }}

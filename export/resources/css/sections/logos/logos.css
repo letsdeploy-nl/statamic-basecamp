@@ -1,0 +1,103 @@
+.logos__item {
+    @apply flex items-center justify-center;
+}
+
+.logos__image {
+    @apply h-12 w-auto max-w-full object-contain;
+}
+
+.logos--grayscale .logos__image {
+    @apply grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+    .logos--white-in-dark .logos__image {
+        @apply brightness-0 invert;
+    }
+}
+
+.logos__marquee {
+    @apply relative overflow-hidden;
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 8rem,
+        black calc(100% - 8rem),
+        transparent
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 8rem,
+        black calc(100% - 8rem),
+        transparent
+    );
+}
+
+.logos__track {
+    @apply animate-full-tl rtl:animate-full-tr relative flex w-max;
+}
+
+.logos__list {
+    @apply flex min-w-full shrink-0 flex-nowrap items-center justify-around gap-4;
+}
+
+.logos__grid {
+    @apply flex flex-wrap justify-center gap-4;
+}
+
+.logos__grid > .logos__card {
+    flex: 0 0 calc((100% - var(--spacing) * 4) / 2);
+    min-width: 0;
+
+    @variant md {
+        flex-basis: calc((100% - var(--spacing) * 8) / 3);
+    }
+
+    @variant lg {
+        flex-basis: calc((100% - var(--spacing) * 12) / 4);
+    }
+}
+
+.logos__slots {
+    @apply grid grid-cols-4 gap-2 md:gap-4;
+}
+
+.logos__card {
+    @apply bg-card border-border rounded-media flex h-36 items-center justify-center overflow-hidden border p-6;
+}
+
+.logos__slot {
+    @apply h-16 border-0 p-0 md:h-36;
+}
+
+.logos__slot-track {
+    @apply relative size-full;
+}
+
+.logos__slot-track > .logos__item {
+    @apply absolute inset-0 p-2 md:p-6;
+}
+
+.logos__slot .logos__image {
+    @apply h-8 md:h-12;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logos__track {
+        animation: none;
+    }
+}
+
+@keyframes full-tl {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes full-tr {
+    to {
+        transform: translateX(50%);
+    }
+}

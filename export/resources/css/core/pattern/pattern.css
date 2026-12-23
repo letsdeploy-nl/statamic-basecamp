@@ -1,0 +1,19 @@
+.pattern {
+    @apply relative isolate;
+}
+
+.pattern::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0;
+    z-index: -1;
+    background-color: currentColor;
+    opacity: var(--pattern-opacity);
+
+    -webkit-mask: var(--motif) left top / var(--motif-size) repeat;
+    mask: var(--motif) left top / var(--motif-size) repeat;
+}
+
+.pattern--mountain {
+    --motif: url('./patterns/mountain.min.svg');
+    --motif-size: 24rem;
+}

@@ -1,0 +1,13 @@
+<tr class="opening-hours__row">
+    <th scope="row" class="opening-hours__day">{{ label }}</th>
+    <td class="opening-hours__hours">
+        {{ collection:locations }}
+            {{ if opening_hours[day] }}
+                <span class="opening-hours__entry">
+                    <span class="opening-hours__entry-name">{{ title }}:</span>
+                    {{ opening_hours[day] }}
+                </span>
+            {{ /if }}
+        {{ /collection:locations }}
+    </td>
+</tr>

@@ -1,0 +1,8 @@
+{{ if image }}
+    <figure class="figure">
+        {{ responsive:image class="figure__image" }}
+        {{ if caption }}
+            <figcaption class="figure__caption">{{ caption }}</figcaption>
+        {{ /if }}
+    </figure>
+{{ /if }}

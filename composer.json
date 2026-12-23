@@ -1,0 +1,44 @@
+{
+    "name": "letsdeploy/statamic-basecamp",
+    "autoload": {
+        "psr-4": {
+            "Letsdeploy\\StatamicBasecamp\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Letsdeploy\\StatamicBasecamp\\Tests\\": "tests"
+        }
+    },
+    "require": {
+        "statamic/cms": "^6.0",
+        "spatie/statamic-responsive-images": "^6.2",
+        "spatie/schema-org": "^4.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.8",
+        "laravel/pint": "^1.29"
+    },
+    "config": {
+        "allow-plugins": {
+            "pixelfear/composer-dist-plugin": true
+        }
+    },
+    "extra": {
+        "statamic": {
+            "name": "Basecamp",
+            "description": "Every Statamic summit starts here.",
+            "developer": "letsdeploy"
+        },
+        "laravel": {
+            "providers": [
+                "Letsdeploy\\StatamicBasecamp\\ServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "pint": "./vendor/bin/pint --parallel"
+    }
+}

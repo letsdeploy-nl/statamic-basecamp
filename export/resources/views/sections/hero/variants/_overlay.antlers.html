@@ -1,0 +1,23 @@
+<section class="hero hero--variant-overlay" style="--hero-focus: {{ image:src:focus_css }}">
+    {{ if video }}
+        {{ partial src="sections/hero/video" /}}
+    {{ else }}
+        {{ responsive:image class="hero__image" }}
+    {{ /if }}
+    {{ if image || video }}
+        <div class="hero__overlay"></div>
+    {{ /if }}
+    <div class="hero__inner">
+        {{ partial src="sections/hero/banner" /}}
+        <h1 class="hero__title">{{ title }}</h1>
+        <div class="hero__lead">
+            {{ content }}
+        </div>
+        <div class="hero__actions">
+            {{ buttons }}
+            {{ partial src="core/button/button" }}{{ prefix_icon }}{{ title }}{{ suffix_icon }}{{ /partial }}
+            {{ /buttons }}
+        </div>
+        {{ partial src="components/social_proof/social_proof" /}}
+    </div>
+</section>

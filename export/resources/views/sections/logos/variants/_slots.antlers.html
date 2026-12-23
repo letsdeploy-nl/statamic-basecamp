@@ -1,0 +1,14 @@
+<div x-data="logoSlots">
+    <ul class="logos__slots">
+        {{ logos | limit(4) }}
+            <li class="logos__card logos__slot">
+                <div class="logos__slot-track">{{ partial src="sections/logos/item" /}}</div>
+            </li>
+        {{ /logos }}
+    </ul>
+    <template x-ref="pool">
+        {{ logos | offset(4) }}
+            {{ partial src="sections/logos/item" /}}
+        {{ /logos }}
+    </template>
+</div>

@@ -1,0 +1,30 @@
+{{ partial src="core/section/section" }}
+    {{ if cards_source == 'custom' }}
+        <div class="cards">
+            {{ cards_items }}
+                {{ partial src="components/card/card" :variant="cards_variant" rich="true" /}}
+            {{ /cards_items }}
+        </div>
+    {{ elseif cards_source == 'entries' }}
+        <div class="cards">
+            {{ cards_entries }}
+                {{ partial src="components/card/card" :variant="cards_variant" /}}
+            {{ /cards_entries }}
+        </div>
+    {{ elseif cards_paginate }}
+        {{ collection :from="cards_collection" :limit="cards_limit" paginate="true" }}
+            <div class="cards">
+                {{ entries }}
+                    {{ partial src="components/card/card" :variant="cards_variant" /}}
+                {{ /entries }}
+            </div>
+            {{ partial src="components/pagination/pagination" /}}
+        {{ /collection }}
+    {{ else }}
+        <div class="cards">
+            {{ collection :from="cards_collection" :limit="cards_limit" }}
+                {{ partial src="components/card/card" :variant="cards_variant" /}}
+            {{ /collection }}
+        </div>
+    {{ /if }}
+{{ /partial }}

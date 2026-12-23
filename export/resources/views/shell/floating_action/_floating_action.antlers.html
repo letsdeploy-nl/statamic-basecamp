@@ -1,0 +1,27 @@
+{{ unless hide_floating_action }}
+    {{ if floating_action:type == 'button' }}
+        {{ floating_action:button }}
+            {{ unless link_type == 'entry' && entry:id == page:id }}
+                <a
+                    class="floating-action floating-action--variant-button"
+                    href="{{ if link_type == 'tel' }}tel:{{ url | regex_replace('[^0-9+]', '') }}{{ elseif link_type == 'mail' }}mailto:{{ url }}{{ elseif link_type == 'entry' }}{{ entry:url }}{{ else }}{{ url }}{{ /if }}"
+                    target="{{ if link_type == 'url' }}_blank{{ else }}_self{{ /if }}"
+                >
+                    {{ if icon }}<span class="floating-action__icon">{{ icon }}</span>{{ /if }}
+                    <span class="floating-action__label">{{ label }}</span>
+                </a>
+            {{ /unless }}
+        {{ /floating_action:button }}
+    {{ else }}
+        {{ if company:contact:whatsapp }}
+            <a
+                href="https://wa.me/{{ company:contact:whatsapp | regex_replace('[^0-9]', '') }}"
+                target="_blank"
+                aria-label="WhatsApp"
+                class="floating-action floating-action--variant-whatsapp"
+            >
+                {{ svg src="whatsapp" class="floating-action__icon" }}
+            </a>
+        {{ /if }}
+    {{ /if }}
+{{ /unless }}

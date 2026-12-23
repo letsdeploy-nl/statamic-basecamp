@@ -1,0 +1,5 @@
+{{ if variant }}
+    {{ partial src="shell/header/nav/{variant}" :on_click="on_click" /}}
+{{ else }}
+    {{ partial src="shell/header/nav/simple" :on_click="on_click" /}}
+{{ /if }}

@@ -1,0 +1,23 @@
+{{ facebook = company:socials:facebook }}
+{{ instagram = company:socials:instagram }}
+{{ tiktok = company:socials:tiktok }}
+{{ youtube = company:socials:youtube }}
+{{ x = company:socials:x }}
+{{ linkedin = company:socials:linkedin }}
+{{ snapchat = company:socials:snapchat }}
+{{ pinterest = company:socials:pinterest }}
+{{ reddit = company:socials:reddit }}
+
+{{ if facebook || instagram || tiktok || youtube || x || linkedin || snapchat || pinterest || reddit }}
+    <ul class="socials">
+        {{ if facebook }}<li class="socials__item"><a href="{{ facebook }}" target="_blank" class="socials__link" aria-label="Facebook">{{ svg src="facebook" class="socials__icon" }}</a></li>{{ /if }}
+        {{ if instagram }}<li class="socials__item"><a href="{{ instagram }}" target="_blank" class="socials__link" aria-label="Instagram">{{ svg src="instagram" class="socials__icon" }}</a></li>{{ /if }}
+        {{ if tiktok }}<li class="socials__item"><a href="{{ tiktok }}" target="_blank" class="socials__link" aria-label="TikTok">{{ svg src="tiktok" class="socials__icon" }}</a></li>{{ /if }}
+        {{ if youtube }}<li class="socials__item"><a href="{{ youtube }}" target="_blank" class="socials__link" aria-label="YouTube">{{ svg src="youtube" class="socials__icon" }}</a></li>{{ /if }}
+        {{ if x }}<li class="socials__item"><a href="{{ x }}" target="_blank" class="socials__link" aria-label="X">{{ svg src="x" class="socials__icon" }}</a></li>{{ /if }}
+        {{ if linkedin }}<li class="socials__item"><a href="{{ linkedin }}" target="_blank" class="socials__link" aria-label="LinkedIn">{{ svg src="linkedin" class="socials__icon" }}</a></li>{{ /if }}
+        {{ if snapchat }}<li class="socials__item"><a href="{{ snapchat }}" target="_blank" class="socials__link" aria-label="Snapchat">{{ svg src="snapchat" class="socials__icon" }}</a></li>{{ /if }}
+        {{ if pinterest }}<li class="socials__item"><a href="{{ pinterest }}" target="_blank" class="socials__link" aria-label="Pinterest">{{ svg src="pinterest" class="socials__icon" }}</a></li>{{ /if }}
+        {{ if reddit }}<li class="socials__item"><a href="{{ reddit }}" target="_blank" class="socials__link" aria-label="Reddit">{{ svg src="reddit" class="socials__icon" }}</a></li>{{ /if }}
+    </ul>
+{{ /if }}

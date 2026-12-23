@@ -1,0 +1,32 @@
+title: 'Floating action'
+tabs:
+    main:
+        display: Main
+        sections:
+            - instructions: 'The single floating button pinned to the bottom-right corner on every page.'
+              fields:
+                  - handle: type
+                    field:
+                        type: button_group
+                        display: 'Action type'
+                        default: whatsapp
+                        instructions: "WhatsApp shows the round icon button using the company WhatsApp number. Custom button shows a labelled pill with your own icon and link."
+                        options:
+                            - key: whatsapp
+                              value: WhatsApp
+                            - key: button
+                              value: 'Custom button'
+                  - handle: button
+                    field:
+                        type: group
+                        display: 'Custom button'
+                        instructions: 'Label, icon and link for the floating button.'
+                        if:
+                            type: 'equals button'
+                        fields:
+                            - import: core.link
+                            - handle: icon
+                              field:
+                                  set: fontawesome
+                                  type: icon
+                                  display: Icon

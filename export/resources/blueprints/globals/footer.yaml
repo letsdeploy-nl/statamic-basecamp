@@ -1,0 +1,95 @@
+title: Footer
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: columns
+            field:
+              type: replicator
+              display: 'Columns'
+              collapse: true
+              instructions: 'Compose the footer from columns.'
+              sets:
+                main:
+                  display: Main
+                  sets:
+                    about:
+                      display: About
+                      instructions: 'Site introduction with optional social icons.'
+                      fields:
+                        -
+                          handle: heading
+                          field:
+                            type: text
+                            display: Heading
+                            instructions: 'Leave empty to use the site name.'
+                            width: 50
+                        -
+                          handle: show_socials
+                          field:
+                            type: toggle
+                            display: 'Show socials'
+                            default: true
+                            width: 50
+                        -
+                          handle: text
+                          field:
+                            type: markdown
+                            display: Text
+                            instructions: 'Leave empty to use the company info text.'
+                    contact:
+                      display: Contact
+                      instructions: 'The Company contact details. With one location: its address, opening hours and any contact details of its own instead. With several: the Company contact details plus a list of the locations. KVK and VAT numbers show when filled on the Company global.'
+                      fields:
+                        -
+                          handle: heading
+                          field:
+                            type: text
+                            display: Heading
+                            instructions: 'Leave empty to show “Contact”.'
+                            width: 50
+                        -
+                          handle: show_address
+                          field:
+                            type: toggle
+                            display: 'Show address'
+                            default: true
+                            width: 50
+                        -
+                          handle: show_opening_hours
+                          field:
+                            type: toggle
+                            display: 'Show opening hours'
+                            default: true
+                            width: 50
+                        -
+                          handle: show_socials
+                          field:
+                            type: toggle
+                            display: 'Show socials'
+                            width: 50
+                    opening_hours:
+                      display: 'Opening hours'
+                      instructions: 'With one location: its opening hours. With several: a list of the locations, linked to their pages when the Locations collection has a route. Shows nothing without locations.'
+                      fields:
+                        -
+                          handle: heading
+                          field:
+                            type: text
+                            display: Heading
+                            instructions: 'Leave empty to show “Openingstijden”.'
+                    nav:
+                      display: Navigation
+                      instructions: 'One column per top-level item; child items render as links.'
+                      fields:
+                        -
+                          handle: menu
+                          field:
+                            type: navs
+                            max_items: 1
+                            mode: select
+                            display: Menu
+                            instructions: 'Leave empty to use the footer navigation (footer_nav).'

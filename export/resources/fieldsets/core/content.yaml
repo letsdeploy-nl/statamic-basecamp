@@ -1,0 +1,69 @@
+title: Content
+fields:
+    - handle: content
+      field:
+          container: assets
+          remove_empty_nodes: false
+          type: bard
+          display: Content
+          sets:
+              buttons:
+                  display: Buttons
+                  sets:
+                      buttons:
+                          display: Buttons
+                          fields:
+                              - import: core.buttons
+                      icon_list:
+                          display: 'Icon list'
+                          icon: list-ul
+                          fields:
+                              - import: core.icon_list
+                      opening_hours:
+                          display: 'Opening hours'
+                          instructions: 'The hours are edited per entry in the Locations collection. Shows nothing without locations.'
+                          fields:
+                              - handle: variant
+                                field:
+                                    type: button_group
+                                    display: Variant
+                                    default: auto
+                                    instructions: 'Automatic shows one table for a single location, or the per-day overview for several.'
+                                    options:
+                                        - key: auto
+                                          value: Automatic
+                                        - key: single
+                                          value: 'Single location'
+                                        - key: multiple
+                                          value: 'Table per location'
+                                        - key: by_day
+                                          value: 'Per day'
+                      video:
+                          display: Video
+                          instructions: 'Embed a hosted video file or paste a YouTube/Vimeo link.'
+                          fields:
+                              - handle: asset
+                                field:
+                                    type: assets
+                                    container: assets
+                                    max_files: 1
+                                    display: 'Video file'
+                                    instructions: 'Upload an mp4 or webm. When set, it takes priority over the URL below.'
+                              - handle: url
+                                field:
+                                    type: text
+                                    input_type: url
+                                    display: 'Video URL'
+                                    instructions: 'YouTube or Vimeo link. Used only when no file is uploaded.'
+                              - handle: poster
+                                field:
+                                    type: assets
+                                    container: assets
+                                    max_files: 1
+                                    display: 'Poster image'
+                                    instructions: 'Optional thumbnail shown before a hosted video plays.'
+                      badges:
+                          display: Badges
+                          icon: medal-badge-star
+                          instructions: 'Trust badges pulled from the Company global.'
+                          fields: []

@@ -1,0 +1,132 @@
+<header class="header" x-data="mobileMenu" x-trap.inert.noscroll.noautofocus="isActive" @keydown.window.escape="isActive && toggleMenu()">
+    <div class="header__bar">
+        <a class="header__home" href="{{ site:url }}">
+            {{ if brand:logo_on_dark }}
+                <img
+                    class="header__logo header__logo--light"
+                    src="{{ brand:logo_on_light:url }}"
+                    draggable="false"
+                    alt="{{ site:name }}"
+                />
+                <img
+                    class="header__logo header__logo--dark"
+                    src="{{ brand:logo_on_dark:url }}"
+                    draggable="false"
+                    alt="{{ site:name }}"
+                />
+            {{ elseif brand:logo_on_light }}
+                <img
+                    class="header__logo"
+                    src="{{ brand:logo_on_light:url }}"
+                    draggable="false"
+                    alt="{{ site:name }}"
+                />
+            {{ else }}
+                <span class="header__site-name">{{ site:name }}</span>
+            {{ /if }}
+        </a>
+
+        <nav class="header__nav" aria-label="Hoofdmenu">
+            <ul class="header__nav-list">
+                {{ nav:main_nav }}
+                        {{ if children }}
+                            <li
+                                class="header__nav-item"
+                                x-data="dropdown"
+                                x-id="['header-dropdown']"
+                                @click.outside="clickOutside()"
+                                @mouseenter="open()"
+                                @mouseleave="close()"
+                                @keydown.escape="close(); $refs.trigger.focus()"
+                            >
+                                <div class="header__nav-trigger" :class="{ 'header__nav-trigger--open': isOpen }">
+                                    <a class="header__nav-link" href="{{ url }}">
+                                        <span>{{ title }}</span>
+                                    </a>
+                                    <button
+                                        class="header__nav-toggle"
+                                        type="button"
+                                        x-ref="trigger"
+                                        aria-label="Submenu {{ title }}"
+                                        :aria-expanded="isOpen"
+                                        :aria-controls="$id('header-dropdown')"
+                                        @click="toggle()"
+                                    >
+                                        <svg
+                                            class="header__nav-chevron"
+                                            :class="{ 'header__nav-chevron--open': isOpen }"
+                                            aria-hidden="true"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="16"
+                                            height="16"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        >
+                                            <path d="m6 9 6 6 6-6" />
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div
+                                    class="header__dropdown"
+                                    :class="{ 'header__dropdown--open': isOpen }"
+                                    :id="$id('header-dropdown')"
+                                    x-cloak
+                                >
+                                    <ul class="header__dropdown-grid">
+                                        {{ children }}
+                                            {{ partial src="shell/header/nav/item" /}}
+                                        {{ /children }}
+                                    </ul>
+                                </div>
+                            </li>
+                        {{ else }}
+                            <li class="header__nav-item">
+                                <a class="header__nav-link" href="{{ url }}">
+                                    <span>{{ title }}</span>
+                                </a>
+                            </li>
+                        {{ /if }}
+                {{ /nav:main_nav }}
+            </ul>
+        </nav>
+
+        <div class="header__actions">
+            {{ header:actions }}
+                {{ partial src="core/{type}/{type}" }}{{ prefix_icon }}{{ title }}{{ suffix_icon }}{{ /partial }}
+            {{ /header:actions }}
+        </div>
+
+        <button
+            class="header__toggle"
+            type="button"
+            aria-label="Menu"
+            :aria-expanded="isActive"
+            aria-controls="sidenav"
+            @click="toggleMenu()"
+            x-ref="menuToggle"
+        >
+            <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <line x-ref="line1" x1="3" y1="8" x2="21" y2="8"></line>
+                <line x-ref="line2" x1="3" y1="16" x2="21" y2="16"></line>
+            </svg>
+        </button>
+    </div>
+
+    {{ partial src="shell/header/sidenav" /}}
+</header>

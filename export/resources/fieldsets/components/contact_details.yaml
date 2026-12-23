@@ -1,0 +1,19 @@
+title: 'Contact details'
+fields:
+    - handle: phone
+      field:
+          type: text
+          input_type: tel
+          display: Phone
+          instructions: 'Plain number, e.g. +31 20 123 4567.'
+    - handle: email
+      field:
+          type: text
+          input_type: email
+          display: Email
+    - handle: whatsapp
+      field:
+          type: text
+          input_type: tel
+          display: 'WhatsApp number'
+          instructions: 'Any format; the wa.me link strips non-digits automatically.'

@@ -1,0 +1,8 @@
+<div class="footer__col footer__col--about">
+    <p class="footer__heading">{{ heading ?? site:name }}</p>
+    {{ about_text = text ?? company:info }}
+    {{ if about_text }}
+        <div class="footer__about">{{ about_text }}</div>
+    {{ /if }}
+    {{ if show_socials }}{{ partial src="components/contact/socials" /}}{{ /if }}
+</div>

@@ -1,0 +1,26 @@
+<div class="hero__video" x-data="heroVideo">
+    <video
+        class="hero__player"
+        x-ref="player"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+        {{ if image }}poster="{{ glide :src="image:src" width="1920" fit="max" fm="webp" q="75" }}"{{ /if }}
+    >
+        <source src="{{ video:url }}"{{ if video:mime_type }} type="{{ video:mime_type }}"{{ /if }}>
+    </video>
+    <button
+        type="button"
+        class="hero__toggle"
+        style="display: none"
+        x-show="ready"
+        @click="toggle()"
+        :aria-label="playing ? 'Video pauzeren' : 'Video afspelen'"
+    >
+        <span x-show="playing">{{ svg src="pause" class="hero__toggle-icon" }}</span>
+        <span x-show="!playing">{{ svg src="play" class="hero__toggle-icon" }}</span>
+    </button>
+</div>

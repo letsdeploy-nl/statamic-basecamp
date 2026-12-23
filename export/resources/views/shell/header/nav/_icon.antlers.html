@@ -1,0 +1,9 @@
+<li class="nav-icon">
+    <a class="nav-icon__link" href="{{ url }}"{{ if on_click }} @click="{{ on_click }}"{{ /if }}>
+        <span class="nav-icon__icon">{{ icon }}</span>
+        <span class="nav-icon__text">
+            <span class="nav-icon__title">{{ title }}</span>
+            {{ if description }}<span class="nav-icon__desc">{{ description }}</span>{{ /if }}
+        </span>
+    </a>
+</li>

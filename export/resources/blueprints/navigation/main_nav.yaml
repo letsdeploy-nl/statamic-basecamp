@@ -1,0 +1,9 @@
+title: 'Main navigation'
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            import: shell.nav_item

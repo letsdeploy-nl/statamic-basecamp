@@ -1,0 +1,37 @@
+# Page header
+
+A compact page intro on the `page-header` surface color: breadcrumbs, an `<h1>` title, short intro text, optional buttons, optional review summary / trust badges / selling points and an optional background pattern, in a centered 800px column.
+
+## Usage
+
+It ships in the page builder as the `page_header` set; remove that stanza from `resources/fieldsets/page_builder.yaml` to hide it from editors. Use it once, at the top of a page: it renders the page's `<h1>`.
+
+## Fields
+
+- `title` — text, Antlers enabled, defaults to `{{ page.title }}`.
+- `intro` — the shared intro Bard (`core.intro`): basic formatting plus an `icon_list` set.
+- `buttons` — the shared buttons grid (`core.buttons`).
+- `show_reviews` — show the review summary from the Review global (default on; hidden when there are no reviews).
+- `show_badges` — show the trust badges from the Company global (default on; hidden when there are no badges).
+- `show_usps` — show the selling points from the Company global after the reviews and badges (default off; hidden when there are none).
+- `pattern` — background motif (`core.pattern`); `none` or empty = none.
+
+No section header or section settings: the page header renders its own `<section>`. That's why `pattern` is a top-level field here, not under `settings`.
+
+## Files
+
+- `resources/views/sections/page_header/_page_header.antlers.html` — breadcrumbs, title, intro (each Bard set dispatched to `core/bard/sets/{type}`), buttons, social proof.
+- `resources/css/sections/page_header/page-header.css` — BEM block `.page-header` with `__inner`, `__title`, `__content`; no modifiers. A chosen pattern mixes in `pattern pattern--{name}`. Its surface is `bg-page-header` / `text-page-header-foreground`, the `--color-page-header` / `--color-page-header-foreground` tokens in `resources/css/theme.css` (default `--color-accent` / `--color-accent-foreground`).
+- `resources/fieldsets/sections/page_header.yaml` — the set fieldset (`import: sections.page_header`).
+
+## Notes
+
+- Breadcrumbs only render when the page has a parent (more than one crumb); the first crumb always reads "Home".
+- `.page-header__actions` is in the markup but has no styles of its own.
+- Vertical spacing comes from `resources/css/core/section/section.css`: a colored band directly after `.page-header` hugs it, and a default section before it keeps its gap.
+
+## Uses
+
+- `breadcrumbs` — the trail above the title.
+- `pattern` — the background motif behind `pattern`.
+- `social_proof` — the review summary, badges and selling points behind `show_reviews` / `show_badges` / `show_usps`.

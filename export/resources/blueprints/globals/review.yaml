@@ -1,0 +1,13 @@
+tabs:
+    main:
+        display: Main
+        sections:
+            - fields:
+                  - handle: total_score
+                    field:
+                        type: float
+                        display: 'Total score'
+                  - handle: reviews_count
+                    field:
+                        type: integer
+                        display: 'Reviews count'

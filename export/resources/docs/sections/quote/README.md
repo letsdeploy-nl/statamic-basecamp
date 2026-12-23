@@ -1,0 +1,30 @@
+# Quote
+
+A single statement or customer quote set large, italic and in the serif quote font, centred in a narrow column — a calm break between busier sections.
+
+## Usage
+
+It ships in the page builder as the `quote` set (group Content); remove that stanza from `resources/fieldsets/page_builder.yaml` to hide it from editors.
+
+## Fields
+
+- `quote` — textarea (required); line breaks are kept.
+- `cite` — optional author name, shown below the quote.
+- Plus the shared section settings. There is no section header: the quote is the content.
+
+## Files
+
+- `resources/views/sections/quote/_quote.antlers.html` — wraps the body in `core/section/section` with `content_width="narrow"`; a `<figure>` holding a `<blockquote>` and, when `cite` is filled, a `<figcaption>`.
+- `resources/css/sections/quote/quote.css` — BEM block `.quote` with `__text` and `__cite`; no modifiers.
+- `resources/fieldsets/sections/quote.yaml` — the set fieldset (`import: sections.quote`).
+
+## Notes
+
+- **Font:** the quote uses the `--font-quote` token (`font-quote` utility) set in `resources/css/theme.css`, which defaults to the system serif stack (Georgia, Cambria, Times). Point it at a webfont per site — load the font in the layout's `<head>` and set `--font-quote: 'Literata', serif;` (any family with an italic).
+- **Size:** `text-h2` on mobile, `text-h1` from `md`, with `leading-snug` (looser than the heading line height, since a quote often wraps over several lines), inside a `max-w-narrow` column so lines stay short.
+- Both fields go through `sanitize` (HTML-escaped); `nl2br` turns the textarea's line breaks into `<br>`.
+- The text inherits the section's foreground color and the author is that color at 70% opacity, so it reads on plain and colored bands alike.
+
+## Uses
+
+- `core/section` (wrapper + settings)

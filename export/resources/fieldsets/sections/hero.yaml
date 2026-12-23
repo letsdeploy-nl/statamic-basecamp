@@ -1,0 +1,99 @@
+title: Hero
+fields:
+  -
+    handle: variant
+    field:
+      type: select
+      display: Variant
+      instructions: 'Overlay places the image or video behind the text; stacked places it below.'
+      default: overlay
+      width: 50
+      options:
+        -
+          key: overlay
+          value: 'Overlay (image background)'
+        -
+          key: stacked
+          value: 'Stacked (image below)'
+  -
+    handle: banner
+    field:
+      type: group
+      display: Banner
+      instructions: 'Optional short announcement shown above the title, e.g. a promotion. Shown only when both text and link are filled.'
+      fields:
+        -
+          handle: text
+          field:
+            type: text
+            display: Text
+            width: 50
+        -
+          handle: link
+          field:
+            type: link
+            display: Link
+            width: 50
+  -
+    handle: title
+    field:
+      type: text
+      display: Title
+      default: '{{ page.content }}'
+      antlers: true
+  -
+    handle: content
+    field:
+      type: markdown
+      display: Content
+      default: '{{ page.content }}'
+      antlers: true
+  -
+    handle: buttons
+    field:
+      mode: stacked
+      type: grid
+      display: Buttons
+      fields:
+        -
+          import: core.button
+  -
+    handle: image
+    field:
+      container: assets
+      type: responsive
+      display: Image
+      use_breakpoints: false
+  -
+    handle: video
+    field:
+      type: assets
+      container: assets
+      max_files: 1
+      display: Video
+      instructions: 'Optional mp4 or webm, played muted and looped in place of the image. The image becomes its poster and the still for visitors who prefer reduced motion. Keep it short and small.'
+      validate:
+        - 'mimetypes:video/mp4,video/webm'
+  -
+    handle: show_reviews
+    field:
+      type: toggle
+      display: 'Show reviews'
+      instructions: 'Show the review summary from the Review global. Hidden when there are no reviews.'
+      default: true
+      width: 50
+  -
+    handle: show_badges
+    field:
+      type: toggle
+      display: 'Show badges'
+      instructions: 'Show the trust badges from the Company global. Hidden when there are no badges.'
+      default: true
+      width: 50
+  -
+    handle: show_usps
+    field:
+      type: toggle
+      display: 'Show selling points'
+      instructions: 'Show the selling points from the Company global after the reviews and badges. Hidden when there are none.'
+      default: false

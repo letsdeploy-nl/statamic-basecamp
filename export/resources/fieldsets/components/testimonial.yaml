@@ -1,0 +1,30 @@
+title: Testimonial
+fields:
+  -
+    handle: role
+    field:
+      type: text
+      display: Role
+      instructions: 'Optional. e.g. job title and company.'
+  -
+    handle: content
+    field:
+      type: textarea
+      display: Content
+      validate: required
+  -
+    handle: stars
+    field:
+      type: integer
+      display: Stars
+      instructions: 'Optional. Leave empty for a recommendation without a rating.'
+      min: 1
+      max: 5
+      validate: 'nullable|min:1|max:5'
+  -
+    handle: avatar
+    field:
+      container: assets
+      max_files: 1
+      type: assets
+      display: Avatar

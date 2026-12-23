@@ -1,0 +1,56 @@
+{{ push:json_ld }}{{ json_ld:article }}{{ /push:json_ld }}
+<article class="article">
+    <header class="article__header">
+        <h1 class="article__title">{{ title }}</h1>
+        <div class="article__meta">
+            {{ author }}
+                <div class="article__author">
+                    {{ if avatar }}
+                        {{ responsive :src="avatar" ratio="1" glide:width="96" :avif="true" placeholder="false" loading="lazy" class="article__avatar" :alt="name" }}
+                    {{ /if }}
+                    <span class="article__author-name">{{ name }}</span>
+                </div>
+            {{ /author }}
+            <time class="article__date" datetime="{{ date format="Y-m-d" }}">{{ date format="d-m-Y" }}</time>
+            {{ if content }}
+                <span class="article__read-time">{{ content | bard_text | strip_tags | word_count | divide:200 | ceil }} min leestijd</span>
+            {{ /if }}
+        </div>
+    </header>
+    {{ if featured_image }}
+        <div class="article__media">
+            {{ responsive:featured_image class="article__image" }}
+        </div>
+    {{ /if }}
+    <div class="article__body prose">
+        {{ partial src="core/bard/bard" /}}
+    </div>
+    <footer class="article__footer">
+        <div class="article__share">
+            <span class="article__share-label">Deel dit artikel</span>
+            <ul class="article__share-list">
+                <li>
+                    <a href="https://wa.me/?text={{ permalink | urlencode }}" target="_blank" class="article__share-link" aria-label="Deel via WhatsApp">
+                        {{ svg src="whatsapp" class="article__share-icon" }}
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ permalink | urlencode }}" target="_blank" class="article__share-link" aria-label="Deel via LinkedIn">
+                        {{ svg src="linkedin" class="article__share-icon" }}
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ permalink | urlencode }}" target="_blank" class="article__share-link" aria-label="Deel via Facebook">
+                        {{ svg src="facebook" class="article__share-icon" }}
+                    </a>
+                </li>
+                <li>
+                    <a href="https://x.com/intent/post?url={{ permalink | urlencode }}&amp;text={{ title | urlencode }}" target="_blank" class="article__share-link" aria-label="Deel via X">
+                        {{ svg src="x" class="article__share-icon" }}
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+</article>
+{{ partial src="features/articles/related" /}}

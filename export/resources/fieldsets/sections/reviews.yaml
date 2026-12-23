@@ -1,0 +1,29 @@
+title: Reviews
+fields:
+  -
+    import: core.section_header
+  -
+    handle: reviews_variant
+    field:
+      type: button_group
+      display: Variant
+      instructions: 'Masonry: three columns of cards. Carousel: one row that slides to the next review on its own.'
+      default: masonry
+      width: 50
+      options:
+        -
+          key: masonry
+          value: Masonry
+        -
+          key: carousel
+          value: Carousel
+  -
+    handle: reviews_limit
+    field:
+      type: integer
+      display: 'Amount of reviews'
+      instructions: 'The newest reviews are shown. For masonry, use a multiple of 3 so the columns stay even.'
+      default: 12
+      min: 1
+  -
+    import: core.section_settings

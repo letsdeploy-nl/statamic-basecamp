@@ -1,0 +1,47 @@
+{{ if hours:monday || hours:tuesday || hours:wednesday || hours:thursday || hours:friday || hours:saturday || hours:sunday }}
+    <table class="opening-hours__table{{ if list }} opening-hours__table--list{{ /if }}"{{ if highlight_today }} x-data="openingHoursToday"{{ /if }}>
+        {{ if caption }}<caption class="opening-hours__caption">{{ caption }}</caption>{{ /if }}
+        {{ if hours:monday }}
+            <tr class="opening-hours__row" data-day="monday">
+                <th scope="row" class="opening-hours__day">Maandag</th>
+                <td class="opening-hours__hours">{{ hours:monday }}</td>
+            </tr>
+        {{ /if }}
+        {{ if hours:tuesday }}
+            <tr class="opening-hours__row" data-day="tuesday">
+                <th scope="row" class="opening-hours__day">Dinsdag</th>
+                <td class="opening-hours__hours">{{ hours:tuesday }}</td>
+            </tr>
+        {{ /if }}
+        {{ if hours:wednesday }}
+            <tr class="opening-hours__row" data-day="wednesday">
+                <th scope="row" class="opening-hours__day">Woensdag</th>
+                <td class="opening-hours__hours">{{ hours:wednesday }}</td>
+            </tr>
+        {{ /if }}
+        {{ if hours:thursday }}
+            <tr class="opening-hours__row" data-day="thursday">
+                <th scope="row" class="opening-hours__day">Donderdag</th>
+                <td class="opening-hours__hours">{{ hours:thursday }}</td>
+            </tr>
+        {{ /if }}
+        {{ if hours:friday }}
+            <tr class="opening-hours__row" data-day="friday">
+                <th scope="row" class="opening-hours__day">Vrijdag</th>
+                <td class="opening-hours__hours">{{ hours:friday }}</td>
+            </tr>
+        {{ /if }}
+        {{ if hours:saturday }}
+            <tr class="opening-hours__row" data-day="saturday">
+                <th scope="row" class="opening-hours__day">Zaterdag</th>
+                <td class="opening-hours__hours">{{ hours:saturday }}</td>
+            </tr>
+        {{ /if }}
+        {{ if hours:sunday }}
+            <tr class="opening-hours__row" data-day="sunday">
+                <th scope="row" class="opening-hours__day">Zondag</th>
+                <td class="opening-hours__hours">{{ hours:sunday }}</td>
+            </tr>
+        {{ /if }}
+    </table>
+{{ /if }}

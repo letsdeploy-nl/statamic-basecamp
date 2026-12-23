@@ -1,0 +1,22 @@
+title: Header
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: actions
+            field:
+              type: replicator
+              display: 'Actions'
+              instructions: 'Call-to-action buttons shown on the right of the header, and at the bottom of the mobile menu.'
+              sets:
+                main:
+                  display: Main
+                  sets:
+                    button:
+                      display: Button
+                      fields:
+                        -
+                          import: core.button

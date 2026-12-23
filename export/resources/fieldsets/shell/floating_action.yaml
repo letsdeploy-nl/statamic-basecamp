@@ -1,0 +1,9 @@
+title: 'Floating action'
+fields:
+  -
+    handle: hide_floating_action
+    field:
+      type: toggle
+      display: 'Hide floating button'
+      instructions: 'Hide the floating button on this page. It is already hidden on the page it links to.'
+      default: false

@@ -1,0 +1,63 @@
+.section {
+    @apply relative isolate;
+}
+
+.section__inner {
+    @apply mx-auto max-w-wide px-3;
+}
+
+.section__content {
+    @apply space-y-9;
+}
+
+.section__content--width-default {
+    @apply w-full;
+}
+
+.section__content--width-narrow {
+    @apply mx-auto max-w-content;
+}
+
+.section--variant-primary {
+    @apply bg-primary text-primary-foreground;
+    --color-ring: var(--color-ring-on-surface);
+}
+
+.section--variant-secondary {
+    @apply bg-secondary text-secondary-foreground;
+}
+.section--variant-default {
+    @apply mt-section;
+}
+
+.section--variant-primary,
+.section--variant-secondary {
+    @apply mt-section pt-section pb-section;
+}
+
+.section--variant-primary:first-child,
+.section--variant-secondary:first-child,
+.hero + .section--variant-primary,
+.hero + .section--variant-secondary,
+.page-header + .section--variant-primary,
+.page-header + .section--variant-secondary {
+    @apply mt-0;
+}
+
+:is(.section--variant-primary, .section--variant-secondary) + :is(.section--variant-primary, .section--variant-secondary) {
+    @apply mt-0;
+}
+
+.section--variant-primary + .section--variant-primary,
+.section--variant-secondary + .section--variant-secondary {
+    @apply pt-0;
+}
+
+.section--variant-default + .hero,
+.section--variant-default + .page-header {
+    @apply mt-section;
+}
+
+.section--variant-default:last-child {
+    @apply mb-section;
+}

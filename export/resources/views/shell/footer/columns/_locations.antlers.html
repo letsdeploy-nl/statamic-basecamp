@@ -1,0 +1,11 @@
+<ul class="footer__locations">
+    {{ collection:locations }}
+        <li>
+            {{ if url }}
+                <a href="{{ url }}" class="footer__nav-link">{{ title }}</a>
+            {{ else }}
+                <span class="footer__nav-link">{{ title }}</span>
+            {{ /if }}
+        </li>
+    {{ /collection:locations }}
+</ul>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ site:short_locale }}" data-site="{{ site:handle }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ title ?? site:name }}</title>
+
+        {{ vite src="resources/css/site.css|resources/js/site.js" }}
+
+        {{ stack:json_ld }}
+    </head>
+    <body>
+        <a href="#main" class="sr-only focus:not-sr-only">Naar inhoud</a>
+
+        {{ partial src="shell/header/header" /}}
+
+        <main id="main" tabindex="-1">
+            {{ template_content }}
+        </main>
+
+        {{ partial src="shell/footer/footer" /}}
+    </body>
+</html>

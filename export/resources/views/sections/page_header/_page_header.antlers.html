@@ -1,0 +1,15 @@
+<section class="page-header{{ if pattern && pattern != 'none' }} pattern pattern--{{ pattern }}{{ /if }}">
+    <div class="page-header__inner">
+        {{ partial src="components/breadcrumbs/breadcrumbs" /}}
+        <h1 class="page-header__title">{{ title }}</h1>
+        <div class="page-header__content">
+            {{ intro }}
+                {{ partial src="core/bard/sets/{type}" /}}
+            {{ /intro }}
+        </div>
+        <div class="page-header__actions">
+            {{ partial src="core/button/buttons" /}}
+        </div>
+        {{ partial src="components/social_proof/social_proof" /}}
+    </div>
+</section>

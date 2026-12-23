@@ -1,0 +1,19 @@
+{{ location_count = 0 }}
+{{ if has_locations }}{{ location_count = {collection:count in="locations"} }}{{ /if }}
+<div class="footer__col footer__col--contact">
+    <p class="footer__heading">{{ heading ?? 'Contact' }}</p>
+    {{ if location_count == 1 }}
+        {{ collection:locations }}
+            {{ if show_address }}{{ partial src="components/contact/address" :source="address" /}}{{ /if }}
+            {{ partial src="components/contact/contact" :source="contact" :fallback="company:contact" /}}
+            {{ if show_opening_hours }}{{ partial src="components/opening_hours/table" :hours="opening_hours" caption="Openingstijden" /}}{{ /if }}
+        {{ /collection:locations }}
+    {{ else }}
+        {{ if !has_locations && show_address }}{{ partial src="components/contact/address" :source="company:address" /}}{{ /if }}
+        {{ partial src="components/contact/contact" :source="company:contact" /}}
+        {{ if !has_locations && show_opening_hours }}{{ partial src="components/opening_hours/table" :hours="company:opening_hours" caption="Openingstijden" /}}{{ /if }}
+        {{ if location_count > 1 }}{{ partial src="shell/footer/columns/locations" /}}{{ /if }}
+    {{ /if }}
+    {{ if show_socials }}{{ partial src="components/contact/socials" /}}{{ /if }}
+    {{ partial src="components/contact/business_ids" /}}
+</div>

@@ -1,0 +1,23 @@
+{{ phone = source:phone ?? fallback:phone }}
+{{ email = source:email ?? fallback:email }}
+{{ whatsapp = source:whatsapp ?? fallback:whatsapp }}
+
+{{ if phone || email || whatsapp }}
+    <ul class="contact">
+        {{ if phone }}
+            <li class="contact__item">
+                {{ partial src="core/button/button" variant="outline" link_type="tel" :url="phone" }}{{ svg:phone aria-hidden="true" }}{{ phone }}{{ /partial }}
+            </li>
+        {{ /if }}
+        {{ if whatsapp }}
+            <li class="contact__item">
+                {{ partial src="core/button/button" variant="outline" link_type="whatsapp" :url="whatsapp" target="_blank" }}{{ svg:whatsapp aria-hidden="true" }}{{ whatsapp }}{{ /partial }}
+            </li>
+        {{ /if }}
+        {{ if email }}
+            <li class="contact__item">
+                {{ partial src="core/button/button" variant="outline" link_type="email" :url="email" }}{{ svg:envelope aria-hidden="true" }}{{ email }}{{ /partial }}
+            </li>
+        {{ /if }}
+    </ul>
+{{ /if }}

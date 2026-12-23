@@ -1,0 +1,15 @@
+title: 'Opening hours'
+fields:
+    - handle: opening_hours
+      field:
+          type: group
+          display: 'Opening hours'
+          instructions: 'Leave a day empty to hide it. Type "Gesloten" to show a closed day.'
+          fields:
+              - { handle: monday, field: { type: text, display: Monday, width: 50 } }
+              - { handle: tuesday, field: { type: text, display: Tuesday, width: 50 } }
+              - { handle: wednesday, field: { type: text, display: Wednesday, width: 50 } }
+              - { handle: thursday, field: { type: text, display: Thursday, width: 50 } }
+              - { handle: friday, field: { type: text, display: Friday, width: 50 } }
+              - { handle: saturday, field: { type: text, display: Saturday, width: 50 } }
+              - { handle: sunday, field: { type: text, display: Sunday, width: 50 } }

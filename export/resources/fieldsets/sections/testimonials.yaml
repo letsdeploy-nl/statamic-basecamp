@@ -1,0 +1,61 @@
+title: Testimonials
+fields:
+  -
+    import: core.section_header
+  -
+    handle: testimonials_source
+    field:
+      type: button_group
+      display: Source
+      default: inline
+      options:
+        -
+          key: inline
+          value: Inline
+        -
+          key: collection
+          value: Collection
+  -
+    handle: testimonials_collection
+    field:
+      max_items: 1
+      type: collections
+      display: Collection
+      if:
+        testimonials_source: 'equals collection'
+      validate:
+        - 'required_if:testimonials_source,collection'
+  -
+    handle: testimonials_limit
+    field:
+      type: integer
+      display: 'Amount of testimonials'
+      min: 1
+      if:
+        testimonials_source: 'equals collection'
+  -
+    handle: testimonials_items
+    field:
+      type: grid
+      display: Testimonials
+      mode: stacked
+      if:
+        testimonials_source: 'equals inline'
+      fields:
+        -
+          handle: name
+          field:
+            type: text
+            display: Name
+            validate: required
+        -
+          import: components.testimonial
+        -
+          handle: url
+          field:
+            type: text
+            display: Link
+            instructions: 'Optional. Shows a “Verder lezen” link.'
+            antlers: true
+  -
+    import: core.section_settings

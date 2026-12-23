@@ -1,0 +1,101 @@
+.prose > * + * {
+    @apply mt-4;
+}
+
+.prose > * + h2,
+.prose > * + h3 {
+    @apply mt-8;
+}
+
+.prose h2:not([class]) {
+    @apply text-h2 font-semibold;
+}
+
+.prose h3:not([class]) {
+    @apply text-h3 font-semibold;
+}
+
+.prose h4:not([class]) {
+    @apply text-h4 font-semibold;
+}
+
+.prose p:not([class]) {
+    @apply leading-relaxed;
+}
+
+.prose ul:not([class]) {
+    @apply list-disc space-y-1 pl-6;
+}
+
+.prose ol:not([class]) {
+    @apply list-decimal space-y-1 pl-6;
+}
+
+.prose a:not([class]) {
+    @apply text-link underline underline-offset-2 hover:no-underline;
+}
+
+.prose blockquote:not([class]) {
+    @apply border-l-4 border-border pl-4 italic text-muted-foreground;
+}
+
+.prose :is(strong, b):not([class]) {
+    @apply font-semibold;
+}
+
+.figure {
+    @apply w-full;
+}
+
+.figure__image {
+    @apply w-full rounded-media;
+}
+
+.figure__caption {
+    @apply mt-2 text-sm text-muted-foreground;
+}
+
+.video {
+    @apply w-full;
+}
+
+.video__player {
+    @apply w-full rounded-media bg-muted;
+}
+
+.video__embed {
+    @apply relative w-full overflow-hidden rounded-media bg-muted;
+    @apply aspect-video;
+}
+
+.video__iframe {
+    @apply absolute inset-0 size-full border-0;
+}
+
+.icon-list {
+    @apply space-y-1;
+}
+
+.icon-list:not(:first-child) {
+    @apply mt-4;
+}
+
+.icon-list__item {
+    @apply flex items-center gap-2;
+}
+
+.icon-list__icon svg {
+    @apply w-4 shrink-0;
+}
+
+.icon-list__icon--variant-success {
+    @apply text-success;
+}
+
+.icon-list__icon--variant-error {
+    @apply text-destructive;
+}
+
+.icon-list__icon--variant-warning {
+    @apply text-warning;
+}

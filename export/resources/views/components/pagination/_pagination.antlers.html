@@ -1,0 +1,33 @@
+{{ paginate }}
+    {{ if total_pages > 1 }}
+        <nav class="pagination" aria-label="Paginering">
+            {{ if prev_page }}
+                <a href="{{ prev_page }}" rel="prev" class="pagination__link pagination__link--arrow" aria-label="Vorige pagina">
+                    {{ svg:arrow-right class="pagination__icon pagination__icon--prev" }}
+                </a>
+            {{ /if }}
+            {{ links:segments }}
+                {{ first }}
+                    <a href="{{ url }}" class="pagination__link{{ if page == current_page }} pagination__link--current{{ /if }}"{{ if page == current_page }} aria-current="page"{{ /if }}>{{ page }}</a>
+                {{ /first }}
+                {{ if slider }}
+                    <span class="pagination__gap">&hellip;</span>
+                    {{ slider }}
+                        <a href="{{ url }}" class="pagination__link{{ if page == current_page }} pagination__link--current{{ /if }}"{{ if page == current_page }} aria-current="page"{{ /if }}>{{ page }}</a>
+                    {{ /slider }}
+                {{ /if }}
+                {{ if last }}
+                    <span class="pagination__gap">&hellip;</span>
+                    {{ last }}
+                        <a href="{{ url }}" class="pagination__link{{ if page == current_page }} pagination__link--current{{ /if }}"{{ if page == current_page }} aria-current="page"{{ /if }}>{{ page }}</a>
+                    {{ /last }}
+                {{ /if }}
+            {{ /links:segments }}
+            {{ if next_page }}
+                <a href="{{ next_page }}" rel="next" class="pagination__link pagination__link--arrow" aria-label="Volgende pagina">
+                    {{ svg:arrow-right class="pagination__icon" }}
+                </a>
+            {{ /if }}
+        </nav>
+    {{ /if }}
+{{ /paginate }}

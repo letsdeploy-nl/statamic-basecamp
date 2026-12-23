@@ -1,0 +1,14 @@
+{{ partial src="core/section/section" }}
+    <div class="panels">
+        {{ panels }}
+            <div class="panels__item{{ if image_position == 'right' }} panels__item--image-right{{ /if }}">
+                <div class="panels__media" style="--media-focus: {{ image:src:focus_css }}">
+                    {{ responsive:image class="panels__image" }}
+                </div>
+                <div class="panels__content prose">
+                    {{ partial src="core/bard/bard" /}}
+                </div>
+            </div>
+        {{ /panels }}
+    </div>
+{{ /partial }}

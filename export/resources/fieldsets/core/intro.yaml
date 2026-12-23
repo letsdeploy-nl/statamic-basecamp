@@ -1,0 +1,27 @@
+title: Intro
+fields:
+  -
+    handle: intro
+    field:
+      buttons:
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - removeformat
+        - quote
+        - anchor
+      container: assets
+      remove_empty_nodes: false
+      type: bard
+      display: Intro
+      antlers: true
+      sets:
+        main:
+          display: Main
+          sets:
+            icon_list:
+              display: 'Icon list'
+              fields:
+                -
+                  import: core.icon_list

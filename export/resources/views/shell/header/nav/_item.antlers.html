@@ -1,0 +1,5 @@
+{{ if children }}
+    {{ partial src="shell/header/nav/group" :on_click="on_click" /}}
+{{ else }}
+    {{ partial src="shell/header/nav/leaf" :on_click="on_click" /}}
+{{ /if }}

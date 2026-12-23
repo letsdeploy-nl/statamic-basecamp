@@ -1,0 +1,8 @@
+<li class="nav-group">
+    <p class="nav-group__label">{{ title }}</p>
+    <ul class="nav-group__list">
+        {{ children }}
+            {{ partial src="shell/header/nav/leaf" :on_click="on_click" /}}
+        {{ /children }}
+    </ul>
+</li>

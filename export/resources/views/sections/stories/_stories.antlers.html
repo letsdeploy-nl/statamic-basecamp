@@ -1,0 +1,21 @@
+{{ partial src="core/section/section" }}
+    <div x-data="stories" class="stories" role="region" aria-roledescription="carousel" aria-label="Foto's">
+        <div x-ref="viewport" class="stories__viewport">
+            <ul class="stories__track">
+                {{ images }}
+                    <li class="stories__slide" aria-roledescription="slide">
+                        {{ responsive :src="url" ratio="3/4" glide:fit="crop_focal" loading="lazy" class="stories__image" }}
+                    </li>
+                {{ /images }}
+            </ul>
+        </div>
+        <div class="stories__controls" style="display: none" x-show="canPrev || canNext">
+            <button type="button" class="stories__button" :disabled="!canPrev" @click="prev()" aria-label="Vorige foto's">
+                {{ svg src="chevron-left" class="stories__icon" }}
+            </button>
+            <button type="button" class="stories__button" :disabled="!canNext" @click="next()" aria-label="Volgende foto's">
+                {{ svg src="chevron-right" class="stories__icon" }}
+            </button>
+        </div>
+    </div>
+{{ /partial }}

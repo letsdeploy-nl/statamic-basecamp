@@ -1,0 +1,29 @@
+title: FAQ
+fields:
+  -
+    handle: questions
+    field:
+      type: grid
+      display: Questions
+      mode: stacked
+      fields:
+        -
+          handle: title
+          field:
+            type: text
+            display: Title
+        -
+          handle: content
+          field:
+            buttons:
+              - bold
+              - italic
+              - unorderedlist
+              - orderedlist
+              - removeformat
+              - quote
+              - anchor
+              - table
+            remove_empty_nodes: false
+            type: bard
+            display: Content

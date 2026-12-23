@@ -1,0 +1,109 @@
+.hero__title {
+    @apply text-h2 lg:text-display font-medium;
+}
+
+.hero__lead {
+    @apply text-lg;
+}
+
+.hero--variant-overlay .usps__icon {
+    @apply text-current;
+}
+
+.hero__banner {
+    @apply inline-flex max-w-full items-center gap-2 self-start text-lg font-medium text-foreground no-underline;
+}
+
+.hero__banner-text {
+    @apply min-w-0 underline decoration-current/30 underline-offset-4 transition-colors;
+}
+
+.hero__banner:hover .hero__banner-text {
+    @apply decoration-current;
+}
+
+.hero__banner-icon {
+    @apply flex shrink-0 transition-transform;
+}
+
+.hero__banner:hover .hero__banner-icon {
+    @apply translate-x-1;
+}
+
+.hero--variant-overlay .hero__banner {
+    @apply text-current;
+}
+
+.hero__banner-icon svg {
+    @apply size-4 fill-current;
+}
+
+.hero__player {
+    @apply block size-full object-cover;
+}
+
+.hero__toggle {
+    @apply absolute right-3 bottom-3 z-10 flex size-10 items-center justify-center rounded-full bg-background/80 text-foreground shadow-md backdrop-blur-sm transition-colors hover:bg-background;
+}
+
+.hero__toggle-icon {
+    @apply size-4 fill-current;
+}
+
+.hero--variant-overlay {
+    @apply relative overflow-hidden py-20 md:py-40 lg:py-60;
+    --color-ring: var(--color-ring-on-surface);
+}
+
+.hero--variant-overlay .hero__image {
+    @apply absolute inset-0 size-full object-cover;
+    object-position: var(--hero-focus, 50% 50%);
+}
+
+.hero--variant-overlay .hero__video {
+    @apply absolute inset-0;
+}
+
+.hero--variant-overlay .hero__player {
+    object-position: var(--hero-focus, 50% 50%);
+}
+
+.hero--variant-overlay .hero__overlay {
+    @apply absolute inset-0 bg-overlay/50;
+}
+
+.hero--variant-overlay .hero__inner {
+    @apply relative mx-auto flex max-w-wide flex-col gap-4 px-3 text-overlay-foreground;
+}
+
+.hero--variant-overlay .hero__lead {
+    @apply max-w-narrow;
+}
+
+.hero--variant-stacked .hero__inner {
+    @apply mx-auto flex max-w-wide flex-col gap-6 px-3 py-6 md:py-8 lg:py-16;
+}
+
+.hero--variant-stacked .hero__header {
+    @apply flex max-w-content flex-col gap-3 text-lg;
+}
+
+.hero--variant-stacked .hero__actions {
+    @apply flex flex-wrap gap-3;
+}
+
+.hero--variant-stacked .hero__media {
+    @apply mx-auto max-w-[1600px];
+}
+
+.hero--variant-stacked .hero__image {
+    @apply w-full min-[1600px]:rounded-4xl;
+}
+
+.hero--variant-stacked .hero__video {
+    @apply relative;
+}
+
+.hero--variant-stacked .hero__player {
+    @apply h-auto min-[1600px]:rounded-4xl;
+}

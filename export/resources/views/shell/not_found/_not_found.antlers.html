@@ -1,0 +1,13 @@
+<section class="not-found">
+    <div class="not-found__inner">
+        <p class="not-found__code" aria-hidden="true">404</p>
+        <h1 class="not-found__title">Deze pagina bestaat niet (meer)</h1>
+        <p class="not-found__lead">De pagina die je zoekt is verplaatst, verwijderd of heeft nooit bestaan. Via de homepage vind je snel je weg terug.</p>
+        <div class="not-found__actions">
+            {{ partial src="core/button/button" variant="primary" link_type="url" url="/" }}Naar de homepage{{ /partial }}
+            {{ collection:pages slug:is="contact" limit="1" }}
+                {{ partial src="core/button/button" variant="outline" link_type="url" :url="url" }}Neem contact op{{ /partial }}
+            {{ /collection:pages }}
+        </div>
+    </div>
+</section>

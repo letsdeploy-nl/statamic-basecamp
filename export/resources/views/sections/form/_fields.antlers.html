@@ -1,0 +1,63 @@
+{{ if form }}
+    <div class="form">
+        <div class="form__header">
+            {{ receiver }}
+                <div class="form__receiver">
+                    {{ if avatar }}
+                        <div class="form__avatar">
+                            {{ responsive :src="avatar" ratio="1" glide:width="144" :avif="true" placeholder="false" loading="lazy" class="form__avatar-image" :alt="name" }}
+                        </div>
+                    {{ /if }}
+                    <div>
+                        <p class="form__receiver-name">{{ name }}</p>
+                        {{ if receiver_note }}
+                            <p class="form__receiver-note">{{ receiver_note }}</p>
+                        {{ /if }}
+                    </div>
+                </div>
+            {{ /receiver }}
+            {{ if company:contact:whatsapp }}
+                <div class="form__whatsapp">
+                    {{ partial src="core/button/button" variant="outline" link_type="whatsapp" :url="company:contact:whatsapp" target="_blank" }}
+                        {{ svg src="whatsapp" }}
+                        WhatsApp
+                    {{ /partial }}
+                </div>
+            {{ /if }}
+        </div>
+        {{ form:create :in="form" class="form__fields" :redirect="container_id ? (container_id | ensure_left('#')) : null" }}
+            {{ if success }}
+                <div class="form__alert form__alert--success" role="status" aria-live="polite">
+                    {{ svg src="check-circle" class="form__alert-icon" }}
+                    <p>Bedankt, we hebben je bericht ontvangen en gaan ermee aan de slag!</p>
+                </div>
+            {{ else }}
+                {{ if errors }}
+                    <div class="form__alert form__alert--error" role="alert">
+                        {{ svg src="check-circle" class="form__alert-icon" }}
+                        <p>Er is iets misgegaan, probeer het later opnieuw of neem telefonisch contact op.</p>
+                    </div>
+                {{ /if }}
+                <div class="form__grid">
+                    {{ fields }}
+                        {{ if type == 'hidden' }}
+                            {{ field }}
+                        {{ else }}
+                            <div class="form__field form__field--width-{{ width ?? '100' }}">
+                                <label class="form__label" for="{{ id }}">{{ display }}</label>
+                                {{ field }}
+                                {{ if error }}
+                                    <p class="form__error" role="alert">{{ error }}</p>
+                                {{ /if }}
+                            </div>
+                        {{ /if }}
+                    {{ /fields }}
+                </div>
+                <input type="text" class="form__honeypot" name="{{ honeypot ?? 'honeypot' }}" />
+                <div class="form__footer">
+                    {{ partial src="core/button/button" submit="true" }}Versturen{{ /partial }}
+                </div>
+            {{ /if }}
+        {{ /form:create }}
+    </div>
+{{ /if }}

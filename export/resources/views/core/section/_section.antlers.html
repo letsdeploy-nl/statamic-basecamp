@@ -1,0 +1,16 @@
+{{ pattern = overrides:pattern ?? settings:pattern }}
+<section
+    class="section section--variant-{{ overrides:variant ?? settings:variant ?? 'default' }}{{ if pattern && pattern != 'none' }} pattern pattern--{{ pattern }}{{ /if }}"
+    {{ if settings:section_id }}id="{{ settings:section_id }}"{{ /if }}
+>
+    <div class="section__inner">
+        <div class="section__content section__content--width-{{ content_width ?? 'default' }}">
+            {{ if header_enabled }}
+                {{ header }}
+                    {{ partial src="core/section_header/variants/{variant}" /}}
+                {{ /header }}
+            {{ /if }}
+            {{ slot }}
+        </div>
+    </div>
+</section>

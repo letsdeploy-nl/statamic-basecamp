@@ -1,0 +1,55 @@
+title: Vacancy
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: 'Job title'
+              instructions: 'Shown on the vacancy cards and as the page title, e.g. "Leerling kapper (BOL/BBL)".'
+              validate:
+                - required
+          -
+            handle: content
+            field:
+              type: textarea
+              display: Summary
+              instructions: 'Two or three sentences about the role, shown on the vacancy cards (cut off after about 120 characters).'
+          -
+            import: page_builder
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: icon
+            field:
+              type: icon
+              set: fontawesome
+              display: Icon
+              instructions: 'Optional. Shown as a tinted chip on the card, in place of an image.'
+              if:
+                featured_image: empty
+          -
+            handle: featured_image
+            field:
+              type: assets
+              container: assets
+              max_files: 1
+              display: 'Featured image'
+              instructions: 'Optional. Shown at the top of the card.'
+              if:
+                icon: empty
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'
+          -
+            import: shell.floating_action

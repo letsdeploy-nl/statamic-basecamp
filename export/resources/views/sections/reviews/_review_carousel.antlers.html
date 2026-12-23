@@ -1,0 +1,33 @@
+<div
+    x-data="reviewCarousel"
+    @mouseenter="enter()"
+    @mouseleave="leave()"
+    @focusin="focusIn()"
+    @focusout="focusOut($event)"
+    class="review-carousel"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Reviews"
+>
+    <div x-ref="viewport" class="review-carousel__viewport" :aria-live="playing ? 'off' : 'polite'">
+        <ul class="review-carousel__track">
+            {{ collection:reviews :limit="reviews_limit ?? 12" sort="created_at:desc" content:is_empty="false" }}
+                <li class="review-carousel__slide" role="group" aria-roledescription="slide" aria-label="{{ count }} van {{ total_results }}">
+                    {{ partial src="sections/reviews/review" /}}
+                </li>
+            {{ /collection:reviews }}
+        </ul>
+    </div>
+    <div class="review-carousel__controls">
+        <button type="button" class="review-carousel__button" @click="prev()" aria-label="Vorige review">
+            {{ svg src="chevron-left" class="review-carousel__icon" }}
+        </button>
+        <button type="button" class="review-carousel__button" @click="toggle()" :aria-label="playing ? 'Reviews pauzeren' : 'Reviews afspelen'" aria-label="Reviews pauzeren">
+            <span x-show="playing">{{ svg src="pause" class="review-carousel__icon" }}</span>
+            <span x-show="!playing" style="display: none">{{ svg src="play" class="review-carousel__icon" }}</span>
+        </button>
+        <button type="button" class="review-carousel__button" @click="next()" aria-label="Volgende review">
+            {{ svg src="chevron-right" class="review-carousel__icon" }}
+        </button>
+    </div>
+</div>

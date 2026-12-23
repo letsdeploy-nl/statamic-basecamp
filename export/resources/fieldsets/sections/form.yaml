@@ -1,0 +1,34 @@
+title: Form
+fields:
+  -
+    import: core.section_header
+  -
+    handle: receiver
+    field:
+      max_items: 1
+      type: users
+      display: Receiver
+      width: 50
+  -
+    handle: receiver_note
+    field:
+      type: text
+      display: 'Receiver note'
+      instructions: 'Short line under the receiver''s name, e.g. "Vragen? App me gerust."'
+      width: 50
+      if:
+        receiver: 'not empty'
+  -
+    handle: form
+    field:
+      max_items: 1
+      type: form
+      display: Form
+  -
+    handle: container_id
+    field:
+      type: text
+      display: 'Container id'
+      instructions: 'Enter the container ID so the page scrolls back to the form after submission.'
+  -
+    import: core.section_settings

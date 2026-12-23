@@ -1,0 +1,4 @@
+{{ reviews_variant = reviews_variant ?? 'masonry' }}
+{{ partial src="core/section/section" }}
+    {{ partial src="sections/reviews/review_{reviews_variant}" /}}
+{{ /partial }}

@@ -1,0 +1,48 @@
+<div class="card card--variant-default{{ if url }} card--linked group{{ /if }}">
+    {{ if featured_image && !icon }}
+        <div class="card__media">
+            <img
+                class="card__image"
+                src="{{ featured_image:src ?? featured_image }}"
+                alt="{{ title }}"
+            />
+        </div>
+    {{ /if }}
+    <div class="card__body">
+        {{ if icon }}
+            <div class="card__icon">
+                {{ icon }}
+            </div>
+        {{ /if }}
+        {{ if date }}<time class="card__date" datetime="{{ date format="Y-m-d" }}">{{ date format="d-m-Y" }}</time>{{ /if }}
+        <h3 class="card__title">
+            {{ if url }}<a href="{{ url }}" class="card__link">{{ title }}</a>{{ else }}{{ title }}{{ /if }}
+        </h3>
+        {{ if excerpt }}
+            <p class="card__excerpt">{{ excerpt }}</p>
+        {{ elseif content }}
+            {{ if url }}
+                <p class="card__excerpt">{{ content | bard_text | strip_tags | safe_truncate:120:'...' }}</p>
+            {{ elseif rich }}
+                <div class="card__content">{{ content }}</div>
+            {{ else }}
+                <p class="card__excerpt card__excerpt--full">{{ content | bard_text | strip_tags }}</p>
+            {{ /if }}
+        {{ /if }}
+        {{ if buttons && !url }}
+            <div class="card__actions">
+                {{ partial src="core/button/buttons" /}}
+            </div>
+        {{ /if }}
+        {{ if url || card_meta }}
+            <div class="card__footer">
+                {{ if card_meta }}<span class="card__meta">{{ card_meta }}</span>{{ /if }}
+                {{ if url }}
+                    <span class="card__cta" aria-hidden="true">
+                        Bekijk {{ svg:arrow-right class="card__cta-icon" }}
+                    </span>
+                {{ /if }}
+            </div>
+        {{ /if }}
+    </div>
+</div>

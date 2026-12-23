@@ -1,0 +1,9 @@
+{{ if link }}
+    <a href="{{ link }}" class="logos__item">
+        <img class="logos__image" src="{{ image:url }}" alt="{{ image:alt }}" />
+    </a>
+{{ else }}
+    <span class="logos__item">
+        <img class="logos__image" src="{{ image:url }}" alt="{{ image:alt }}" />
+    </span>
+{{ /if }}

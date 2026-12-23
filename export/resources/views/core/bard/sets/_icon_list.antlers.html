@@ -1,0 +1,10 @@
+<ul class="icon-list">
+    {{ icon_list }}
+    <li class="icon-list__item">
+        <span class="icon-list__icon{{ if icon_variant }} icon-list__icon--variant-{{ icon_variant }}{{ /if }}">
+            {{ icon }}
+        </span>
+        {{ title }}
+    </li>
+    {{ /icon_list }}
+</ul>

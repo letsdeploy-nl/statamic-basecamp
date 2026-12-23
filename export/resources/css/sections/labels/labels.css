@@ -1,0 +1,7 @@
+.labels {
+    @apply flex flex-wrap items-center justify-center gap-6;
+}
+
+.labels__image {
+    @apply h-20 object-contain md:h-24;
+}

@@ -1,0 +1,23 @@
+{{ if asset || url }}
+    <div class="video">
+        {{ if asset }}
+            {{ asset }}
+                <video class="video__player" controls preload="metadata"{{ if poster }} poster="{{ poster:url }}"{{ /if }}>
+                    <source src="{{ url }}"{{ if mime_type }} type="{{ mime_type }}"{{ /if }}>
+                </video>
+            {{ /asset }}
+        {{ else }}
+            <div class="video__embed">
+                <iframe
+                    class="video__iframe"
+                    src="{{ url | embed_url }}"
+                    title="Embedded video"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                ></iframe>
+            </div>
+        {{ /if }}
+    </div>
+{{ /if }}

@@ -1,0 +1,8 @@
+title: FAQ
+fields:
+  -
+    import: core.section_header
+  -
+    import: components.faq
+  -
+    import: core.section_settings

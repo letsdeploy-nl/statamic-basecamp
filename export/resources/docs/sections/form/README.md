@@ -1,0 +1,36 @@
+# Form
+
+Renders a Statamic form in a card in a narrow column, with a header row above it: the optional receiver (avatar, name, note) on the left and a WhatsApp button on the right.
+
+## Usage
+
+It ships in the page builder as the `form` set; remove that stanza from `resources/fieldsets/page_builder.yaml` to hide it from editors. Create a form in the CP and pick it per placement.
+
+## Fields
+
+- `receiver` — one user; their `avatar` and `name` are shown in the form header.
+- `receiver_note` — optional short line under the receiver's name (only with a receiver).
+- `form` — the Statamic form to render. Nothing renders without it.
+- `container_id` — the anchor the page jumps back to after submitting, so the visitor lands on the success message. Use the section's ID (section settings) here, with or without a leading `#`; the template adds the `#` (Statamic only treats a redirect starting with `#` as an anchor on the current page; anything else falls back to the top of the page).
+
+Plus the shared section header and section settings.
+
+## Files
+
+- `resources/views/sections/form/_form.antlers.html` — wraps the body in `core/section/section` with `content_width="narrow"` inside a `.page-builder-form` card.
+- `resources/views/sections/form/_fields.antlers.html` — the form itself: header (receiver + WhatsApp button), success/error alerts, field grid, honeypot, submit button.
+- `resources/fieldsets/sections/form.yaml` — the set fieldset (`import: sections.form`).
+- `resources/css/sections/form/form.css` — BEM blocks `.page-builder-form` (the bordered card around the form) and `.form` with `__header`, `__receiver`, `__avatar`, `__receiver-name`, `__receiver-note`, `__whatsapp`, `__fields`, `__alert` (`--success`, `--error`), `__grid`, `__field` (`--width-25|33|50|66|75|100`), `__label`, `__error`, `__honeypot`, `__footer`.
+
+## Notes
+
+- Fields lay out on a 6-column grid on `md+`; each field's blueprint `width` maps to a `form__field--width-{width}` modifier (default `100`). Hidden fields render without a wrapper or label.
+- On success the fields are replaced by a success message; on errors an alert appears above the fields and per-field errors below each input.
+- A hidden honeypot input uses the form's `honeypot` handle (falls back to `honeypot`). Turnstile is added per form as a `turnstile` field in the form blueprint.
+- The WhatsApp button (outline, top right of the header) shows whenever the Company global has a WhatsApp number (`company:contact:whatsapp`); the number is stripped to digits for the `wa.me` link. The header hides itself (`:has`) when it has neither a receiver nor a WhatsApp number, and wraps the button under the receiver on narrow screens.
+- The `receiver` field only drives the display; mail delivery is configured on the form in the CP.
+- All UI strings (alerts, "Versturen", "WhatsApp") are hard-coded Dutch.
+
+## Uses
+
+- The Company global — the WhatsApp button reads `company:contact:whatsapp`.

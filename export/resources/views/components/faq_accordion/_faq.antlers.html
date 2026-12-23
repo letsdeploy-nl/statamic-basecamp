@@ -1,0 +1,16 @@
+{{ push:json_ld }}{{ json_ld:faq }}{{ /push:json_ld }}
+<div class="faq">
+    {{ questions }}
+        <div x-data="{ open: false }" x-id="['faq-panel']" class="faq__item">
+            <button type="button" @click="open = !open" :aria-expanded="open" :aria-controls="$id('faq-panel')" class="faq__toggle">
+                <span class="faq__title">{{ title }}</span>
+                <span class="faq__icon" :class="{ 'faq__icon--open': open }" aria-hidden="true">
+                    {{ svg src="angle-down" class="faq__icon-svg" }}
+                </span>
+            </button>
+            <div x-show="open" x-collapse :id="$id('faq-panel')" class="faq__panel prose">
+                {{ content }}
+            </div>
+        </div>
+    {{ /questions }}
+</div>

@@ -1,0 +1,13 @@
+{{ partial src="core/section/section" }}
+    <div class="testimonials">
+        {{ if testimonials_source == 'collection' }}
+            {{ collection :from="testimonials_collection" :limit="testimonials_limit" sort="date:desc" }}
+                {{ partial src="components/testimonial/testimonial" /}}
+            {{ /collection }}
+        {{ else }}
+            {{ testimonials_items }}
+                {{ partial src="components/testimonial/testimonial" /}}
+            {{ /testimonials_items }}
+        {{ /if }}
+    </div>
+{{ /partial }}

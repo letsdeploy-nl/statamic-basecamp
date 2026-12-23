@@ -1,0 +1,6 @@
+{{ if banner:text && banner:link }}
+    <a class="hero__banner" href="{{ banner:link }}">
+        <span class="hero__banner-text">{{ banner:text }}</span>
+        <span class="hero__banner-icon" aria-hidden="true">{{ svg src="arrow-right" }}</span>
+    </a>
+{{ /if }}

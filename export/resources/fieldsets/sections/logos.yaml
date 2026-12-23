@@ -1,0 +1,63 @@
+title: Logos
+fields:
+  -
+    import: core.section_header
+  -
+    handle: logos_variant
+    field:
+      type: button_group
+      display: Variant
+      instructions: 'Scrolling: an endless moving row. Grid: static cards. Slots: four cards that take turns rolling to the next logo.'
+      default: marquee
+      width: 50
+      options:
+        -
+          key: marquee
+          value: Scrolling
+        -
+          key: grid
+          value: Grid
+        -
+          key: slots
+          value: Slots
+  -
+    handle: grayscale
+    field:
+      type: toggle
+      display: Grayscale
+      instructions: 'Render the logos in grayscale for a uniform, muted look.'
+      width: 50
+  -
+    handle: white_in_dark
+    field:
+      type: toggle
+      display: 'White in dark mode'
+      instructions: 'Show every logo in white when the visitor uses dark mode, so dark single-colour logos stay visible.'
+      width: 50
+  -
+    handle: logos
+    field:
+      type: grid
+      display: "Logo's"
+      mode: table
+      add_row: 'Add logo'
+      reorderable: true
+      fields:
+        -
+          handle: image
+          field:
+            type: assets
+            container: assets
+            max_files: 1
+            display: Logo
+            validate:
+              - required
+        -
+          handle: link
+          field:
+            type: text
+            display: Link
+            instructions: 'Optional URL.'
+            antlers: true
+  -
+    import: core.section_settings

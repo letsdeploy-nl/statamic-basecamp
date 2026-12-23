@@ -1,0 +1,30 @@
+<footer class="footer">
+    <div class="footer__inner">
+            <img
+                class="footer__logo footer__logo--light"
+                src="{{ brand:logo_on_light:url }}"
+                draggable="false"
+                alt="{{ site:name }}"
+            />
+            <img
+                class="footer__logo footer__logo--dark"
+                src="{{ brand:logo_on_dark:url }}"
+                draggable="false"
+                alt="{{ site:name }}"
+            />
+
+        <div class="footer__grid">
+            {{ footer:columns }}
+                {{ partial src="shell/footer/columns/{type}" /}}
+            {{ /footer:columns }}
+        </div>
+
+        <p class="footer__copyright">
+            Copyright &copy;
+            {{ if company:registration_date }}{{ company:registration_date | format('Y') }} - {{ /if }}
+            {{ now | format('Y') }} - {{ site:name }}
+        </p>
+    </div>
+</footer>
+
+{{ partial src="shell/floating_action/floating_action" /}}

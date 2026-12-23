@@ -1,0 +1,96 @@
+title: Location
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Name
+              instructions: 'The place, e.g. "Woerden". Shown on cards, in the footer and in opening hours.'
+              validate:
+                - required
+          -
+            handle: team
+            field:
+              type: entries
+              collections:
+                - team
+              display: Team
+              instructions: 'The people working here. Someone can work at more than one location.'
+              width: 66
+          -
+            handle: team_label
+            field:
+              type: text
+              display: 'Team label'
+              instructions: 'Shown before the names, e.g. "Kapsters". Empty shows "Team".'
+              width: 33
+          -
+            handle: note
+            field:
+              type: textarea
+              display: Note
+              instructions: 'Short practical note shown on location cards, e.g. "Parkeren doe je gratis voor de deur."'
+          -
+            handle: cta
+            field:
+              type: group
+              display: 'Call to action'
+              instructions: 'Optional button in the location hours section and on location cards, e.g. "Afspraak maken" with a booking link.'
+              fields:
+                -
+                  import: core.button
+      -
+        display: 'Opening hours'
+        fields:
+          -
+            import: components.opening_hours
+      -
+        display: Contact
+        instructions: 'Only when this location has its own details. Empty fields use the Company contact details.'
+        fields:
+          -
+            handle: contact
+            field:
+              type: group
+              display: Contact
+              fields:
+                -
+                  import: components.contact_details
+      -
+        display: Address
+        fields:
+          -
+            import: components.address
+  page:
+    display: Page
+    sections:
+      -
+        instructions: 'Only used when the locations collection has a route (location pages are opt-in).'
+        fields:
+          -
+            import: page_builder
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: featured_image
+            field:
+              type: assets
+              container: assets
+              max_files: 1
+              display: 'Featured image'
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'
+          -
+            import: shell.floating_action
