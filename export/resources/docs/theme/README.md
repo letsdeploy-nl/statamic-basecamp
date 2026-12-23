@@ -1,12 +1,12 @@
 # Theme
 
-The site's design tokens: brand colour ramp, semantic colours (light and dark), component surfaces, type scale, content widths, section spacing, radii and animation speed. Every component's CSS is built on them.
+The site's design tokens: brand colour ramp, semantic colours (light and dark), component surfaces, type scale, content widths, spacing, radii and animation speed. Every component's CSS is built on them.
 
 They all live in one file, `resources/css/theme.css`, the site's brand. It is a single Tailwind `@theme` block, so every token is both a CSS variable and a utility (`--color-footer` → `bg-footer`, `--radius-media` → `rounded-media`). No other stylesheet sets a value: rebranding never touches a component file.
 
 ## Usage
 
-`resources/css/basecamp.css` imports `theme.css` first. Tailwind emits only the tokens something uses (a utility or a `var()`), and follows references, so unused ramp stops cost nothing. There is no JavaScript.
+The site's `resources/css/site.css` imports `theme.css` first, before the component stylesheets. Tailwind emits only the tokens something uses (a utility or a `var()`), and follows references, so unused ramp stops cost nothing. There is no JavaScript.
 
 ## Files
 
@@ -14,13 +14,13 @@ They all live in one file, `resources/css/theme.css`, the site's brand. It is a 
   - `@theme`, grouped under short headings:
     - **Brand ramp** — `--color-brand-50` … `--color-brand-950` (OKLCH).
     - **Colors** — the semantic set, each surface with a `-foreground`: `background`, `card`, `popover`, `muted`, `secondary`, `primary`, `accent`, plus `border`, `ring`, `ring-on-surface`, `overlay` (+ `-foreground`), `destructive`, `success`, `warning`, `info` (notices), `rating` (stars), `verified` (badge). All `--color-*`.
-    - **Components** — `--color-link`, `--color-button(-foreground)`, `--color-header(-foreground)` + `--header-logo-height`, `--color-page-header(-foreground)`, `--color-footer(-foreground)` + `--footer-logo-height`, `--color-whatsapp(-foreground)`, `--pattern-opacity`.
-    - **Typography** — `--font-sans` (`Barlow`), `--font-quote` (system serif), text sizes `display`, `h1`–`h4`, `lead`.
-    - **Layout and shape** — `--container-narrow` (600px), `--container-content` (800px), `--container-wide` (1200px), `--container-page` (1400px) as `max-w-narrow` … `max-w-page`; `--spacing-section` (the gap between sections); `--radius-media` (`0.75rem`, images, videos, cards, the form wrapper) and `--radius-review` (`1rem`, review and testimonial cards).
-    - **Motion** — `--animate-full-tl` / `--animate-full-tr`, the logos marquee (its keyframes live in `logos.css`).
+    - **Components** — `--color-link`, `--color-button(-foreground)`, `--color-header(-foreground)` + `--header-logo-height` + `--spacing-header` / `--spacing-header-md` (the header bar's height, `4rem` and `5rem` from `md`: `h-header`, `md:h-header-md`, and `top-header-md` for the dropdown panel), `--color-page-header(-foreground)`, `--color-footer(-foreground)` + `--footer-logo-height`, `--color-whatsapp(-foreground)`, `--pattern-opacity`.
+    - **Typography** — `--font-sans` (system sans-serif), `--font-quote` (system serif), `--font-weight-heading` (`600`, the `font-heading` utility on every title), text sizes `display`, `h1`–`h4`, `lead`.
+    - **Layout and shape** — `--container-narrow` (600px), `--container-content` (800px), `--container-wide` (1200px), `--container-bleed` (1600px) as `max-w-narrow` … `max-w-bleed`; `--breakpoint-bleed` (1600px, the `bleed:` variant: the width from which the stacked hero's media stops touching the viewport edges and gets rounded corners — keep it equal to `--container-bleed`); `--spacing-section` (the gap between sections) and `--spacing-gutter` (`px-gutter`, the page's side padding: section, header, footer, hero, page header, 404); `--radius-media` (`0.75rem`, images, videos, cards, the form wrapper), `--radius-review` (`1rem`, review and testimonial cards), `--radius-button` (`rounded-button`, a full pill by default: buttons, the floating action pill, the header's top-level nav items) and `--radius-control` (`rounded-control`, `0.5rem`: form fields and alerts, dropdown and mobile-menu items, media list rows).
+    - **Motion** — `--animate-marquee` / `--animate-marquee-reverse`, the logos marquee (its keyframes `marquee` / `marquee-reverse` live in `logos.css`).
   - a plain `:root` rule: `color-scheme: light dark` and the logo switches `--header-scheme` / `--footer-scheme` (`light`), flipped to `dark` in an `@media (prefers-color-scheme: dark)` rule. They sit outside `@theme` because they are read by a style query, not a utility, and Tailwind can't put a media query inside `@theme`.
 
-Breakpoints are Tailwind's defaults (`sm` … `2xl`).
+Breakpoints are Tailwind's defaults (`sm` … `2xl`), plus `bleed`.
 
 ## Rebranding
 
@@ -29,6 +29,9 @@ Edit `theme.css`; it is this site's file.
 - Full reskin: change the brand ramp. `primary`, `accent` and `ring` derive from it, and the footer from `primary`.
 - Surface tweaks: change the semantic or component colours — a colour that should differ in dark mode becomes `light-dark(<light>, <dark>)`. When you recolor `--color-header` or `--color-footer`, set its `--*-scheme` to match the surface's lightness (it picks the logo).
 - `--radius-media` reshapes images, videos, cards and the form wrapper at once. The hero image keeps its own radius.
+- `--radius-button` reshapes every button (set `0.5rem` for squared buttons); `--radius-control` the form fields, alerts, menu items and media list rows.
+- `--font-weight-heading` sets the weight of every title: section headers, the hero and page header, rich-text headings, card and location titles, the 404, and the site name shown in place of a logo.
+- `--spacing-gutter` is the side padding of every page-wide container; `--spacing-header` / `--spacing-header-md` the header bar's height.
 - `--color-overlay` / `--color-overlay-foreground` are the hero overlay and the cover card scrim (black and white by default; the strengths are set per component).
 - Component CSS should only `@apply` semantic utilities, never raw palette colours, so a rebrand reaches everything.
 
@@ -53,7 +56,7 @@ The kit ships `theme.css` with its defaults, and re-installing overwrites it. To
 
 - `theme.css` is the one kit file with comments: short group headings, so the site's values are easy to scan.
 - `--color-primary-foreground` is `brand-950`, not white: the brand cyan is a light surface (L 0.75), white text on it fails contrast (2.2:1), the darkest brand stop gives 6.3:1. Keep at least 4.5:1 when you change either.
-- `--color-ring` is `brand-600`, one stop darker than primary: the focus ring needs 3:1 against white for non-text contrast, which `brand-500` (2.2:1) can't reach. On coloured surfaces it would vanish, so the `primary` section band, the footer, the hero overlay and the cover card bodies set `--color-ring: var(--color-ring-on-surface)` (default `currentColor`: the surface's own text colour).
+- `--color-ring` is `brand-600`, one stop darker than primary: the focus ring needs 3:1 against white for non-text contrast, which `brand-500` (2.2:1) can't reach. On coloured surfaces it would vanish, so the `primary` section band, the footer, the hero overlay and the cover card bodies set `--color-ring: var(--color-ring-on-surface)` (default `currentColor`: the surface's own text colour). The hero overlay re-points `--color-success` to `currentColor` the same way, so the selling-point checks stay legible on the image. Re-pointing a token on a surface is the only thing component CSS does with tokens; it never sets a literal value.
 - Dark mode is pure CSS and follows the OS preference: `color-scheme: light dark` on `:root` makes the browser resolve every `light-dark()` itself, so there is no JavaScript, no class and no flash of the light theme. `light-dark()` only holds colours, so the keyword tokens `--header-scheme` / `--footer-scheme` flip in a media rule. There is deliberately no manual toggle; `color-scheme: light` in `theme.css` forces one theme for the colours. Components contain no `dark:` utilities. Needs Chrome 123+, Safari 17.5+, Firefox 120+.
 - A deleted component's tokens stay in `theme.css` until you remove them; Tailwind drops them from the build.
-- The site must load the `Barlow` webfont itself.
+- `--font-sans` ships as the system sans-serif stack, so no webfont is loaded. For a brand font, load it in the site (a `<link>` in the layout's `<head>` or an `@import` in `site.css`) and set `--font-sans: 'Your Font', sans-serif;`.

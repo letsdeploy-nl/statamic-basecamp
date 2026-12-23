@@ -23,17 +23,20 @@ kit** (`starter-kit.yaml`, not `updatable`: the package is removed from the site
   needs one builds it itself, on the same field names the components read (see Card contract below).
   Don't re-add them. The two composer
   packages the components need (`spatie/statamic-responsive-images`, `spatie/schema-org`) are the kit's
-  top-level `dependencies`, so they land in the site's own `composer.json`. The setup steps (entry
-  lines, font) are in the README.
-- **The PHP ships as site files too**: `app/Tags/JsonLd.php` (Statamic auto-registers `app/Tags`),
-  `app/Providers/BasecampServiceProvider.php` (the `has_reviews` cascade variable) and `lang/nl.json`
-  (CP translations). `StarterKitPostInstall.php` does the one thing a copy can't: it adds the provider
-  to `bootstrap/providers.php` with Laravel's `ServiceProvider::addProviderToBootstrapFile()`
-  (idempotent). Keep the hook to that — no file transforms.
+  top-level `dependencies`, so they land in the site's own `composer.json`. A demo home page, default footer columns and nav trees ship too. The site's own entries
+  (`resources/css/site.css`, `resources/js/site.js`) are **not** shipped — the README gives the lines
+  a site adds to them (one `@import` per stylesheet, theme first; the component imports and `Alpine.data` calls). Don't ship them again.
+- **The PHP ships as site files too**: `app/Tags/JsonLd.php` and `app/Tags/Href.php` (Statamic
+  auto-registers `app/Tags`), `app/Providers/BasecampServiceProvider.php` (the `has_reviews` cascade
+  variable) and `lang/nl.json` (front-end and CP translations). `StarterKitPostInstall.php` does the two
+  things a copy can't, both additive and idempotent: it adds the provider to `bootstrap/providers.php`
+  (Laravel's `ServiceProvider::addProviderToBootstrapFile()`) and merges the kit's npm packages into
+  the site's `package.json` `dependencies` — the site's own tooling and versions are left alone, which
+  is why the kit does not ship a `package.json`. Keep the hook to those two; no other file transforms.
 - **One folder per component, in `resources/views/{group}/{name}/`** (Angular-style), grouped by
   type (`core`, `components`, `shell`, `sections`), always the same shape: the entry
   view `_{name}.antlers.html`, other helper partials at the root, and partials dispatched by name
-  in a named subfolder — `variants/` (section_header, hero, card), `sets/` (bard), `columns/`
+  in a named subfolder — `variants/` (hero, card, logos, reviews), `sets/` (bard), `columns/`
   (footer), `nav/` (header). Only views live here.
 - **CSS, JS and docs mirror that tree, the Statamic way:** **one** `resources/css/{group}/{name}/{kebab-name}.css`,
   at most one `resources/js/{group}/{name}/{kebab-name}.js`, and the component's
@@ -56,7 +59,6 @@ kit** (`starter-kit.yaml`, not `updatable`: the package is removed from the site
 
 ```bash
 composer install                 # PHP deps (Statamic 6, spatie/statamic-responsive-images, spatie/schema-org)
-bun install                      # JS deps (only @tailwindcss/typography + TS types; no build step)
 
 vendor/bin/phpunit               # run tests (Orchestra Testbench + Statamic AddonTestCase)
 vendor/bin/phpunit --filter test_faq       # run a single test
@@ -71,23 +73,29 @@ php please starter-kit:install letsdeploy/statamic-basecamp   # existing site (o
 ```
 
 - The package has **no JS/CSS build step**. Component CSS ships raw (`@apply`) and is compiled by the
-  host's Tailwind v4/Vite. The entries `resources/css/basecamp.css` (tokens first, then every
-  component stylesheet) and `resources/js/basecamp.js` are **hand-maintained** — add/remove a line
-  when you add/remove a component file. The host's `site.css` imports `./basecamp.css` after
-  `tailwindcss`; `site.js` does `Alpine.plugin(basecamp)` (default export of `./basecamp`) before
-  `Alpine.start()`. Component JS **never imports `alpinejs`** — it exports plain data factories
-  (`export const review = () => ({…})`) and `basecamp.js` imports them and calls `Alpine.data`, so
-  the site owns the one Alpine instance. **Every CSS file must be order-independent** — no
+  host's Tailwind v4/Vite. There are **no kit entry files**: the site's own `site.css` imports
+  `tailwindcss`, then `./theme.css`, then every component stylesheet, and its `site.js` imports the
+  component scripts, calls `Alpine.plugin(collapse)` / `Alpine.plugin(focus)` and `Alpine.data(…)` for
+  each factory, then `Alpine.start()`. **Both lists live in the README's Installation section and are
+  hand-maintained** — add/remove a line there when you add/remove a component file. An earlier
+  version shipped `basecamp.css` / `basecamp.js` entries (and briefly `site.css` / `site.js`); dropped
+  so the site's entry files are the only list. Don't re-propose. Component JS **never imports
+  `alpinejs`** — it exports plain data factories (`export const review = () => ({…})`), so the site
+  owns the one Alpine instance. **Every CSS file must be order-independent** — no
   rule may rely on another file loading first.
 - `phpunit.xml` provides the testing env (array cache/session, sync queue). Tests extend
   `tests/TestCase.php`, which boots `tests/TestServiceProvider.php` (a test-only stand-in that lists the
-  tag a site would auto-register from `app/Tags`) via `Statamic\Testing\AddonTestCase`; `App\` maps to
+  tags a site would auto-register from `app/Tags`) via `Statamic\Testing\AddonTestCase`; `App\` maps to
   `export/app/` in `autoload-dev`. The tests namespace sits under `autoload` (not `-dev`) only because
-  `AddonTestCase` looks the provider's namespace up there. For now the
-  suite covers only the PHP — `tests/JsonLdTagTest.php`. Components have no automated
-  tests: verify them by installing into a fresh site — `composer create-project statamic/statamic`,
-  add this repo as a `path` repository, `php please starter-kit:install letsdeploy/statamic-basecamp
-  --local`, wire `site.css`/`site.js`, `npx vite build`.
+  `AddonTestCase` looks the provider's namespace up there. The unit suite covers the PHP —
+  `tests/JsonLdTagTest.php`, `tests/HrefTagTest.php`.
+- **Components have no automated tests.** Verify them by installing into a fresh site —
+  `composer create-project statamic/statamic`, add this repo as a `path` repository,
+  `php please starter-kit:install letsdeploy/statamic-basecamp --local`, wire `site.css` / `site.js`
+  from the README, `npm install && npm run build`. `.github/workflows/test.yml` runs the unit suite
+  on every push and pull request. An install smoke test (`bin/smoke-test.sh`) existed briefly and was
+  removed. On PHP 8.6 the first unit test of a run errors on a Laravel
+  session-handler deprecation; that is the framework, not the kit.
 
 ## Architecture
 
@@ -95,7 +103,7 @@ php please starter-kit:install letsdeploy/statamic-basecamp   # existing site (o
 
 ```
 starter-kit.yaml               # export_paths, dependencies, the reviews module
-StarterKitPostInstall.php      # registers App\Providers\BasecampServiceProvider in bootstrap/providers.php
+StarterKitPostInstall.php      # registers the provider, adds the npm packages to the site's package.json
 export/                        # everything a site gets, at its site path:
   resources/views/{group}/{name}/  # one folder per component; group = core|components|shell|sections
   resources/css/{group}/{name}/    # its stylesheet (mirrors views/)
@@ -106,11 +114,11 @@ export/                        # everything a site gets, at its site path:
   resources/fieldsets/{group}/*.yaml    # component fieldsets
   resources/fieldsets/page_builder.yaml # every section's stanza
   resources/blueprints/…       # page, slice, globals, main_nav
-  resources/css/basecamp.css, resources/js/basecamp.js   # the entries (export_paths ship all of resources/css + resources/js)
   content/globals|navigation/… # global sets, nav definitions, the slices collection
-  app/Tags/JsonLd.php          # the json_ld tag
+  content/collections/pages/home.md, content/trees/…, content/globals/default/footer.yaml   # demo home page, page + nav trees, default footer columns
+  app/Tags/JsonLd.php, Href.php # the json_ld and href tags
   app/Providers/BasecampServiceProvider.php  # has_reviews
-  lang/nl.json                 # CP translations
+  lang/nl.json                 # Dutch: every front-end string and CP label
 ```
 
 Paths elsewhere in this file are **site paths** (`resources/views/…`); in this repo they live
@@ -120,9 +128,15 @@ under `export/`. A new top-level export dir must be added to `export_paths` (or 
 
 Deliberately tiny, and all of it copied into the site like everything else:
 - `app/Tags/JsonLd.php` — the `json_ld` tag;
+- `app/Tags/Href.php` — `{{ href }}` builds a link's href from the `link_type` / `url` / `entry` in
+  scope (or passed as params): `tel:` (digits and `+`), `mailto:`, `https://wa.me/{digits}`, the entry's
+  URL, or the plain URL. `{{ href:target }}` returns the `target` field when set, else `_blank` for
+  `url`/`whatsapp` and `_self` otherwise. **Every link in the kit goes through it** — never build a
+  `tel:`/`mailto:`/wa.me href in a template;
 - `app/Providers/BasecampServiceProvider.php` — sets the `has_reviews` cascade variable;
-- `lang/nl.json` — CP translations: Laravel loads the app's JSON translations and Statamic passes them
-  to the CP's `__()` helper. A site with its own `lang/nl.json` gets it overwritten on install.
+- `lang/nl.json` — one file for both the front end and the CP. Laravel loads the app's JSON
+  translations and Statamic passes them to the CP's `__()` helper. A site with its own `lang/nl.json`
+  gets it overwritten on install.
 
 This repo has no `src/` and no service provider of its own. An earlier version kept this PHP in the
 package (`updatable: true`); dropped so a site doesn't need Basecamp installed to run. Don't re-propose.
@@ -136,7 +150,7 @@ the brand (`resources/css/theme.css`), the trimmed `page_builder.yaml` and colle
 and global values live elsewhere and survive. Non-interactive installs take each module's
 `default` (reviews: no).
 
-**Modules never gate component files.** `page_builder.yaml`, `basecamp.css` and `basecamp.js` reference
+**Modules never gate component files.** `page_builder.yaml` and the README's `site.css` / `site.js` lists reference
 every section and the installer can't edit them, so a section's files always ship; a module only adds
 what nothing references (collection config, blueprints) or a composer dependency. A section that needs
 something optional guards itself (`has_reviews`) and renders nothing without it.
@@ -228,11 +242,12 @@ and section-header text renders through the bard loop — which is why the bard 
 
 ### Section header + Bard set rendering
 
-- The section header is rendered by variant: `core/section_header/variants/{left|narrow|split}`.
+- The section header is one file, `core/section_header/_section_header.antlers.html`; its `variant`
+  (`left` | `narrow` | `split`) only sets the `section-header--variant-{v}` modifier.
 - Bard fields declare custom **sets** (buttons, icon_list, opening_hours, video, image, faq, badges,
   plus default text). `core/bard/_bard.antlers.html` loops and dispatches `{{ partial src="core/bard/sets/{type}" }}`
   → `core/bard/sets/_{type}.antlers.html`, so **every bard set view lives in `core/bard/sets/`** — the reason the whole
-  kit (content fieldset, figure/video markup, prose/video/figure CSS) is one core component. Sets
+  kit (content fieldset, figure/video markup, rich-text/video/figure CSS) is one core component. Sets
   that render another component (`_faq`, `_badges`, `_opening_hours`, `_buttons`) delegate to it,
   hence bard uses them.
 
@@ -246,7 +261,7 @@ and section-header text renders through the bard loop — which is why the bard 
 - Templates carry **only BEM classes — no inline Tailwind**. Exception: the `layout.antlers.html`
   stub is host scaffolding — its skip link uses `sr-only focus:not-sr-only` utilities.
 - **Design tokens: one file, one `@theme` block.** `resources/css/theme.css` (shipped, site-owned, imported
-  first by `basecamp.css`; re-installing overwrites it, updates are merged by diffing it against the kit repo's
+  first in the site's `site.css`; re-installing overwrites it, updates are merged by diffing it against the kit repo's
   copy) declares **every token directly as a Tailwind theme variable** — `--color-primary`, `--color-footer`,
   `--radius-media`, `--header-logo-height`, … — so each is a CSS variable and a utility at once
   (`bg-footer`, `rounded-media`). No shadcn `--x` + `@theme inline { --color-x: var(--x) }` mapping layer
@@ -270,16 +285,23 @@ and section-header text renders through the bard loop — which is why the bard 
   **`overlay`** = the dark layer over images (hero overlay, the cover card scrim; strengths stay per
   component). Repeated light values are references (`--color-card: var(--color-background)`), and colors
   that differ in dark mode are one `light-dark(<light>, <dark>)` value each. Widths are
-  `--container-{narrow|content|wide|page}` (`max-w-*`), the section gap is `--spacing-section`;
+  `--container-{narrow|content|wide|bleed}` (`max-w-*`), the section gap is `--spacing-section`, the page
+  side padding `--spacing-gutter` (`px-gutter`) and the header bar height `--spacing-header` /
+  `--spacing-header-md` (`h-header`, `top-header-md`); every title uses `--font-weight-heading`
+  (`font-heading`);
   breakpoints are Tailwind's defaults. New component CSS must `@apply` semantic utilities — never raw
   palette colors, never `black`/`white`.
   **Dark mode is pure CSS, OS-driven, no toggle** (deliberate — don't add a `.dark` class or JS):
   `color-scheme: light dark` + `light-dark()` colors; keyword tokens (`--*-scheme`) and
-  non-color rules (logos `white_in_dark`) use `@media (prefers-color-scheme: dark)`. No `dark:` utilities in components. The host loads the `Barlow` font.
-- **Corner radius is one token.** `--radius-media` (default `0.75rem`, same in dark mode) is the
-  `rounded-media` utility; the card + icon chip, form wrapper, video, and the `*__media` wrappers
-  `@apply` it. Review/testimonial cards use their own `--radius-review` (`rounded-review`); the hero's
-  `rounded-4xl` is art-directed and has no token.
+  non-color rules (logos `white_in_dark`) use `@media (prefers-color-scheme: dark)`. No `dark:` utilities in components. `--font-sans` ships as the system sans-serif stack — the kit loads no webfont; a site that wants one loads it itself and sets the token.
+- **Corner radius is four tokens, by role.** `--radius-media` (`rounded-media`: cards, images, videos,
+  the form wrapper, icon chips), `--radius-button` (`rounded-button`: buttons and button-shaped nav
+  pills; a full pill by default), `--radius-control` (`rounded-control`: form fields, alerts, dropdown
+  items, media-list rows) and `--radius-review` (`rounded-review`: review/testimonial cards). Round icon
+  buttons and avatars stay `rounded-full` (they are circles, not a brand choice); the stacked hero's
+  `rounded-4xl` at the `bleed` breakpoint is art-directed and has no token.
+- **The rich-text class is `.rich-text`, not `.prose`** — renamed so a site can add
+  `@tailwindcss/typography` without both rule sets landing on the same block.
 - **Accessibility is shipped, not optional.** `resources/css/core/focus/focus.css` puts a `:focus-visible` ring on
   every interactive element; the marquee and mobile menu honor `prefers-reduced-motion`; the header
   dropdown, mobile menu, and FAQ/testimonial toggles carry `aria-expanded`+`aria-controls` with
@@ -299,8 +321,8 @@ and section-header text renders through the bard loop — which is why the bard 
   `shell/header/_header` renders it in `.header__actions` (desktop, `lg+`) and `shell/header/_sidenav`
   repeats it as the last `<li>` of the mobile menu (`mt-auto`-pinned; carries `mobile-menu-item` so
   it joins the GSAP stagger, and `@click="toggleMenu()"`). Both dispatch `core/{type}/{type}` →
-  `core/button/_button`, which builds `tel:`/`mailto:`/wa.me hrefs from the button fieldset's `link_type` — its
-  keys are `tel`/`email`, unlike the *link* fieldset's `mail`. One file: `submit="true"` swaps the `<a>`
+  `core/button/_button`, whose href comes from `{{ href }}`. The `core.button` and `core.link` fieldsets
+  share one `link_type` vocabulary: `entry`, `url`, `tel`, `email`, `whatsapp`. One file: `submit="true"` swaps the `<a>`
   for a `<button type="submit">`. It takes **no `title` param**: it is always a pair and renders just
   `{{ slot }}` — text, and an inline `<svg>` icon before or after it if wanted (no icon fields, so editors
   can't add icons in the CP). Content-driven buttons pass the `core.button` `title` field as the slot:
@@ -314,7 +336,7 @@ and section-header text renders through the bard loop — which is why the bard 
   `shell/floating_action/_floating_action` once — hence the footer uses `floating_action`.
 - **Breadcrumbs.** `components/breadcrumbs/_breadcrumbs.antlers.html` is self-contained (no params,
   rules-only): one `{{ nav:breadcrumbs }}` pair guarded *inside* the loop with `total_results > 1`
-  and loop flags. First crumb is always "Home"; deliberately **no BreadcrumbList JSON-LD** (host/SEO
+  and loop flags. First crumb is always the translated "Home"; deliberately **no BreadcrumbList JSON-LD** (host/SEO
   Pro concern). Rendered by `sections/page_header/_page_header` above the title.
 - **Social proof.** `components/social_proof/_review_summary` (reads the `review` global) and
   `components/social_proof/_badges` (loops `company:badges`, building hrefs from the link fieldset's
@@ -327,7 +349,7 @@ and section-header text renders through the bard loop — which is why the bard 
   toggle, `x-data="review"` from `resources/js/components/review_clamp/review-clamp.js`). `components.testimonial` is the
   single source of truth: the inline grid imports it, and a site's own testimonials collection
   (the kit ships none) imports it in its blueprint. Grid `name`/`url` map to entry `title`/`permalink`. The Google `reviews` section
-  (`sections/reviews/_review` in `_review_masonry` or the autoplaying `_review_carousel`, picked by `reviews_variant`; collection-only) is a *different shape* and stays separate. Its `reviews`
+  (`sections/reviews/_review` in `variants/_masonry` or the autoplaying `variants/_carousel`, picked by `reviews_variant`; collection-only) is a *different shape* and stays separate. Its `reviews`
   collection comes from the optional `letsdeploy/statamic-reviews` addon (the `reviews` module), so
   `_reviews` wraps everything in `{{ if has_reviews }}` and renders nothing without it.
 - **Floating corner action.** Configured by the `floating_action` global,
@@ -343,9 +365,12 @@ and section-header text renders through the bard loop — which is why the bard 
   without it — the kit always passes the Company groups, and the param is the extension point for a
   site that builds its own locations. `_socials` and `_business_ids` read the Company global directly.
   `location_hours` is one card (address, contact, hours with today highlighted, optional image);
-  `asset_with_contact` lists the Company phone/WhatsApp/email. wa.me links use `regex_replace('[^0-9]', '')`
-  (POSIX ERE — no delimiters). `_table` is
+  `asset_with_contact` lists the Company phone/WhatsApp/email. `_table` loops a list of day keys, is
   presence-driven and takes optional `caption`, `list` and `highlight_today` params.
+- **Media list.** `asset_with_contact` and `asset_with_links` are the same layout — an image beside a
+  list of linked rows — so both render through `components/media_list` (`_media_list` as a pair, one
+  `_item` per row with `label`, optional `meta` and its href from `{{ href }}`). Neither section has a
+  stylesheet of its own.
 - **Card contract (how a site adds its own collection).** `components/card` reads `title`, `content`
   or `excerpt`, `featured_image`, `icon`, `date`, `url` and `card_meta` from the entry. A site-built
   collection (team, vacancies, treatments…) that uses those handles is listed by the `cards` set with
@@ -363,7 +388,7 @@ and section-header text renders through the bard loop — which is why the bard 
   `sections/cards/_cards` has a dedicated branch and `components/pagination/_pagination` renders
   *inside* the tag pair.
 - Interactivity uses **Alpine.js** plus its **`@alpinejs/collapse`** (FAQ `x-collapse`) and **`@alpinejs/focus`**
-  (`x-trap` on the open mobile menu) plugins — `basecamp.js` calls `Alpine.plugin(…)` for both, which doesn't break the
+  (`x-trap` on the open mobile menu) plugins — the site's `site.js` calls `Alpine.plugin(…)` for both, which doesn't break the
   never-import-`alpinejs` rule; the header additionally uses **GSAP** (sidenav stagger), the stories section
   **Embla Carousel** and the reviews `carousel` variant Embla plus **`embla-carousel-autoplay`** — all host-bundle deps. Images use **spatie/statamic-responsive-images** (`type: responsive`,
   `{{ responsive:image }}`), one of the kit's `dependencies`.
@@ -384,13 +409,26 @@ and section-header text renders through the bard loop — which is why the bard 
    `resources/css/sections/{handle}/{kebab-handle}.css` named after its BEM block (plus
    `resources/js/sections/{handle}/{kebab-handle}.js` if it needs Alpine data).
 2. Add its stanza (`display`, `icon`, `instructions`, `import: sections.{handle}`) to the fitting
-   group in `resources/fieldsets/page_builder.yaml`, and its CSS/JS lines to `resources/css/basecamp.css` /
-   `resources/js/basecamp.js` (all under `export/`).
-3. Drive every modifier class from a fieldset key; keep the CSS order-independent.
+   group in `resources/fieldsets/page_builder.yaml`, and its CSS/JS lines to the `site.css` / `site.js` blocks in the root `README.md`.
+3. Drive every modifier class from a fieldset key; keep the CSS order-independent; write copy as
+   `{{ trans }}` keys and links as `{{ href }}`.
 4. Write its `resources/docs/sections/{handle}/README.md` (what it is, Usage, Fields, Files, Notes, Uses) — no inline comments.
-5. Install the kit into a fresh site and check it renders (see Commands).
+5. Add its Dutch strings to `lang/nl.json`, then install the kit into a fresh site and check it renders (see Commands).
 
 ## Conventions & gotchas
+
+- **No hardcoded copy in views.** Every visible string, `aria-label` and Alpine label is
+  `{{ trans key="English source string" }}` (params as extra attributes: `{{ trans key=":count out of 5
+  stars" :count="stars" }}`), with the Dutch in `lang/nl.json`. English is the kit's default; a site
+  with locale `nl` gets Dutch. Dates are `{{ date | iso_format('L') }}` (locale-aware), never a fixed
+  `d-m-Y`. CP labels and instructions in fieldsets are English too and translated in the same file —
+  add the Dutch line when you add a field, and keep Dutch examples out of English instructions.
+- **Variants, one rule.** A section's variant field is `{handle}_variant` (`hero_variant`,
+  `cards_variant`, `logos_variant`, `reviews_variant`, `notice_variant`), its partials live in
+  `variants/`, and the view always applies a default (`{x_variant ?? 'default'}`). Fields inside a group
+  (the section header's `variant`, `settings:variant`) are already namespaced and stay plain.
+- **Fieldsets and blueprints are one YAML style** (2-space indent, `- handle:` lists, as PyYAML's block
+  style writes them). Keep it when hand-editing so site diffs against upstream stay quiet.
 
 - **No icon files, no icon set.** The kit ships no `resources/svg`. Every icon a template renders is
   inline `<svg … aria-hidden="true" viewBox="0 0 640 640">` markup carrying the
@@ -410,8 +448,8 @@ and section-header text renders through the bard loop — which is why the bard 
 - **Every non-pair partial call is self-closing** (`{{ partial src="components/contact/address" :source="address" /}}`).
   A bare `{{ partial … }}` gets paired with a later `{{ /partial }}` in the same template (the section
   wrapper, a button) — it silently swallows the markup in between, or throws "Unclosed if" / "Unpaired
-  else" when the pairing crosses a control structure. Only `core/section/section`, `core/button/button`
-  and `core/{type}/{type}` are used as pairs.
+  else" when the pairing crosses a control structure. Only `core/section/section`, `core/button/button`,
+  `core/{type}/{type}` and `components/media_list/media_list` are used as pairs.
 - Don't capture a tag's result into a variable (`{{ x = {nav:breadcrumbs} }}` rendered nothing,
   silently). Loop the tag pair directly and gate inside it with loop meta variables
   (`total_results`, `first`, `last`); unbalanced *HTML* across iterations is fine, only Antlers

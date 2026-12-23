@@ -1,95 +1,95 @@
 title: Button
 fields:
-    - handle: title
-      field:
-          type: text
-          display: Title
-          width: 66
-          antlers: true
-    - handle: show_controls
-      field:
-          type: revealer
-          display: 'Show controls'
-          width: 33
-          mode: toggle
-    - handle: variant
-      field:
-          options:
-              - key: primary
-                value: Primary
-              - key: outline
-                value: Outline
-              - key: ghost
-                value: Ghost
-          default: primary
-          type: button_group
-          display: Variant
-          width: 50
-          if:
-              show_controls: 'equals true'
-    - handle: link_type
-      field:
-          options:
-              - key: entry
-                value: Entry
-              - key: url
-                value: Url
-              - key: tel
-                value: Tel
-              - key: email
-                value: Email
-              - key: whatsapp
-                value: WhatsApp
-          default: entry
-          type: button_group
-          display: 'Link type'
-          if:
-              show_controls: 'equals true'
-          width: 50
-    - handle: url
-      field:
-          type: text
-          display: Url
-          if:
-              show_controls: 'equals true'
-              link_type: 'contains_any url,tel,email,whatsapp'
-          validate:
-              - 'required_if:link_type,url,tel,email,whatsapp'
-          antlers: true
-    - handle: entry
-      field:
-          max_items: 1
-          type: entries
-          display: Entry
-          if:
-              link_type: 'equals entry'
-              show_controls: 'equals true'
-          validate:
-              - 'required_if:link_type,entry'
-    - handle: target
-      field:
-          options:
-              - key: _self
-                value: Self
-              - key: _blank
-                value: 'New tab'
-          default: _self
-          type: button_group
-          display: Target
-          width: 50
-          if:
-              show_controls: 'equals true'
-    - handle: prefix_icon
-      field:
-          type: icon
-          display: 'Prefix icon'
-          width: 50
-          if:
-              show_controls: 'equals true'
-    - handle: suffix_icon
-      field:
-          type: icon
-          display: 'Suffix icon'
-          width: 50
-          if:
-              show_controls: 'equals true'
+  - handle: title
+    field:
+      type: text
+      display: Title
+      width: 66
+      antlers: true
+  - handle: show_controls
+    field:
+      type: revealer
+      display: Show controls
+      width: 33
+      mode: toggle
+  - handle: variant
+    field:
+      options:
+        - key: primary
+          value: Primary
+        - key: outline
+          value: Outline
+        - key: ghost
+          value: Ghost
+      default: primary
+      type: button_group
+      display: Variant
+      width: 50
+      if:
+        show_controls: equals true
+  - handle: link_type
+    field:
+      options:
+        - key: entry
+          value: Entry
+        - key: url
+          value: Url
+        - key: tel
+          value: Tel
+        - key: email
+          value: Email
+        - key: whatsapp
+          value: WhatsApp
+      default: entry
+      type: button_group
+      display: Link type
+      if:
+        show_controls: equals true
+      width: 50
+  - handle: url
+    field:
+      type: text
+      display: Url
+      if:
+        show_controls: equals true
+        link_type: contains_any url,tel,email,whatsapp
+      validate:
+        - required_if:link_type,url,tel,email,whatsapp
+      antlers: true
+  - handle: entry
+    field:
+      max_items: 1
+      type: entries
+      display: Entry
+      if:
+        link_type: equals entry
+        show_controls: equals true
+      validate:
+        - required_if:link_type,entry
+  - handle: target
+    field:
+      options:
+        - key: _self
+          value: Self
+        - key: _blank
+          value: New tab
+      default: _self
+      type: button_group
+      display: Target
+      width: 50
+      if:
+        show_controls: equals true
+  - handle: prefix_icon
+    field:
+      type: icon
+      display: Prefix icon
+      width: 50
+      if:
+        show_controls: equals true
+  - handle: suffix_icon
+    field:
+      type: icon
+      display: Suffix icon
+      width: 50
+      if:
+        show_controls: equals true

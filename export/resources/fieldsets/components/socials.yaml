@@ -1,16 +1,52 @@
 title: Socials
 fields:
-    - handle: socials
-      field:
-          type: group
-          display: Socials
-          fields:
-              - { handle: facebook, field: { type: text, input_type: url, display: Facebook } }
-              - { handle: instagram, field: { type: text, input_type: url, display: Instagram } }
-              - { handle: tiktok, field: { type: text, input_type: url, display: TikTok } }
-              - { handle: youtube, field: { type: text, input_type: url, display: YouTube } }
-              - { handle: x, field: { type: text, input_type: url, display: X } }
-              - { handle: linkedin, field: { type: text, input_type: url, display: LinkedIn } }
-              - { handle: snapchat, field: { type: text, input_type: url, display: Snapchat } }
-              - { handle: pinterest, field: { type: text, input_type: url, display: Pinterest } }
-              - { handle: reddit, field: { type: text, input_type: url, display: Reddit } }
+  - handle: socials
+    field:
+      type: group
+      display: Socials
+      fields:
+        - handle: facebook
+          field:
+            type: text
+            input_type: url
+            display: Facebook
+        - handle: instagram
+          field:
+            type: text
+            input_type: url
+            display: Instagram
+        - handle: tiktok
+          field:
+            type: text
+            input_type: url
+            display: TikTok
+        - handle: youtube
+          field:
+            type: text
+            input_type: url
+            display: YouTube
+        - handle: x
+          field:
+            type: text
+            input_type: url
+            display: X
+        - handle: linkedin
+          field:
+            type: text
+            input_type: url
+            display: LinkedIn
+        - handle: snapchat
+          field:
+            type: text
+            input_type: url
+            display: Snapchat
+        - handle: pinterest
+          field:
+            type: text
+            input_type: url
+            display: Pinterest
+        - handle: reddit
+          field:
+            type: text
+            input_type: url
+            display: Reddit

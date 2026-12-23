@@ -1,18 +1,15 @@
 title: Quote
 fields:
-  -
-    handle: quote
+  - handle: quote
     field:
       type: textarea
       display: Quote
-      instructions: 'A short statement or customer quote, shown large and italic.'
+      instructions: A short statement or customer quote, shown large and italic.
       validate:
         - required
-  -
-    handle: cite
+  - handle: cite
     field:
       type: text
       display: Author
-      instructions: 'Optional name shown below the quote.'
-  -
-    import: core.section_settings
+      instructions: Optional name shown below the quote.
+  - import: core.section_settings

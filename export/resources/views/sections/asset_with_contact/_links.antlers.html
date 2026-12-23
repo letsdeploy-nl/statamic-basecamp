@@ -3,35 +3,11 @@
 {{ whatsapp = source:whatsapp }}
 
 {{ if phone }}
-    <li class="asset-with-contact__item">
-        <a class="asset-with-contact__link" href="tel:{{ phone | regex_replace('[^0-9+]', '') }}">
-            <span class="asset-with-contact__text">
-                <span class="asset-with-contact__label">Bel ons</span>
-                <span class="asset-with-contact__value">{{ phone }}</span>
-            </span>
-            <svg class="asset-with-contact__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
-        </a>
-    </li>
+    {{ partial src="components/media_list/item" link_type="tel" :url="phone" :label="'Call us' | trans" :meta="phone" /}}
 {{ /if }}
 {{ if whatsapp }}
-    <li class="asset-with-contact__item">
-        <a class="asset-with-contact__link" href="https://wa.me/{{ whatsapp | regex_replace('[^0-9]', '') }}" target="_blank">
-            <span class="asset-with-contact__text">
-                <span class="asset-with-contact__label">WhatsApp</span>
-                <span class="asset-with-contact__value">{{ whatsapp }}</span>
-            </span>
-            <svg class="asset-with-contact__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
-        </a>
-    </li>
+    {{ partial src="components/media_list/item" link_type="whatsapp" :url="whatsapp" label="WhatsApp" :meta="whatsapp" /}}
 {{ /if }}
 {{ if email }}
-    <li class="asset-with-contact__item">
-        <a class="asset-with-contact__link" href="mailto:{{ email }}">
-            <span class="asset-with-contact__text">
-                <span class="asset-with-contact__label">Mail ons</span>
-                <span class="asset-with-contact__value">{{ email }}</span>
-            </span>
-            <svg class="asset-with-contact__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
-        </a>
-    </li>
+    {{ partial src="components/media_list/item" link_type="email" :url="email" :label="'Email us' | trans" :meta="email" /}}
 {{ /if }}

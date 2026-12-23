@@ -14,7 +14,7 @@ It ships in the page builder as the `testimonials` set; remove that stanza from 
 - `testimonials_items` — grid (stacked) of hand-authored testimonials (inline only), each with:
   - `name` (required);
   - the shared testimonial fields (`components.testimonial`): `role`, `content` (required), `stars` (optional, 1–5), `avatar`;
-  - `url` — optional link (Antlers allowed); shows a "Verder lezen" button.
+  - `url` — optional link (Antlers allowed); shows a "Continue reading" button.
 
 Plus the shared section header and section settings.
 
@@ -26,8 +26,8 @@ Plus the shared section header and section settings.
 
 ## Notes
 
-- The card reads `name ?? title` and `url`, so inline items and collection entries render through the same partial. An entry of a routed collection has a `url`, so its card shows the "Verder lezen" link to the entry's page; entries of an unrouted collection get the clamp toggle instead.
-- The card is presence-driven: the star row only renders with `stars`; with a `url` the footer shows a "Verder lezen" link, otherwise a "Lees verder" / "Lees minder" clamp toggle that only appears when the text overflows.
+- The card reads `name ?? title` and `url`, so inline items and collection entries render through the same partial. An entry of a routed collection has a `url`, so its card shows the "Continue reading" link to the entry's page; entries of an unrouted collection get the clamp toggle instead.
+- The card is presence-driven: the star row only renders with `stars`; with a `url` the footer shows a "Continue reading" link, otherwise a "Read more" / "Read less" clamp toggle that only appears when the text overflows. The strings are translated through `lang/nl.json`.
 - The Google `reviews` masonry is a different shape and a separate section.
 
 ## Uses

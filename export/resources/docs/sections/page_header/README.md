@@ -26,7 +26,7 @@ No section header or section settings: the page header renders its own `<section
 
 ## Notes
 
-- Breadcrumbs only render when the page has a parent (more than one crumb); the first crumb always reads "Home".
+- Breadcrumbs only render when the page has a parent (more than one crumb); the first crumb always reads "Home" (translated through `lang/nl.json`).
 - `.page-header__actions` is in the markup but has no styles of its own.
 - Vertical spacing comes from `resources/css/core/section/section.css`: a colored band directly after `.page-header` hugs it, and a default section before it keeps its gap.
 

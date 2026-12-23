@@ -17,20 +17,22 @@ Plus the shared section header and section settings.
 
 ## Files
 
-- `resources/views/sections/form/_form.antlers.html` — wraps the body in `core/section/section` with `content_width="narrow"` inside a `.page-builder-form` card.
+- `resources/views/sections/form/_form.antlers.html` — wraps the body in `core/section/section` with `content_width="narrow"` inside a `.form-card` card.
 - `resources/views/sections/form/_fields.antlers.html` — the form itself: header (receiver + WhatsApp button), success/error alerts, field grid, honeypot, submit button.
 - `resources/fieldsets/sections/form.yaml` — the set fieldset (`import: sections.form`).
-- `resources/css/sections/form/form.css` — BEM blocks `.page-builder-form` (the bordered card around the form) and `.form` with `__header`, `__receiver`, `__avatar`, `__receiver-name`, `__receiver-note`, `__whatsapp`, `__fields`, `__alert` (`--success`, `--error`), `__grid`, `__field` (`--width-25|33|50|66|75|100`), `__label`, `__error`, `__honeypot`, `__footer`.
+- `resources/css/sections/form/form.css` — BEM blocks `.form-card` (the bordered card around the form) and `.form` with `__header`, `__receiver`, `__avatar`, `__receiver-name`, `__receiver-note`, `__whatsapp`, `__fields`, `__alert` (`--success`, `--error`), `__grid`, `__field` (`--width-25|33|50|66|75|100`), `__label`, `__error`, `__honeypot`, `__footer`.
 
 ## Notes
 
 - Fields lay out on a 6-column grid on `md+`; each field's blueprint `width` maps to a `form__field--width-{width}` modifier (default `100`). Hidden fields render without a wrapper or label.
 - On success the fields are replaced by a success message; on errors an alert appears above the fields and per-field errors below each input.
 - A hidden honeypot input uses the form's `honeypot` handle (falls back to `honeypot`). Turnstile is added per form as a `turnstile` field in the form blueprint.
-- The WhatsApp button (outline, top right of the header) shows whenever the Company global has a WhatsApp number (`company:contact:whatsapp`); the number is stripped to digits for the `wa.me` link. The header hides itself (`:has`) when it has neither a receiver nor a WhatsApp number, and wraps the button under the receiver on narrow screens.
+- The WhatsApp button (outline, top right of the header) shows whenever the Company global has a WhatsApp number (`company:contact:whatsapp`); the button's `{{ href }}` tag strips the number to digits for the `wa.me` link. The header hides itself (`:has`) when it has neither a receiver nor a WhatsApp number, and wraps the button under the receiver on narrow screens.
 - The `receiver` field only drives the display; mail delivery is configured on the form in the CP.
-- All UI strings (alerts, "Versturen", "WhatsApp") are hard-coded Dutch.
+- The UI strings are English source strings in `{{ trans }}`, translated through `lang/nl.json`: the success alert ("Thanks, we received your message and will get back to you!"), the error alert ("Something went wrong. Please try again later or give us a call.") and the submit button ("Send" → "Versturen"). "WhatsApp" is a plain string. Field labels come from the form's blueprint.
+- Inputs and alerts use `rounded-control` (the `--radius-control` token), the card `rounded-media`. A focused field takes the `ring` token (`border-ring`, `ring-ring/30`), the same colour as the focus ring elsewhere.
 
 ## Uses
 
+- `button` — the WhatsApp and submit buttons.
 - The Company global — the WhatsApp button reads `company:contact:whatsapp`.

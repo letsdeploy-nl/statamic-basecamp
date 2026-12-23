@@ -11,18 +11,23 @@ It ships in the page builder as the `asset_with_links` set; remove that stanza f
 - `image` — responsive image (assets container `assets`, no breakpoints or ratio picker).
 - `services` — grid (stacked) of rows, each with:
   - the shared link fields (`core.link`) — label and target;
-  - `description` — optional markdown (bold/italic only), shown under the label.
+  - `description` — optional markdown, shown under the label with its bold and italic formatting.
 
 Plus the shared section header and section settings.
 
 ## Files
 
-- `resources/views/sections/asset_with_links/_asset_with_links.antlers.html` — wraps the body in `core/section/section`; renders the image and one `<li>` per `services` row.
+- `resources/views/sections/asset_with_links/_asset_with_links.antlers.html` — wraps the body in `core/section/section` and renders `components/media_list/media_list` (the image and the list) with one `components/media_list/item` per `services` row, passing the description as `meta`.
 - `resources/fieldsets/sections/asset_with_links.yaml` — the set fieldset (`import: sections.asset_with_links`).
-- `resources/css/sections/asset_with_links/asset-with-links.css` — BEM block `.asset-with-links` with `__media`, `__image`, `__list`, `__item`, `__link`, `__text`, `__label`, `__description`, `__icon`; no modifiers.
+- No CSS of its own: the markup and styling are the `media_list` component's (BEM block `.media-list`).
 
 ## Notes
 
-- Each row's `href` is `entry.url || url`: a linked entry wins, otherwise the link field's URL.
-- The description's outer `<p>` is stripped (`strip_tags:p`) so it fits inside the inline label span.
+- Each row's `href` comes from the shared `{{ href }}` tag, so every link type of the link fieldset works: `entry`, `url`, `tel`, `email` and `whatsapp`. `url` and `whatsapp` rows open in a new tab (`{{ href:target }}`), the others in the same one.
+- The description goes through `strip_tags('p')`, so it fits inside the inline `meta` span: only the paragraph tags are removed, bold and italic stay.
 - The image honours the asset's focal point: the template passes `image:src:focus_css` as the `--media-focus` custom property, used as `object-position` (default `50% 50%`).
+
+## Uses
+
+- `media_list` — the image, the list and each row.
+- `core.link` fieldset (`resources/fieldsets/core/link.yaml`) — the link fields of each row.

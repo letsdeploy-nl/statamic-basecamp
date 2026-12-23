@@ -63,7 +63,7 @@
 }
 
 .review-masonry__grid {
-    @apply mx-auto grid max-w-page gap-6 md:grid-cols-2 lg:grid-cols-3;
+    @apply grid gap-6 md:grid-cols-2 lg:grid-cols-3;
 }
 
 .review-masonry__column {

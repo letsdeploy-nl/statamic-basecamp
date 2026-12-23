@@ -1,61 +1,50 @@
 title: Testimonials
 fields:
-  -
-    import: core.section_header
-  -
-    handle: testimonials_source
+  - import: core.section_header
+  - handle: testimonials_source
     field:
       type: button_group
       display: Source
       default: inline
       options:
-        -
-          key: inline
+        - key: inline
           value: Inline
-        -
-          key: collection
+        - key: collection
           value: Collection
-  -
-    handle: testimonials_collection
+  - handle: testimonials_collection
     field:
       max_items: 1
       type: collections
       display: Collection
       if:
-        testimonials_source: 'equals collection'
+        testimonials_source: equals collection
       validate:
-        - 'required_if:testimonials_source,collection'
-  -
-    handle: testimonials_limit
+        - required_if:testimonials_source,collection
+  - handle: testimonials_limit
     field:
       type: integer
-      display: 'Amount of testimonials'
+      display: Amount of testimonials
       min: 1
       if:
-        testimonials_source: 'equals collection'
-  -
-    handle: testimonials_items
+        testimonials_source: equals collection
+  - handle: testimonials_items
     field:
       type: grid
       display: Testimonials
       mode: stacked
       if:
-        testimonials_source: 'equals inline'
+        testimonials_source: equals inline
       fields:
-        -
-          handle: name
+        - handle: name
           field:
             type: text
             display: Name
             validate: required
-        -
-          import: components.testimonial
-        -
-          handle: url
+        - import: components.testimonial
+        - handle: url
           field:
             type: text
             display: Link
-            instructions: 'Optional. Shows a “Verder lezen” link.'
+            instructions: Optional. Shows a link to read on instead of the expand toggle.
             antlers: true
-  -
-    import: core.section_settings
+  - import: core.section_settings

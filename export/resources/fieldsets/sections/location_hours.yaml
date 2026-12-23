@@ -1,15 +1,12 @@
-title: 'Location hours'
+title: Location hours
 fields:
-  -
-    import: core.section_header
-  -
-    handle: image
+  - import: core.section_header
+  - handle: image
     field:
       type: assets
       container: assets
       max_files: 1
       mode: list
       display: Image
-      instructions: 'Optional. Shown next to the opening hours card (below it on mobile).'
-  -
-    import: core.section_settings
+      instructions: Optional. Shown next to the opening hours card (below it on mobile).
+  - import: core.section_settings

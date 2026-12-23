@@ -1,0 +1,18 @@
+columns:
+  -
+    id: demo-footer-about
+    type: about
+    show_socials: true
+    text: 'Replace this text in the Footer global, or fill in the Company info to use that instead.'
+    enabled: true
+  -
+    id: demo-footer-contact
+    type: contact
+    show_address: true
+    show_opening_hours: true
+    show_socials: false
+    enabled: true
+  -
+    id: demo-footer-nav
+    type: nav
+    enabled: true

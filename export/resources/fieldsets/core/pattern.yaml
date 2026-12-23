@@ -1,13 +1,13 @@
-title: 'Background pattern'
+title: Background pattern
 fields:
-    - handle: pattern
-      field:
-          options:
-              - key: none
-                value: None
-              - key: mountain
-                value: Mountain
-          type: button_group
-          default: none
-          display: 'Background pattern'
-          instructions: 'Decorative brand motif painted behind the content, tinted to match the text colour.'
+  - handle: pattern
+    field:
+      options:
+        - key: none
+          value: None
+        - key: mountain
+          value: Mountain
+      type: button_group
+      default: none
+      display: Background pattern
+      instructions: Decorative brand motif painted behind the content, tinted to match the text colour.

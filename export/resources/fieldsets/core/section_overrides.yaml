@@ -1,39 +1,31 @@
-title: 'Section overrides'
+title: Section overrides
 fields:
-  -
-    handle: overrides
+  - handle: overrides
     field:
       type: group
       display: Overrides
       fields:
-        -
-          handle: variant
+        - handle: variant
           field:
             options:
-              -
-                key: default
+              - key: default
                 value: Default
-              -
-                key: primary
+              - key: primary
                 value: Primary
-              -
-                key: secondary
+              - key: secondary
                 value: Secondary
             type: button_group
             display: Variant
-            instructions: 'Leave empty to use template default.'
+            instructions: Leave empty to use template default.
             clearable: true
-        -
-          handle: pattern
+        - handle: pattern
           field:
             options:
-              -
-                key: none
+              - key: none
                 value: None
-              -
-                key: mountain
+              - key: mountain
                 value: Mountain
             type: button_group
-            display: 'Background pattern'
-            instructions: 'Leave empty to use template default.'
+            display: Background pattern
+            instructions: Leave empty to use template default.
             clearable: true

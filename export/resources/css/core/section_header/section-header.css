@@ -1,5 +1,5 @@
 .section-header__title {
-    @apply text-h2 font-semibold;
+    @apply text-h2 font-heading;
 }
 
 .section-header--variant-left {

@@ -1,11 +1,8 @@
 title: Embed
 fields:
-  -
-    import: core.section_header
-  -
-    handle: code
+  - import: core.section_header
+  - handle: code
     field:
       type: code
       display: Code
-  -
-    import: core.section_settings
+  - import: core.section_settings

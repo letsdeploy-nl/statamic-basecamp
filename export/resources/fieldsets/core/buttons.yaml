@@ -1,9 +1,9 @@
 title: Buttons
 fields:
-    - handle: buttons
-      field:
-          mode: stacked
-          type: grid
-          display: Buttons
-          fields:
-              - import: core.button
+  - handle: buttons
+    field:
+      mode: stacked
+      type: grid
+      display: Buttons
+      fields:
+        - import: core.button

@@ -1,14 +1,11 @@
-title: 'Asset with contact'
+title: Asset with contact
 fields:
-  -
-    import: core.section_header
-  -
-    handle: image
+  - import: core.section_header
+  - handle: image
     field:
       container: assets
       use_breakpoints: false
       allow_ratio: false
       type: responsive
       display: Image
-  -
-    import: core.section_settings
+  - import: core.section_settings

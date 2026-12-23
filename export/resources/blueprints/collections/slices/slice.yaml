@@ -3,18 +3,12 @@ tabs:
   main:
     display: Main
     sections:
-      -
-        fields:
-          -
-            handle: title
+      - fields:
+          - handle: title
             field:
               type: text
               required: true
               localizable: false
               validate:
                 - required
-          - import: 'page_builder'
-  sidebar:
-    display: Sidebar
-    sections:
-      - display: 'New Section'
+          - import: page_builder

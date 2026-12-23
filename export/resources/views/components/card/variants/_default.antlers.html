@@ -1,11 +1,7 @@
 <div class="card card--variant-default{{ if url }} card--linked group{{ /if }}">
     {{ if featured_image && !icon }}
         <div class="card__media">
-            <img
-                class="card__image"
-                src="{{ featured_image:src ?? featured_image }}"
-                alt="{{ title }}"
-            />
+            {{ responsive:featured_image class="card__image" :alt="title" loading="lazy" }}
         </div>
     {{ /if }}
     <div class="card__body">
@@ -14,7 +10,7 @@
                 {{ icon }}
             </div>
         {{ /if }}
-        {{ if date }}<time class="card__date" datetime="{{ date format="Y-m-d" }}">{{ date format="d-m-Y" }}</time>{{ /if }}
+        {{ if date }}<time class="card__date" datetime="{{ date format="Y-m-d" }}">{{ date | iso_format('L') }}</time>{{ /if }}
         <h3 class="card__title">
             {{ if url }}<a href="{{ url }}" class="card__link">{{ title }}</a>{{ else }}{{ title }}{{ /if }}
         </h3>
@@ -39,7 +35,7 @@
                 {{ if card_meta }}<span class="card__meta">{{ card_meta }}</span>{{ /if }}
                 {{ if url }}
                     <span class="card__cta" aria-hidden="true">
-                        Bekijk <svg class="card__cta-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
+                        {{ if link_label }}{{ link_label }}{{ else }}{{ trans key="View" }}{{ /if }} <svg class="card__cta-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
                     </span>
                 {{ /if }}
             </div>

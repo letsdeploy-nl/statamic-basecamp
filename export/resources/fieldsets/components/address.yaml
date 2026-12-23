@@ -1,12 +1,31 @@
 title: Address
 fields:
-    - handle: address
-      field:
-          type: group
-          display: Address
-          fields:
-              - { handle: street, field: { type: text, display: Street } }
-              - { handle: postal_code, field: { type: text, display: 'Postal code', width: 33 } }
-              - { handle: city, field: { type: text, display: City, width: 67 } }
-              - { handle: country, field: { type: text, display: Country } }
-              - { handle: maps_url, field: { type: text, input_type: url, display: 'Google Maps URL', instructions: 'Optional link for the address.' } }
+  - handle: address
+    field:
+      type: group
+      display: Address
+      fields:
+        - handle: street
+          field:
+            type: text
+            display: Street
+        - handle: postal_code
+          field:
+            type: text
+            display: Postal code
+            width: 33
+        - handle: city
+          field:
+            type: text
+            display: City
+            width: 67
+        - handle: country
+          field:
+            type: text
+            display: Country
+        - handle: maps_url
+          field:
+            type: text
+            input_type: url
+            display: Google Maps URL
+            instructions: Optional link for the address.

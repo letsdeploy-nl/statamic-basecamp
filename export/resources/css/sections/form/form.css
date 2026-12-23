@@ -43,7 +43,7 @@
 }
 
 .form__alert {
-    @apply flex items-center gap-2 rounded-xl border p-3;
+    @apply flex items-center gap-2 rounded-control border p-3;
 }
 
 .form__alert--success {
@@ -74,11 +74,11 @@
 .form__field--width-100 { @apply md:col-span-6; }
 
 .form__field :where(input:not([type='checkbox']):not([type='radio']), textarea, select) {
-    @apply w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground transition-colors;
+    @apply w-full rounded-control border border-border bg-background px-3 py-2 text-foreground transition-colors;
 }
 
 .form__field :where(input, textarea, select):focus-visible {
-    @apply border-primary outline-none ring-2 ring-primary/30;
+    @apply border-ring outline-none ring-2 ring-ring/30;
 }
 
 .form__field :where(input, textarea)::placeholder {
@@ -105,6 +105,6 @@
     @apply flex flex-col justify-between gap-3 md:flex-row md:items-center;
 }
 
-.page-builder-form {
+.form-card {
     @apply bg-card text-card-foreground border-border overflow-hidden rounded-media border;
 }

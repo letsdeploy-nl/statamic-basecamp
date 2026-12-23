@@ -19,7 +19,7 @@ Takes no params; it loops `questions` from the current context (the section or t
 ## Notes
 
 - Each item is its own Alpine scope (`x-data="{ open: false }"`), so several can be open at once. The button carries `aria-expanded` and `aria-controls` pointing at the panel (id via `x-id`).
-- The panel uses `x-collapse` from the Alpine Collapse plugin: `npm install @alpinejs/collapse` in the site; `resources/js/basecamp.js` registers it.
-- The answer panel has the `prose` class. Inside rich text the accordion renders as a classed Bard child, so it keeps the prose vertical rhythm but none of the prose text styling.
+- The panel uses `x-collapse` from the Alpine Collapse plugin: `npm install @alpinejs/collapse` in the site; the site's `resources/js/site.js` registers it with `Alpine.plugin(collapse)`.
+- The answer panel has the `rich-text` class. Inside rich text the accordion renders as a classed Bard child, so it keeps the rich-text vertical rhythm but none of its text styling.
 - The JSON-LD is built in PHP by the kit's `json_ld` tag (`faq` method, `app/Tags/JsonLd.php`) from the same `questions`; it renders nothing when the grid is empty. The layout outputs `{{ stack:json_ld }}` in the `<head>`.
 - The chevron is an inline svg.

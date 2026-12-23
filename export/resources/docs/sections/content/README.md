@@ -14,9 +14,9 @@ Plus the shared section header and section settings.
 
 ## Files
 
-- `resources/views/sections/content/_content.antlers.html` — wraps the body in `core/section/section` with `content_width="narrow"` and renders the `core/bard/bard` loop inside `.prose`; without content (a header-only call-to-action block) the `.prose` wrapper is left out.
+- `resources/views/sections/content/_content.antlers.html` — wraps the body in `core/section/section` with `content_width="narrow"` and renders the `core/bard/bard` loop inside `.rich-text`; without content (a header-only call-to-action block) the `.rich-text` wrapper is left out.
 - `resources/fieldsets/sections/content.yaml` — the set fieldset (`import: sections.content`).
 
 ## Notes
 
-- No CSS of its own: layout comes from the section wrapper (`section__content--width-narrow`) and typography from `.prose`.
+- No CSS of its own: layout comes from the section wrapper (`section__content--width-narrow`) and typography from `.rich-text` (`resources/css/core/bard/bard.css`).

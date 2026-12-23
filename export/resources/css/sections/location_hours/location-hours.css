@@ -15,7 +15,7 @@
 }
 
 .location-hours__name {
-    @apply text-h3 font-semibold;
+    @apply text-h3 font-heading;
 }
 
 .location-hours__details .contact {

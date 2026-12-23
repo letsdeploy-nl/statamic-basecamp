@@ -18,7 +18,7 @@ Pass `content_width="narrow"` to cap the column at reading width (the content, f
 
 ## Files
 
-- `resources/views/core/section/_section.antlers.html` — the `<section>`, `.section__inner` (max `1200px`, side padding), `.section__content`; renders the header variant when `header_enabled` is on, then the slot.
+- `resources/views/core/section/_section.antlers.html` — the `<section>`, `.section__inner` (max `1200px`, `px-gutter` side padding — the `--spacing-gutter` token), `.section__content`; renders `core/section_header/section_header` when `header_enabled` is on, then the slot.
 - `resources/css/core/section/section.css` — block `.section` with `--variant-default`, `--variant-primary` (`primary` surface), `--variant-secondary` (`secondary` surface), and `__content--width-default` / `__content--width-narrow` (max `800px`).
 - `resources/fieldsets/core/section_settings.yaml` — fieldset `core.section_settings`: a `settings` group with `variant` (`default` | `primary` | `secondary`, default `default`), `pattern` (imported from `core.pattern`) and, behind a `show_advanced` revealer, `section_id`.
 - `resources/fieldsets/core/section_overrides.yaml` — fieldset `core.section_overrides`: an `overrides` group with a clearable `variant` and a clearable `pattern` button group (same options as `core.pattern`, inlined because it has no default: empty means use the slice's own pattern). Imported by the slice section so one placement can recolour a reused slice.
@@ -35,5 +35,5 @@ Pass `content_width="narrow"` to cap the column at reading width (the content, f
 ## Uses
 
 - `pattern` — the optional background motif.
-- `section_header` — renders `core/section_header/variants/{variant}` for the header.
-- `theme` — the `primary`/`secondary` surfaces, the `default` spacing and `--color-ring-on-surface` (the focus ring on the `primary` band).
+- `section_header` — renders `core/section_header/section_header` for the header.
+- `theme` — the `primary`/`secondary` surfaces, the `default` spacing, the `--spacing-gutter` side padding and `--color-ring-on-surface` (the focus ring on the `primary` band).

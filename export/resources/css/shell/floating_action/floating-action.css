@@ -11,7 +11,7 @@
 }
 
 .floating-action--variant-button {
-    @apply inline-flex items-center gap-2 rounded-full bg-button px-5 py-3 font-medium text-button-foreground no-underline transition-colors;
+    @apply inline-flex items-center gap-2 rounded-button bg-button px-5 py-3 font-medium text-button-foreground no-underline transition-colors;
 }
 
 .floating-action--variant-button:hover {

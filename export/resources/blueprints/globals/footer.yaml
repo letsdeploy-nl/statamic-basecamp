@@ -3,93 +3,82 @@ tabs:
   main:
     display: Main
     sections:
-      -
-        fields:
-          -
-            handle: columns
+      - fields:
+          - handle: columns
             field:
               type: replicator
-              display: 'Columns'
+              display: Columns
               collapse: true
-              instructions: 'Compose the footer from columns.'
+              instructions: Compose the footer from columns.
               sets:
                 main:
                   display: Main
                   sets:
                     about:
                       display: About
-                      instructions: 'Site introduction with optional social icons.'
+                      instructions: Site introduction with optional social icons.
                       fields:
-                        -
-                          handle: heading
+                        - handle: heading
                           field:
                             type: text
                             display: Heading
-                            instructions: 'Leave empty to use the site name.'
+                            instructions: Leave empty to use the site name.
                             width: 50
-                        -
-                          handle: show_socials
+                        - handle: show_socials
                           field:
                             type: toggle
-                            display: 'Show socials'
+                            display: Show socials
                             default: true
                             width: 50
-                        -
-                          handle: text
+                        - handle: text
                           field:
                             type: markdown
                             display: Text
-                            instructions: 'Leave empty to use the company info text.'
+                            instructions: Leave empty to use the company info text.
                     contact:
                       display: Contact
-                      instructions: 'The Company address, contact details and opening hours. KVK and VAT numbers show when filled on the Company global.'
+                      instructions: The Company address, contact details and opening hours. KVK and VAT numbers show when filled on the Company global.
                       fields:
-                        -
-                          handle: heading
+                        - handle: heading
                           field:
                             type: text
                             display: Heading
-                            instructions: 'Leave empty to show “Contact”.'
+                            instructions: Leave empty to show the default heading ("Contact").
                             width: 50
-                        -
-                          handle: show_address
+                        - handle: show_address
                           field:
                             type: toggle
-                            display: 'Show address'
+                            display: Show address
                             default: true
                             width: 50
-                        -
-                          handle: show_opening_hours
+                        - handle: show_opening_hours
                           field:
                             type: toggle
-                            display: 'Show opening hours'
+                            display: Show opening hours
                             default: true
                             width: 50
-                        -
-                          handle: show_socials
+                        - handle: show_socials
                           field:
                             type: toggle
-                            display: 'Show socials'
+                            display: Show socials
                             width: 50
                     opening_hours:
-                      display: 'Opening hours'
-                      instructions: 'The Company opening hours. Shows nothing when no day is filled.'
+                      display: Opening hours
+                      instructions: The Company opening hours. Shows nothing when no day is filled.
                       fields:
-                        -
-                          handle: heading
+                        - handle: heading
                           field:
                             type: text
                             display: Heading
-                            instructions: 'Leave empty to show “Openingstijden”.'
+                            instructions: Leave empty to show the default heading ("Opening hours").
                     nav:
                       display: Navigation
-                      instructions: 'One column per top-level item; child items render as links.'
+                      instructions: One column per top-level item; child items render as links.
                       fields:
-                        -
-                          handle: menu
+                        - handle: menu
                           field:
                             type: navs
                             max_items: 1
                             mode: select
                             display: Menu
-                            instructions: 'Leave empty to use the footer navigation (footer_nav).'
+                            instructions: Leave empty to use the footer navigation (footer_nav).

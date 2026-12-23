@@ -16,7 +16,7 @@ The card reads the Company global: `company:address` (`components.address`), `co
 ## Files
 
 - `resources/views/sections/location_hours/_location_hours.antlers.html` — wraps the body in `core/section/section`; renders the card (name, `components/contact/address`, `components/contact/contact`, `components/opening_hours/table` with `list` and `highlight_today`) and, with an image, the media column.
-- `resources/css/sections/location_hours/location-hours.css` — BEM block `.location-hours` (`__card`, `__details`, `__name`, `__media`, `__image`), modifier `--with-image` (two columns from `md`, set when an image is picked).
+- `resources/css/sections/location_hours/location-hours.css` — BEM block `.location-hours` (`__card`, `__details`, `__name` (`font-heading`), `__media`, `__image`), modifier `--with-image` (two columns from `md`, set when an image is picked).
 - `resources/fieldsets/sections/location_hours.yaml` — the set fieldset (`import: sections.location_hours`).
 
 ## Notes

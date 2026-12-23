@@ -1,45 +1,39 @@
 title: Link
 fields:
-  -
-    handle: link_type
+  - handle: link_type
     field:
       options:
-        -
-          key: entry
+        - key: entry
           value: Entry
-        -
-          key: url
+        - key: url
           value: Url
-        -
-          key: mail
-          value: Mail
-        -
-          key: tel
-          value: Phone
+        - key: tel
+          value: Tel
+        - key: email
+          value: Email
+        - key: whatsapp
+          value: WhatsApp
       default: entry
       type: select
-      display: 'Link type'
+      display: Link type
       width: 33
-  -
-    handle: label
+  - handle: label
     field:
       type: text
       display: Label
       width: 66
       antlers: true
-  -
-    handle: url
+  - handle: url
     field:
       antlers: true
       type: text
       display: Url
       if:
-        link_type: 'contains_any url,tel,mail'
-  -
-    handle: entry
+        link_type: contains_any url,tel,email,whatsapp
+  - handle: entry
     field:
       type: entries
       display: Entry
       max_items: 1
       if:
-        link_type: 'equals entry'
+        link_type: equals entry

@@ -1,8 +1,8 @@
 {{ partial src="core/section/section" }}
     <div class="labels">
         {{ labels }}
-            <a class="labels__item" href="{{ url }}" title="{{ label }}" target="_blank" rel="noopener">
-                <img class="labels__image" src="{{ image }}" alt="{{ label }}" />
+            <a class="labels__item" href="{{ href }}" title="{{ label }}" target="{{ href:target }}" rel="noopener">
+                <img class="labels__image" src="{{ image }}" alt="{{ label }}" loading="lazy" />
             </a>
         {{ /labels }}
     </div>

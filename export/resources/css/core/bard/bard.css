@@ -1,45 +1,45 @@
-.prose > * + * {
+.rich-text > * + * {
     @apply mt-4;
 }
 
-.prose > * + h2,
-.prose > * + h3 {
+.rich-text > * + h2,
+.rich-text > * + h3 {
     @apply mt-8;
 }
 
-.prose h2:not([class]) {
-    @apply text-h2 font-semibold;
+.rich-text h2:not([class]) {
+    @apply text-h2 font-heading;
 }
 
-.prose h3:not([class]) {
-    @apply text-h3 font-semibold;
+.rich-text h3:not([class]) {
+    @apply text-h3 font-heading;
 }
 
-.prose h4:not([class]) {
-    @apply text-h4 font-semibold;
+.rich-text h4:not([class]) {
+    @apply text-h4 font-heading;
 }
 
-.prose p:not([class]) {
+.rich-text p:not([class]) {
     @apply leading-relaxed;
 }
 
-.prose ul:not([class]) {
+.rich-text ul:not([class]) {
     @apply list-disc space-y-1 pl-6;
 }
 
-.prose ol:not([class]) {
+.rich-text ol:not([class]) {
     @apply list-decimal space-y-1 pl-6;
 }
 
-.prose a:not([class]) {
+.rich-text a:not([class]) {
     @apply text-link underline underline-offset-2 hover:no-underline;
 }
 
-.prose blockquote:not([class]) {
+.rich-text blockquote:not([class]) {
     @apply border-l-4 border-border pl-4 italic text-muted-foreground;
 }
 
-.prose :is(strong, b):not([class]) {
+.rich-text :is(strong, b):not([class]) {
     @apply font-semibold;
 }
 

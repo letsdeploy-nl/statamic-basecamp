@@ -1,6 +1,6 @@
 {{ if company:kvk || company:btw }}
     <ul class="business-ids">
-        {{ if company:kvk }}<li class="business-ids__item">KVK-nummer: {{ company:kvk }}</li>{{ /if }}
-        {{ if company:btw }}<li class="business-ids__item">BTW-nummer: {{ company:btw }}</li>{{ /if }}
+        {{ if company:kvk }}<li class="business-ids__item">{{ trans key="KVK number" }}: {{ company:kvk }}</li>{{ /if }}
+        {{ if company:btw }}<li class="business-ids__item">{{ trans key="VAT number" }}: {{ company:btw }}</li>{{ /if }}
     </ul>
 {{ /if }}

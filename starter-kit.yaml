@@ -2,7 +2,7 @@ dependencies:
   spatie/statamic-responsive-images: ^6.2
   spatie/schema-org: ^4.0
 export_paths:
-  - app/Tags/JsonLd.php
+  - app/Tags
   - app/Providers/BasecampServiceProvider.php
   - lang/nl.json
   - resources/views
@@ -15,10 +15,12 @@ export_paths:
   - resources/js
   - resources/docs
   - content/collections/slices.yaml
+  - content/collections/pages/home.md
+  - content/trees
   - content/globals
   - content/navigation
 modules:
   reviews:
-    prompt: 'Add Google reviews (installs letsdeploy/statamic-reviews, which fills the `reviews` collection the Reviews section reads)?'
+    prompt: Add Google reviews (installs letsdeploy/statamic-reviews, which fills the `reviews` collection the Reviews section reads)?
     dependencies:
       letsdeploy/statamic-reviews: ^1.0

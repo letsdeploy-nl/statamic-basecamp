@@ -1,33 +1,33 @@
-title: 'Section settings'
+title: Section settings
 fields:
-    - handle: settings
-      field:
-          type: group
-          display: Settings
-          fields:
-              - handle: variant
-                field:
-                    options:
-                        - key: default
-                          value: Default
-                        - key: primary
-                          value: Primary
-                        - key: secondary
-                          value: Secondary
-                    type: button_group
-                    display: Variant
-                    default: default
-                    validate:
-                        - required
-              - import: core.pattern
-              - handle: show_advanced
-                field:
-                    type: revealer
-                    mode: button
-                    display: 'Show advanced'
-              - handle: section_id
-                field:
-                    type: text
-                    display: 'Section ID'
-                    if:
-                        show_advanced: 'equals true'
+  - handle: settings
+    field:
+      type: group
+      display: Settings
+      fields:
+        - handle: variant
+          field:
+            options:
+              - key: default
+                value: Default
+              - key: primary
+                value: Primary
+              - key: secondary
+                value: Secondary
+            type: button_group
+            display: Variant
+            default: default
+            validate:
+              - required
+        - import: core.pattern
+        - handle: show_advanced
+          field:
+            type: revealer
+            mode: button
+            display: Show advanced
+        - handle: section_id
+          field:
+            type: text
+            display: Section ID
+            if:
+              show_advanced: equals true

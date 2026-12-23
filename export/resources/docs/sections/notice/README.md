@@ -17,7 +17,7 @@ Plus the shared section settings. There is no section header: the notice is the 
 ## Files
 
 - `resources/views/sections/notice/_notice.antlers.html` — wraps the box in `core/section/section` with `content_width="narrow"` and dispatches the icon by variant.
-- `resources/views/sections/notice/icons/_{info|success|warning|error}.antlers.html` — one per variant: the icon (`circle-info`, `circle-check`, `triangle-exclamation`, `circle-exclamation`) plus a visually hidden label ("Informatie:", "Gelukt:", "Let op:", "Fout:").
+- `resources/views/sections/notice/icons/_{info|success|warning|error}.antlers.html` — one per variant: the icon (`circle-info`, `circle-check`, `triangle-exclamation`, `circle-exclamation`) plus a visually hidden label ("Information:", "Success:", "Please note:", "Error:").
 - `resources/fieldsets/sections/notice.yaml` — the set fieldset (`import: sections.notice`).
 - `resources/css/sections/notice/notice.css` — BEM block `.notice` with `__icon`, `__label`, `__body`, `__title`, `__text`, and `--variant-info|success|warning|error`.
 
@@ -26,7 +26,7 @@ Plus the shared section settings. There is no section header: the notice is the 
 - Colors come from the `info`, `success`, `warning` and `destructive` tokens in `resources/css/theme.css` (border at 40%, background at 10%, icon at full strength), so the notice follows dark mode and rebranding with no rules of its own. `info` was added for this component.
 - The visually hidden label means the message's meaning is not carried by color alone; the icon itself is `aria-hidden`.
 - The box is static content, so it is not a live region (`role="alert"`/`status`); use it for page notes, not for messages that appear after an action.
-- The variant UI strings are hard-coded Dutch.
+- The four labels are English source strings in `{{ trans }}`, translated through `lang/nl.json` ("Informatie", "Succes", "Let op", "Fout"); the colon is in the template.
 
 ## Uses
 

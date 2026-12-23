@@ -47,7 +47,7 @@
 }
 
 .usps__icon {
-    @apply size-4 shrink-0 fill-current text-button;
+    @apply size-4 shrink-0 fill-current text-success;
 }
 
 .usps--rotating {

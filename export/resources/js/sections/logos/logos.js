@@ -24,8 +24,6 @@ export const logoSlots = () => ({
             return;
         }
 
-        // Timers keep firing in a background tab while GSAP (requestAnimationFrame) is paused, so
-        // swaps would pile up unfinished. Stop rotating while hidden and start over when visible.
         this.onVisibility = () => {
             this.stop();
 
@@ -61,7 +59,6 @@ export const logoSlots = () => ({
     },
 
     roll(track) {
-        // Still mid-swap: skip this slot for a round rather than stacking a second logo in it.
         if (track.childElementCount > 1) {
             return;
         }

@@ -4,8 +4,8 @@
             {{ unless link_type == 'entry' && entry:id == page:id }}
                 <a
                     class="floating-action floating-action--variant-button"
-                    href="{{ if link_type == 'tel' }}tel:{{ url | regex_replace('[^0-9+]', '') }}{{ elseif link_type == 'mail' }}mailto:{{ url }}{{ elseif link_type == 'entry' }}{{ entry:url }}{{ else }}{{ url }}{{ /if }}"
-                    target="{{ if link_type == 'url' }}_blank{{ else }}_self{{ /if }}"
+                    href="{{ href }}"
+                    target="{{ href:target }}"
                 >
                     {{ if icon }}<span class="floating-action__icon">{{ icon }}</span>{{ /if }}
                     <span class="floating-action__label">{{ label }}</span>
@@ -15,7 +15,7 @@
     {{ else }}
         {{ if company:contact:whatsapp }}
             <a
-                href="https://wa.me/{{ company:contact:whatsapp | regex_replace('[^0-9]', '') }}"
+                href="{{ href link_type="whatsapp" :url="company:contact:whatsapp" }}"
                 target="_blank"
                 aria-label="WhatsApp"
                 class="floating-action floating-action--variant-whatsapp"

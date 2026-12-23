@@ -3,7 +3,7 @@
 {{ else }}
 <a
     class="button button--variant-{{ variant ?? 'primary' }}"
-    href="{{ if link_type == 'tel' }}tel:{{ url | regex_replace('[^0-9+]', '') }}{{ elseif link_type == 'email' }}mailto:{{ url }}{{ elseif link_type == 'whatsapp' }}https://wa.me/{{ url | regex_replace('[^0-9]', '') }}{{ else }}{{ url || entry:url }}{{ /if }}"
+    href="{{ href }}"
     target="{{ target ?? '_self' }}"
 >
 {{ /if }}

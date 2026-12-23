@@ -62,6 +62,8 @@
     --color-header: var(--color-background);
     --color-header-foreground: var(--color-foreground);
     --header-logo-height: 2rem;
+    --spacing-header: 4rem;
+    --spacing-header-md: 5rem;
 
     --color-page-header: var(--color-accent);
     --color-page-header-foreground: var(--color-accent-foreground);
@@ -77,8 +79,9 @@
 
     /* Typography */
 
-    --font-sans: 'Barlow', sans-serif;
+    --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
     --font-quote: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+    --font-weight-heading: 600;
 
     --text-display: 2.25rem;
     --text-display--line-height: 1.1;
@@ -98,17 +101,21 @@
     --container-narrow: 600px;
     --container-content: 800px;
     --container-wide: 1200px;
-    --container-page: 1400px;
+    --container-bleed: 1600px;
+    --breakpoint-bleed: 1600px;
 
     --spacing-section: calc(16 * var(--spacing));
+    --spacing-gutter: calc(3 * var(--spacing));
 
     --radius-media: 0.75rem;
     --radius-review: 1rem;
+    --radius-button: calc(infinity * 1px);
+    --radius-control: 0.5rem;
 
     /* Motion */
 
-    --animate-full-tl: full-tl 45s linear infinite;
-    --animate-full-tr: full-tr 45s linear infinite;
+    --animate-marquee: marquee 45s linear infinite;
+    --animate-marquee-reverse: marquee-reverse 45s linear infinite;
 }
 
 /* Color scheme and logo variants */

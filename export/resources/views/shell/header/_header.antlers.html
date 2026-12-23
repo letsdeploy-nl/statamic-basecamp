@@ -1,7 +1,7 @@
 <header class="header" x-data="mobileMenu" x-trap.inert.noscroll.noautofocus="isActive" @keydown.window.escape="isActive && toggleMenu()">
     <div class="header__bar">
         <a class="header__home" href="{{ site:url }}">
-            {{ if brand:logo_on_dark }}
+            {{ if brand:logo_on_dark && brand:logo_on_light }}
                 <img
                     class="header__logo header__logo--light"
                     src="{{ brand:logo_on_light:url }}"
@@ -14,10 +14,10 @@
                     draggable="false"
                     alt="{{ site:name }}"
                 />
-            {{ elseif brand:logo_on_light }}
+            {{ elseif brand:logo_on_light || brand:logo_on_dark }}
                 <img
                     class="header__logo"
-                    src="{{ brand:logo_on_light:url }}"
+                    src="{{ brand:logo_on_light:url ?? brand:logo_on_dark:url }}"
                     draggable="false"
                     alt="{{ site:name }}"
                 />
@@ -26,7 +26,7 @@
             {{ /if }}
         </a>
 
-        <nav class="header__nav" aria-label="Hoofdmenu">
+        <nav class="header__nav" aria-label="{{ trans key="Main menu" }}">
             <ul class="header__nav-list">
                 {{ nav:main_nav }}
                         {{ if children }}
@@ -47,7 +47,7 @@
                                         class="header__nav-toggle"
                                         type="button"
                                         x-ref="trigger"
-                                        aria-label="Submenu {{ title }}"
+                                        aria-label="{{ trans key="Submenu :title" :title="title" }}"
                                         :aria-expanded="isOpen"
                                         :aria-controls="$id('header-dropdown')"
                                         @click="toggle()"
@@ -104,7 +104,7 @@
         <button
             class="header__toggle"
             type="button"
-            aria-label="Menu"
+            aria-label="{{ trans key="Menu" }}"
             :aria-expanded="isActive"
             aria-controls="sidenav"
             @click="toggleMenu()"

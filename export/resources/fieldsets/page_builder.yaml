@@ -1,164 +1,144 @@
-title: 'Page builder'
+title: Page builder
 fields:
-  -
-    handle: page_builder
+  - handle: page_builder
     field:
       type: replicator
-      display: 'Page builder'
+      display: Page builder
       collapse: true
       sets:
         intro:
           display: Intro
-          instructions: 'Opening blocks for the top of a page.'
+          instructions: Opening blocks for the top of a page.
           sets:
             hero:
               display: Hero
               icon: hero-image-above-text
-              instructions: 'Large intro section with a title, body text, optional buttons and a responsive image.'
+              instructions: Large intro section with a title, body text, optional buttons and a responsive image.
               fields:
-                -
-                  import: sections.hero
+                - import: sections.hero
             page_header:
-              display: 'Page header'
+              display: Page header
               icon: shopping-store
-              instructions: 'Compact header introducing a page with a title, short text and optional buttons.'
+              instructions: Compact header introducing a page with a title, short text and optional buttons.
               fields:
-                -
-                  import: sections.page_header
+                - import: sections.page_header
         content:
           display: Content
-          instructions: 'Text and media.'
+          instructions: Text and media.
           sets:
             content:
               display: Content
               icon: fieldtype-textarea
-              instructions: 'Free-form rich text block for long-form content with formatting and embeds.'
+              instructions: Free-form rich text block for long-form content with formatting and embeds.
               fields:
-                -
-                  import: sections.content
+                - import: sections.content
             panels:
               display: Panels
-              instructions: 'Stacked panels combining an image with rich-text content.'
+              instructions: Stacked panels combining an image with rich-text content.
               fields:
-                -
-                  import: sections.panels
+                - import: sections.panels
             asset_with_links:
-              display: 'Asset with links'
+              display: Asset with links
               icon: layout-split-right
-              instructions: 'Image on one side with a list of services or links on the other.'
+              instructions: Image on one side with a list of services or links on the other.
               fields:
-                -
-                  import: sections.asset_with_links
+                - import: sections.asset_with_links
             stories:
               display: Stories
               icon: layout-carousel-horizontal
-              instructions: 'A swipeable row of portrait photos with arrow buttons.'
+              instructions: A swipeable row of portrait photos with arrow buttons.
               fields:
-                -
-                  import: sections.stories
+                - import: sections.stories
             quote:
               display: Quote
               icon: quote
-              instructions: 'One statement or customer quote, set large and italic in a narrow column.'
+              instructions: One statement or customer quote, set large and italic in a narrow column.
               fields:
-                -
-                  import: sections.quote
+                - import: sections.quote
             notice:
               display: Notice
               icon: alert-warning-exclamation-mark
               instructions: 'A highlighted message with an icon: info, success, warning or error.'
               fields:
-                -
-                  import: sections.notice
+                - import: sections.notice
         lists:
           display: Lists
-          instructions: 'Grids and lists of items.'
+          instructions: Grids and lists of items.
           sets:
             cards:
               display: Cards
               icon: layout-three-columns
-              instructions: 'Render cards from a collection, or author them by hand.'
+              instructions: Render cards from a collection, or author them by hand.
               fields:
-                -
-                  import: sections.cards
+                - import: sections.cards
             faq:
               display: FAQ
               icon: ai-chat-spark
-              instructions: 'Accordion of frequently asked questions with rich-text answers.'
+              instructions: Accordion of frequently asked questions with rich-text answers.
               fields:
-                -
-                  import: sections.faq
+                - import: sections.faq
             labels:
               display: Labels
               icon: medal-badge-star
-              instructions: 'Grid of badges or label images, each linking to a destination.'
+              instructions: Grid of badges or label images, each linking to a destination.
               fields:
-                -
-                  import: sections.labels
+                - import: sections.labels
         social_proof:
-          display: 'Social proof'
-          instructions: 'Reviews, testimonials and logos.'
+          display: Social proof
+          instructions: Reviews, testimonials and logos.
           sets:
             reviews:
               display: Reviews
               icon: favorite-star
-              instructions: 'Shows the newest Google reviews. Needs the Reviews addon (letsdeploy/statamic-reviews); shows nothing without it.'
+              instructions: Shows the newest Google reviews. Needs the Reviews addon (letsdeploy/statamic-reviews); shows nothing without it.
               fields:
-                -
-                  import: sections.reviews
+                - import: sections.reviews
             testimonials:
               display: Testimonials
               icon: favorite-star
-              instructions: 'Recommendations and testimonials — pull from a collection or author them by hand. Add a star rating to present one as a review.'
+              instructions: Recommendations and testimonials — pull from a collection or author them by hand. Add a star rating to present one as a review.
               fields:
-                -
-                  import: sections.testimonials
+                - import: sections.testimonials
             logos:
               display: Logos
               icon: fieldtype-grid
               instructions: 'Partner or brand logos: an endless scrolling row, a static grid, or slots that roll through the logos.'
               fields:
-                -
-                  import: sections.logos
+                - import: sections.logos
         actions:
           display: Actions
-          instructions: 'Get visitors in touch.'
+          instructions: Get visitors in touch.
           sets:
             form:
               display: Form
-              instructions: 'Renders a Statamic form, sends submissions to the selected receiver, and scrolls to the configured container ID.'
+              instructions: Renders a Statamic form, sends submissions to the selected receiver, and scrolls to the configured container ID.
               fields:
-                -
-                  import: sections.form
+                - import: sections.form
             asset_with_contact:
-              display: 'Asset with contact'
+              display: Asset with contact
               icon: layout-split-right
               instructions: 'Image beside the Company contact links: phone, WhatsApp and email.'
               fields:
-                -
-                  import: sections.asset_with_contact
+                - import: sections.asset_with_contact
             location_hours:
-              display: 'Location hours'
+              display: Location hours
               icon: time-clock
-              instructions: 'The Company address, contact details and opening hours in one card, with today highlighted and an optional image.'
+              instructions: The Company address, contact details and opening hours in one card, with today highlighted and an optional image.
               fields:
-                -
-                  import: sections.location_hours
+                - import: sections.location_hours
         advanced:
           display: Advanced
-          instructions: 'Reusable slices and raw embeds.'
+          instructions: Reusable slices and raw embeds.
           sets:
             slice:
               display: Slice
               icon: replace
-              instructions: 'Reuse a slice from the slices collection, with optional overrides.'
+              instructions: Reuse a slice from the slices collection, with optional overrides.
               fields:
-                -
-                  import: sections.slice
+                - import: sections.slice
             embed:
               display: Embed
               icon: external-link
-              instructions: 'Drop in raw HTML or third-party embed code (videos, maps, widgets, etc.).'
+              instructions: Drop in raw HTML or third-party embed code (videos, maps, widgets, etc.).
               fields:
-                -
-                  import: sections.embed
+                - import: sections.embed

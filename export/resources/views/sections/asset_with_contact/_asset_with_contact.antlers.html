@@ -1,10 +1,5 @@
 {{ partial src="core/section/section" }}
-    <div class="asset-with-contact">
-        <div class="asset-with-contact__media" style="--media-focus: {{ image:src:focus_css }}">
-            {{ responsive:image class="asset-with-contact__image" }}
-        </div>
-        <ul class="asset-with-contact__list">
-            {{ partial src="sections/asset_with_contact/links" :source="company:contact" /}}
-        </ul>
-    </div>
+    {{ partial src="components/media_list/media_list" }}
+        {{ partial src="sections/asset_with_contact/links" :source="company:contact" /}}
+    {{ /partial }}
 {{ /partial }}

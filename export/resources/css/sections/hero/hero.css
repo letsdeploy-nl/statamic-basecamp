@@ -1,13 +1,13 @@
 .hero__title {
-    @apply text-h2 lg:text-display font-medium;
+    @apply text-h2 lg:text-display font-heading;
+}
+
+.hero__actions {
+    @apply flex flex-wrap gap-3;
 }
 
 .hero__lead {
-    @apply text-lg;
-}
-
-.hero--variant-overlay .usps__icon {
-    @apply text-current;
+    @apply text-lead;
 }
 
 .hero__banner {
@@ -53,6 +53,7 @@
 .hero--variant-overlay {
     @apply relative overflow-hidden py-20 md:py-40 lg:py-60;
     --color-ring: var(--color-ring-on-surface);
+    --color-success: currentColor;
 }
 
 .hero--variant-overlay .hero__image {
@@ -73,7 +74,7 @@
 }
 
 .hero--variant-overlay .hero__inner {
-    @apply relative mx-auto flex max-w-wide flex-col gap-4 px-3 text-overlay-foreground;
+    @apply relative mx-auto flex max-w-wide flex-col gap-4 px-gutter text-overlay-foreground;
 }
 
 .hero--variant-overlay .hero__lead {
@@ -81,23 +82,19 @@
 }
 
 .hero--variant-stacked .hero__inner {
-    @apply mx-auto flex max-w-wide flex-col gap-6 px-3 py-6 md:py-8 lg:py-16;
+    @apply mx-auto flex max-w-wide flex-col gap-6 px-gutter py-6 md:py-8 lg:py-16;
 }
 
 .hero--variant-stacked .hero__header {
     @apply flex max-w-content flex-col gap-3 text-lg;
 }
 
-.hero--variant-stacked .hero__actions {
-    @apply flex flex-wrap gap-3;
-}
-
 .hero--variant-stacked .hero__media {
-    @apply mx-auto max-w-[1600px];
+    @apply mx-auto max-w-bleed;
 }
 
 .hero--variant-stacked .hero__image {
-    @apply w-full min-[1600px]:rounded-4xl;
+    @apply w-full bleed:rounded-4xl;
 }
 
 .hero--variant-stacked .hero__video {
@@ -105,5 +102,5 @@
 }
 
 .hero--variant-stacked .hero__player {
-    @apply h-auto min-[1600px]:rounded-4xl;
+    @apply h-auto bleed:rounded-4xl;
 }

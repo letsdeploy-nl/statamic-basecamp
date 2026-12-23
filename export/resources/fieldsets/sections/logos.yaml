@@ -1,9 +1,7 @@
 title: Logos
 fields:
-  -
-    import: core.section_header
-  -
-    handle: logos_variant
+  - import: core.section_header
+  - handle: logos_variant
     field:
       type: button_group
       display: Variant
@@ -11,40 +9,33 @@ fields:
       default: marquee
       width: 50
       options:
-        -
-          key: marquee
+        - key: marquee
           value: Scrolling
-        -
-          key: grid
+        - key: grid
           value: Grid
-        -
-          key: slots
+        - key: slots
           value: Slots
-  -
-    handle: grayscale
+  - handle: grayscale
     field:
       type: toggle
       display: Grayscale
-      instructions: 'Render the logos in grayscale for a uniform, muted look.'
+      instructions: Render the logos in grayscale for a uniform, muted look.
       width: 50
-  -
-    handle: white_in_dark
+  - handle: white_in_dark
     field:
       type: toggle
-      display: 'White in dark mode'
-      instructions: 'Show every logo in white when the visitor uses dark mode, so dark single-colour logos stay visible.'
+      display: White in dark mode
+      instructions: Show every logo in white when the visitor uses dark mode, so dark single-colour logos stay visible.
       width: 50
-  -
-    handle: logos
+  - handle: logos
     field:
       type: grid
-      display: "Logo's"
+      display: Logos
       mode: table
-      add_row: 'Add logo'
+      add_row: Add logo
       reorderable: true
       fields:
-        -
-          handle: image
+        - handle: image
           field:
             type: assets
             container: assets
@@ -52,12 +43,10 @@ fields:
             display: Logo
             validate:
               - required
-        -
-          handle: link
+        - handle: link
           field:
             type: text
             display: Link
-            instructions: 'Optional URL.'
+            instructions: Optional URL.
             antlers: true
-  -
-    import: core.section_settings
+  - import: core.section_settings

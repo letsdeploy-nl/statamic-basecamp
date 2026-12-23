@@ -36,7 +36,7 @@
 }
 
 .logos__track {
-    @apply animate-full-tl rtl:animate-full-tr relative flex w-max;
+    @apply animate-marquee rtl:animate-marquee-reverse relative flex w-max;
 }
 
 .logos__list {
@@ -90,13 +90,13 @@
     }
 }
 
-@keyframes full-tl {
+@keyframes marquee {
     to {
         transform: translateX(-50%);
     }
 }
 
-@keyframes full-tr {
+@keyframes marquee-reverse {
     to {
         transform: translateX(50%);
     }

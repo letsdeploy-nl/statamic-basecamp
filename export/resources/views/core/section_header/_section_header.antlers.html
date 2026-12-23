@@ -1,9 +1,9 @@
-<div class="section-header section-header--variant-left">
+<div class="section-header section-header--variant-{{ variant ?? 'left' }}">
     {{ if title }}
         <{{ heading }} class="section-header__title">{{ title }}</{{ heading }}>
     {{ /if }}
     {{ if intro }}
-        <div class="section-header__content prose">
+        <div class="section-header__content rich-text">
             {{ intro }}
                 {{ partial src="core/bard/sets/{type}" /}}
             {{ /intro }}

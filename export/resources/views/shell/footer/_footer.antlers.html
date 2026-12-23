@@ -1,5 +1,6 @@
 <footer class="footer">
     <div class="footer__inner">
+        {{ if brand:logo_on_dark && brand:logo_on_light }}
             <img
                 class="footer__logo footer__logo--light"
                 src="{{ brand:logo_on_light:url }}"
@@ -12,6 +13,16 @@
                 draggable="false"
                 alt="{{ site:name }}"
             />
+        {{ elseif brand:logo_on_light || brand:logo_on_dark }}
+            <img
+                class="footer__logo"
+                src="{{ brand:logo_on_light:url ?? brand:logo_on_dark:url }}"
+                draggable="false"
+                alt="{{ site:name }}"
+            />
+        {{ else }}
+            <p class="footer__site-name">{{ site:name }}</p>
+        {{ /if }}
 
         <div class="footer__grid">
             {{ footer:columns }}

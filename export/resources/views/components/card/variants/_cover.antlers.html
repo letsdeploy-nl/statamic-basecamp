@@ -1,16 +1,12 @@
 <div class="card card--variant-cover{{ if url }} card--linked group{{ /if }}">
     {{ if featured_image }}
         <div class="card__media">
-            <img
-                class="card__image"
-                src="{{ featured_image:src ?? featured_image }}"
-                alt="{{ title }}"
-            />
+            {{ responsive:featured_image class="card__image" :alt="title" loading="lazy" }}
         </div>
     {{ /if }}
     <div class="card__body">
         <div class="card__heading">
-            {{ if date }}<time class="card__date" datetime="{{ date format="Y-m-d" }}">{{ date format="d-m-Y" }}</time>{{ /if }}
+            {{ if date }}<time class="card__date" datetime="{{ date format="Y-m-d" }}">{{ date | iso_format('L') }}</time>{{ /if }}
             <h3 class="card__title">
                 {{ if url }}<a href="{{ url }}" class="card__link">{{ title }}</a>{{ else }}{{ title }}{{ /if }}
             </h3>

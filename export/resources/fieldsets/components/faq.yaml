@@ -1,19 +1,16 @@
 title: FAQ
 fields:
-  -
-    handle: questions
+  - handle: questions
     field:
       type: grid
       display: Questions
       mode: stacked
       fields:
-        -
-          handle: title
+        - handle: title
           field:
             type: text
             display: Title
-        -
-          handle: content
+        - handle: content
           field:
             buttons:
               - bold

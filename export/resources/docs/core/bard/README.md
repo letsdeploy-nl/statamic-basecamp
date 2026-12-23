@@ -1,13 +1,13 @@
 # Bard
 
-The renderer for rich-text (Bard) fields: a loop that sends each Bard set to its own partial, plus the `.prose` typography and the figure/video styling. It shows up wherever editors write long-form text: the content and panels sections, and section header intros.
+The renderer for rich-text (Bard) fields: a loop that sends each Bard set to its own partial, plus the `.rich-text` typography and the figure/video styling. It shows up wherever editors write long-form text: the content and panels sections, and section header intros.
 
 ## Usage
 
-Inside a `.prose` wrapper, with a Bard field called `content` in scope:
+Inside a `.rich-text` wrapper, with a Bard field called `content` in scope:
 
 ```antlers
-<div class="prose">
+<div class="rich-text">
     {{ partial src="core/bard/bard" /}}
 </div>
 ```
@@ -31,14 +31,14 @@ For a Bard field with another handle, loop it yourself and dispatch to the same 
 - `resources/views/core/bard/sets/_opening_hours.antlers.html` — `components/opening_hours/opening_hours` with the set's `variant`.
 - `resources/views/core/bard/sets/_faq.antlers.html` — `components/faq_accordion/faq`.
 - `resources/views/core/bard/sets/_badges.antlers.html` — `components/social_proof/badges`.
-- `resources/css/core/bard/bard.css` — holds `.prose` (links use `text-link`, the `--color-link` token in `resources/css/theme.css`, default `currentColor`) with its `.prose` rhythm and element styles (headings, paragraphs, lists, links, blockquote, bold), `.figure` (`__image`, `__caption`), `.video` (`__player`, `__embed`, `__iframe`) and `.icon-list`.
+- `resources/css/core/bard/bard.css` — holds `.rich-text` (links use `text-link`, the `--color-link` token in `resources/css/theme.css`, default `currentColor`; headings use `font-heading`, the `--font-weight-heading` token) with its rhythm and element styles (headings, paragraphs, lists, links, blockquote, bold), `.figure` (`__image`, `__caption`), `.video` (`__player`, `__embed`, `__iframe`) and `.icon-list`.
 - `resources/fieldsets/core/content.yaml` — fieldset `core.content`: the `content` Bard with the sets `buttons`, `icon_list`, `opening_hours` (no fields; reads the Company global), `video` (`asset`, `url`, `poster`), `image` (`image`, `caption`), `faq` (`import: components.faq`) and `badges` (no fields; reads the Company global).
 - `resources/fieldsets/core/icon_list.yaml` — fieldset `core.icon_list`: an `icon_list` grid of `icon` (Statamic's built-in icon set, default `checkmark`), `icon_variant` (`success` | `error` | `warning`, optional) and `title`.
 
 ## Notes
 
-- Prose element styles only apply to elements without a `class` (`h2:not([class])` and so on), so classed children like `.figure` keep the vertical rhythm (`> * + *` spacing) but skip the text styling.
-- An uploaded video file takes priority over the URL. The iframe gets the generic title "Embedded video".
+- The element styles only apply to elements without a `class` (`h2:not([class])` and so on), so classed children like `.figure` keep the vertical rhythm (`> * + *` spacing) but skip the text styling.
+- An uploaded video file takes priority over the URL. The iframe gets the generic title "Embedded video", translated through `lang/nl.json`.
 - Figure, video player and embed frame use `rounded-media`, the shared `--radius-media` token.
 
 ## Uses

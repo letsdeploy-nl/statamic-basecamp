@@ -17,7 +17,7 @@ Plus the shared section header and section settings.
 
 ## Files
 
-- `resources/views/sections/panels/_panels.antlers.html` — wraps the body in `core/section/section`; per panel a `.panels__media` image and a `.panels__content prose` column rendered through `core/bard/bard`.
+- `resources/views/sections/panels/_panels.antlers.html` — wraps the body in `core/section/section`; per panel a `.panels__media` image and a `.panels__content rich-text` column rendered through `core/bard/bard`.
 - `resources/css/sections/panels/panels.css` — BEM block `.panels` with `__item` (modifier `--image-right`), `__media`, `__image`, `__content`. `__media` is `order-last` on mobile and `md:order-first` from `md` up; `--image-right` switches it back to `md:order-last`.
 - `resources/fieldsets/sections/panels.yaml` — the set fieldset (`import: sections.panels`).
 

@@ -1,32 +1,26 @@
-title: 'Asset with links'
+title: Asset with links
 fields:
-  -
-    import: core.section_header
-  -
-    handle: image
+  - import: core.section_header
+  - handle: image
     field:
       container: assets
       use_breakpoints: false
       allow_ratio: false
       type: responsive
       display: Image
-  -
-    handle: services
+  - handle: services
     field:
       type: grid
       display: Services
       mode: stacked
       fields:
-        -
-          import: core.link
-        -
-          handle: description
+        - import: core.link
+        - handle: description
           field:
             type: markdown
             display: Description
-            instructions: 'Optional short description shown under the label.'
+            instructions: Optional short description shown under the label.
             buttons:
               - bold
               - italic
-  -
-    import: core.section_settings
+  - import: core.section_settings

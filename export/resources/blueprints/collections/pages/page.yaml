@@ -3,40 +3,32 @@ tabs:
   main:
     display: Main
     sections:
-      -
-        fields:
-          -
-            handle: title
+      - fields:
+          - handle: title
             field:
               type: text
               required: true
               validate:
                 - required
-          -
-            handle: content
+          - handle: content
             field:
               type: markdown
               display: Content
               localizable: true
-          -
-            import: 'page_builder'
+          - import: page_builder
   sidebar:
     display: Sidebar
     sections:
-      -
-        fields:
-          -
-            handle: featured_image
+      - fields:
+          - handle: featured_image
             field:
               container: assets
               max_files: 1
               type: assets
-              display: 'Featured image'
-          -
-            handle: slug
+              display: Featured image
+          - handle: slug
             field:
               type: slug
               localizable: true
-              validate: 'max:200'
-          -
-            import: shell.floating_action
+              validate: max:200
+          - import: shell.floating_action

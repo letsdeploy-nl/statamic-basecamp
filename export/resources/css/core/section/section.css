@@ -3,7 +3,7 @@
 }
 
 .section__inner {
-    @apply mx-auto max-w-wide px-3;
+    @apply mx-auto max-w-wide px-gutter;
 }
 
 .section__content {

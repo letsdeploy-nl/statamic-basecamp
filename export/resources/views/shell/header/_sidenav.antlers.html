@@ -1,6 +1,6 @@
-<nav class="sidenav" id="sidenav" aria-label="Mobiel menu" x-ref="sidenav" :inert="!isActive" inert>
+<nav class="sidenav" id="sidenav" aria-label="{{ trans key="Mobile menu" }}" x-ref="sidenav" :inert="!isActive" inert>
     <div class="sidenav__header">
-        <button class="sidenav__back" type="button" aria-label="Terug" x-ref="backButton" :inert="!activeSubmenu" inert @click="closeSubmenu()">
+        <button class="sidenav__back" type="button" aria-label="{{ trans key="Back" }}" x-ref="backButton" :inert="!activeSubmenu" inert @click="closeSubmenu()">
             <svg
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"

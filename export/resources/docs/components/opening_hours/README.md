@@ -6,15 +6,15 @@ The business's opening hours, read from the Company global. Shown in the footer,
 
 ```antlers
 {{ partial src="components/opening_hours/opening_hours" /}}
-{{ partial src="components/opening_hours/table" :hours="company:opening_hours" caption="Openingstijden" /}}
+{{ partial src="components/opening_hours/table" :hours="company:opening_hours" caption="true" /}}
 ```
 
-`opening_hours` renders the Company hours and takes no params. `table` renders one hours group: `hours` is an `opening_hours` group; optional params are `caption`, `list` (bordered rows, hours right-aligned, no colons) and `highlight_today` (highlights today's row).
+`opening_hours` renders the Company hours and takes no params. `table` renders one hours group: `hours` is an `opening_hours` group; optional params are `caption` (any value shows the translated "Opening hours" caption; it is a switch, not the caption text), `list` (bordered rows, hours right-aligned, no colons) and `highlight_today` (highlights today's row).
 
 ## Files
 
 - `resources/views/components/opening_hours/_opening_hours.antlers.html` — a `.opening-hours` wrapper around `table` with `company:opening_hours`.
-- `resources/views/components/opening_hours/_table.antlers.html` — a `<table>` with one row per filled day (Maandag … Zondag), the day as `<th scope="row">`, each row carrying `data-day="monday"` … `"sunday"`, plus an optional `<caption>`. The colon after the day is added in CSS (`::after`), and left out for `list` tables.
+- `resources/views/components/opening_hours/_table.antlers.html` — a `<table>` with one row per filled day, the day as `<th scope="row">`, each row carrying `data-day="monday"` … `"sunday"`, plus an optional `<caption>`. It loops a list of the seven day keys and reads `hours[day]` for each. The colon after the day is added in CSS (`::after`), and left out for `list` tables.
 - `resources/css/components/opening_hours/opening-hours.css` — BEM block `.opening-hours` (`__table`, `__table--list`, `__row--today`, `__caption`, `__day`, `__hours`).
 - `resources/js/components/opening_hours/opening-hours.js` — the `openingHoursToday` Alpine component (attached by `highlight_today`): finds the row whose `data-day` matches the visitor's weekday, adds `opening-hours__row--today` (muted background, bold). Done in the browser so cached pages never show a stale day.
 - `resources/fieldsets/components/opening_hours.yaml` — fieldset `components.opening_hours`: an `opening_hours` group with `monday` … `sunday` text fields. Imported by the Company global.
@@ -23,4 +23,5 @@ The business's opening hours, read from the Company global. Shown in the footer,
 
 - Presence-driven: a filled day renders, an empty one hides; no days filled means no table. Type "Gesloten" for a closed day so the week stays complete.
 - The day is a row header, so screen readers announce each value with its day.
+- The day names and the caption are translated: the day key is capitalised into the English source string (`monday` → "Monday") and passed to `{{ trans }}`, and the caption is "Opening hours"; the Dutch ("Maandag", "Openingstijden") lives in `lang/nl.json`. The hours themselves are shown as typed.
 - `table` takes its hours as a param, so a site with its own locations collection can pass each entry's `opening_hours` group to the same partial.

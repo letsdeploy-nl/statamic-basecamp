@@ -19,12 +19,13 @@ It ships in the page builder as the `cards` set; remove that stanza from `resour
   - `featured_image` (one asset) or `icon` (Statamic's built-in icon set, shown as a tinted chip) — each field is hidden once the other is filled;
   - `url` — optional link (Antlers allowed); empty gives an unlinked card;
   - `buttons` — the shared buttons grid (`core.buttons.buttons`), only shown while `url` is empty.
+- `cards_link_label` — the text next to the arrow on linked cards; empty shows the default ("View").
 
 Plus the shared section header and section settings.
 
 ## Files
 
-- `resources/views/sections/cards/_cards.antlers.html` — wraps the body in `core/section/section`; four branches: custom items, picked entries, paginated collection, plain collection. Each card goes through `components/card/card` with `:variant="cards_variant"`; custom items also pass `rich="true"` so unlinked cards render their Bard content with formatting.
+- `resources/views/sections/cards/_cards.antlers.html` — wraps the body in `core/section/section`; four branches: custom items, picked entries, paginated collection, plain collection. Each card goes through `components/card/card` with `:variant="cards_variant"` and `:link_label="cards_link_label"`; custom items also pass `rich="true"` so unlinked cards render their Bard content with formatting.
 - `resources/fieldsets/sections/cards.yaml` — the set fieldset (`import: sections.cards`).
 - `resources/css/sections/cards/cards.css` — BEM block `.cards` (the card row); no modifiers. Card styling lives in the `card` component.
 
@@ -33,7 +34,8 @@ Plus the shared section header and section settings.
 - **Grid:** `.cards` is a CSS grid with 1 / 2 / 3 columns (base / `md` / `lg`). A row with fewer cards (a single row of two, or the last row of seven) starts at the left. Cards in a row share the row's height.
 - Collection entries use the collection's own sort order: newest first for dated collections, the drag-and-drop order for orderable (structured) ones.
 - Paginating changes the `collection` tag's shape: entries nest in `{{ entries }}` and the page meta lands in scope as `{{ paginate }}`. That is why the paginated branch is separate and renders `components/pagination/pagination` inside the tag pair.
-- Entry cards read `title`, `excerpt` (falling back to `content`), `featured_image`, `url` and an optional `card_meta` from the entry, the same names the custom grid uses.
+- Entry cards read `title`, `excerpt` (falling back to `content`), `featured_image`, `url` and an optional `card_meta` (a field on the collection's blueprint or a computed value) from the entry, the same names the custom grid uses.
+- `cards_link_label` applies to every card in the block. The default "View" is translated through `lang/nl.json`; a typed label is shown as is. The `cover` variant has an arrow only, so the label does not show there.
 - Picked entries are augmented entries, so they render exactly like collection cards; unpublished entries are left out by the entries fieldtype.
 
 ## Uses

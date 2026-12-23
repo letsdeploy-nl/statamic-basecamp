@@ -14,19 +14,19 @@ Plus the shared section header and section settings. The links themselves have n
 
 ## Files
 
-- `resources/views/sections/asset_with_contact/_asset_with_contact.antlers.html` — wraps the body in `core/section/section`; renders the image, then the Company links.
-- `resources/views/sections/asset_with_contact/_links.antlers.html` — renders the resolved contact channels as list rows: the action label ("Bel ons") with the number or address itself underneath, so visitors who can't call or mail from their device can still read and copy it. Param: `:source`, a `contact` group (the kit passes `company:contact`).
+- `resources/views/sections/asset_with_contact/_asset_with_contact.antlers.html` — wraps the body in `core/section/section` and renders `components/media_list/media_list` (the image and the list) with the Company links as its slot.
+- `resources/views/sections/asset_with_contact/_links.antlers.html` — renders each filled contact channel as a `components/media_list/item` row: the action label ("Call us") with the number or address itself underneath as `meta`, so visitors who can't call or mail from their device can still read and copy it. Param: `:source`, a `contact` group (the kit passes `company:contact`).
 - `resources/fieldsets/sections/asset_with_contact.yaml` — the set fieldset (`import: sections.asset_with_contact`).
-- `resources/css/sections/asset_with_contact/asset-with-contact.css` — BEM block `.asset-with-contact` with `__media`, `__image`, `__list`, `__item`, `__link`, `__text`, `__label`, `__value`, `__icon`; no modifiers.
+- No CSS of its own: the markup and styling are the `media_list` component's (BEM block `.media-list`).
 
 ## Notes
 
-- The rows read "Bel ons", "WhatsApp" and "Mail ons"; a channel that is not filled in gets no row.
-- A channel is only rendered when its source has it.
-- `tel:` links strip everything except digits and `+`; `wa.me` links strip everything except digits (`regex_replace('[^0-9]', '')`). WhatsApp opens in a new tab.
+- The rows read "Call us", "WhatsApp" and "Email us" (in that order); a channel that is not filled in gets no row.
+- The links are built by the shared `{{ href }}` tag from the `link_type` each row passes (`tel`, `whatsapp`, `email`): `tel:` links strip everything except digits and `+`; `wa.me` links strip everything except digits. WhatsApp opens in a new tab.
 - The image honours the asset's focal point: the template passes `image:src:focus_css` as the `--media-focus` custom property, used as `object-position` (default `50% 50%`).
-- Link labels are hard-coded Dutch.
+- "Call us" and "Email us" are English source strings, translated through `lang/nl.json` ("Bel ons", "Mail ons").
 
 ## Uses
 
+- `media_list` — the image, the list and each row.
 - The Company global's `contact` group (`components.contact_details`).

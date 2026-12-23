@@ -1,12 +1,10 @@
 title: Slice
 fields:
-  -
-    handle: slice
+  - handle: slice
     field:
       collections:
         - slices
       max_items: 1
       type: entries
       display: Slice
-  -
-    import: core.section_overrides
+  - import: core.section_overrides

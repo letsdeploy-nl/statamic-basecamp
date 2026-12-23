@@ -1,36 +1,36 @@
-.asset-with-contact {
+.media-list {
     @apply grid grid-cols-1 gap-3 md:grid-cols-5;
 }
 
-.asset-with-contact__media {
+.media-list__media {
     @apply relative min-h-60 overflow-hidden rounded-media md:col-span-3 md:min-h-90 lg:min-h-120;
 }
 
-.asset-with-contact__image {
+.media-list__image {
     @apply absolute inset-0 size-full object-cover;
     object-position: var(--media-focus, 50% 50%);
 }
 
-.asset-with-contact__list {
+.media-list__list {
     @apply space-y-3 md:col-span-2;
 }
 
-.asset-with-contact__link {
-    @apply flex items-center justify-between gap-3 rounded border border-border p-3 transition-colors hover:bg-muted;
+.media-list__link {
+    @apply flex items-center justify-between gap-4 rounded-control border border-border p-3 transition-colors hover:bg-muted;
 }
 
-.asset-with-contact__text {
-    @apply flex min-w-0 flex-col;
+.media-list__text {
+    @apply flex min-w-0 flex-col gap-1;
 }
 
-.asset-with-contact__label {
+.media-list__label {
     @apply font-medium;
 }
 
-.asset-with-contact__value {
+.media-list__meta {
     @apply text-sm break-words text-muted-foreground;
 }
 
-.asset-with-contact__icon {
+.media-list__icon {
     @apply w-6 shrink-0;
 }

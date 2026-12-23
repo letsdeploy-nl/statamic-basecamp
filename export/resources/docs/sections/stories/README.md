@@ -28,7 +28,7 @@ Requires **`embla-carousel`** in the host bundle (`npm install embla-carousel`),
 - **Arrows** sit below the row in the same round style as the reviews carousel. Each is disabled (dimmed) while there is nothing to scroll to in that direction (`canPrev`/`canNext`, refreshed on Embla's `select` and `reInit`); the pair is hidden when everything fits, and starts hidden (`display: none`) until Alpine runs, so without JavaScript only the first photos show.
 - The Embla instance lives in the component's closure, not on Alpine's reactive state, so Alpine never proxies it; `destroy()` tears it down.
 - **Reduced motion:** with `prefers-reduced-motion: reduce` the arrow buttons jump instead of animating. Dragging still follows the pointer.
-- **Accessibility:** the wrapper is a labelled `region` with `aria-roledescription="carousel"`, each slide `aria-roledescription="slide"`; the icon-only buttons carry Dutch `aria-label`s. Image alt text comes from each asset's `alt`.
+- **Accessibility:** the wrapper is a labelled `region` with `aria-roledescription="carousel"`, each slide `aria-roledescription="slide"`; the region is labelled "Photos" and the icon-only buttons "Previous photos" / "Next photos" — English source strings in `{{ trans }}`, translated through `lang/nl.json`. Image alt text comes from each asset's `alt`.
 - Images use the `--radius-media` token (`rounded-media`).
 
 ## Uses

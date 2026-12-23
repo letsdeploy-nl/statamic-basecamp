@@ -7,7 +7,7 @@
         <div class="section__content section__content--width-{{ content_width ?? 'default' }}">
             {{ if header_enabled }}
                 {{ header }}
-                    {{ partial src="core/section_header/variants/{variant}" /}}
+                    {{ partial src="core/section_header/section_header" /}}
                 {{ /header }}
             {{ /if }}
             {{ slot }}

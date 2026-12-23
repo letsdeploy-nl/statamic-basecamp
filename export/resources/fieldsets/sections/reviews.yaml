@@ -1,9 +1,7 @@
 title: Reviews
 fields:
-  -
-    import: core.section_header
-  -
-    handle: reviews_variant
+  - import: core.section_header
+  - handle: reviews_variant
     field:
       type: button_group
       display: Variant
@@ -11,19 +9,15 @@ fields:
       default: masonry
       width: 50
       options:
-        -
-          key: masonry
+        - key: masonry
           value: Masonry
-        -
-          key: carousel
+        - key: carousel
           value: Carousel
-  -
-    handle: reviews_limit
+  - handle: reviews_limit
     field:
       type: integer
-      display: 'Amount of reviews'
-      instructions: 'The newest reviews are shown. For masonry, use a multiple of 3 so the columns stay even.'
+      display: Amount of reviews
+      instructions: The newest reviews are shown. For masonry, use a multiple of 3 so the columns stay even.
       default: 12
       min: 1
-  -
-    import: core.section_settings
+  - import: core.section_settings

@@ -1,13 +1,13 @@
 # Reviews
 
-Google-style review cards (avatar, name, date, Google link, star rating with a verified mark, clamped text with a "Lees verder" toggle and an optional photo) in one of two variants:
+Google-style review cards (avatar, name, date, Google link, star rating with a verified mark, clamped text with a "Read more" toggle and an optional photo) in one of two variants:
 
 - `masonry` (default) — three columns (1 / 2 / 3 at mobile / `md` / `lg`).
 - `carousel` — one looping, full-bleed Embla row (1 / 2 / 3 / 4 / 5 cards at mobile / `sm` / `lg` / `xl` / `2xl`) that moves on to the next review every 6 seconds via `embla-carousel-autoplay`, with previous / pause-play / next buttons centred below it.
 
 ## Usage
 
-It ships in the page builder as the `reviews` set; remove that stanza from `resources/fieldsets/page_builder.yaml` to hide it from editors. It reads a `reviews` collection, which the kit does not ship: the `letsdeploy/statamic-reviews` addon publishes and fills it from Google (the installer's `reviews` module requires it; later, `composer require letsdeploy/statamic-reviews`), or create it yourself with entries carrying `name`, `content`, `stars`, `created_at`, `reviewer_photo_url`, `review_url` and optionally `review_image_urls` (a list of `review_image_url`). The JS lives in the `review_clamp` component and, for the carousel, `resources/js/sections/reviews/reviews.js`, both imported from `resources/js/basecamp.js` (Alpine.js, `embla-carousel` and `embla-carousel-autoplay` required).
+It ships in the page builder as the `reviews` set; remove that stanza from `resources/fieldsets/page_builder.yaml` to hide it from editors. It reads a `reviews` collection, which the kit does not ship: the `letsdeploy/statamic-reviews` addon publishes and fills it from Google (the installer's `reviews` module requires it; later, `composer require letsdeploy/statamic-reviews`), or create it yourself with entries carrying `name`, `content`, `stars`, `created_at`, `reviewer_photo_url`, `review_url` and optionally `review_image_urls` (a list of `review_image_url`). The JS lives in the `review_clamp` component and, for the carousel, `resources/js/sections/reviews/reviews.js`, both imported in the site's `resources/js/site.js` (Alpine.js, `embla-carousel` and `embla-carousel-autoplay` required).
 
 ## Fields
 
@@ -18,9 +18,9 @@ Plus the shared section header and section settings.
 
 ## Files
 
-- `resources/views/sections/reviews/_reviews.antlers.html` — renders nothing without a `reviews` collection (`has_reviews`); otherwise wraps the body in `core/section/section` and includes `review_{reviews_variant}`.
-- `resources/views/sections/reviews/_review_masonry.antlers.html` — loads the `reviews_limit` newest reviews (12 when empty) (`created_at:desc`, only those with `content`) and distributes them over three columns by `index % 3`.
-- `resources/views/sections/reviews/_review_carousel.antlers.html` — the same query as masonry, rendered as Embla slides plus the control buttons.
+- `resources/views/sections/reviews/_reviews.antlers.html` — renders nothing without a `reviews` collection (`has_reviews`); otherwise wraps the body in `core/section/section` and dispatches to `variants/{reviews_variant}` (`masonry` when empty).
+- `resources/views/sections/reviews/variants/_masonry.antlers.html` — loads the `reviews_limit` newest reviews (12 when empty) (`created_at:desc`, only those with `content`) and distributes them over three columns by `index % 3`.
+- `resources/views/sections/reviews/variants/_carousel.antlers.html` — the same query as masonry, rendered as Embla slides plus the control buttons.
 - `resources/views/sections/reviews/_review.antlers.html` — one review card.
 - `resources/js/sections/reviews/reviews.js` — the Alpine `reviewCarousel` component (Embla + Autoplay).
 - `resources/css/sections/reviews/reviews.css` — BEM blocks `.review` (`__header`, `__avatar`, `__meta`, `__name`, `__date`, `__source`, `__source-icon`, `__stars`, `__star`, `__verified`, `__body`, `__content` with `--clamped`, `__image-wrapper`, `__image`, `__toggle`), `.review-masonry` (`__grid`, `__column`) and `.review-carousel` (the root bleeds to the screen edges via `mx-[calc(50%-50vw)]` with `overflow-x-clip` on the parent `.section` against scrollbar overflow; `__viewport`, `__track`, `__slide`, whose `pl-6` is the gap and whose width `(100% - 1.5rem) / --per-view` makes the visible cards fit with 1.5rem inside both screen edges at rest, `__controls`, `__button`, `__icon`).
@@ -28,17 +28,18 @@ Plus the shared section header and section settings.
 
 ## Notes
 
-- **Without the `reviews` collection the section renders nothing**, header included. `has_reviews` is a cascade variable set in `app/Providers/BasecampServiceProvider.php` (`Collection::handleExists('reviews')`), because the collection tag throws on a missing collection. A site that never wants reviews deletes the section: its views, fieldset, stylesheet and script folders, the stanza in `page_builder.yaml` and its lines in `basecamp.css` / `basecamp.js`.
+- **Without the `reviews` collection the section renders nothing**, header included. `has_reviews` is a cascade variable set in `app/Providers/BasecampServiceProvider.php` (`Collection::handleExists('reviews')`), because the collection tag throws on a missing collection. A site that never wants reviews deletes the section: its views, fieldset, stylesheet and script folders, the stanza in `page_builder.yaml` and its lines in `site.css` / `site.js`.
 - Masonry columns are filled round-robin, so reading order runs across columns, not down them.
 - Text is clamped to 5 lines; the toggle only appears when the text overflows (measured while still clamped).
 - Deliberately no "load more": only `reviews_limit` reviews are rendered, which keeps the page light. For masonry, keep it a multiple of 3 so the columns stay even.
 - Avatars and review photos go through Glide as AVIF (avatar 60x60).
-- The date is a `<time>` formatted `d-m-Y` (`datetime` in `Y-m-d`); the toggle reads "Lees verder" / "Lees minder" (hard-coded Dutch).
-- Accessibility: the star row is one `role="img"` labelled "{stars} van 5 sterren, geverifieerd" (the verified mark is part of that label, its children are presentational); the Google link is icon-only, so it carries `aria-label="Bekijk de review van {name} op Google"` with the svg hidden; the toggle is a `type="button"` with `aria-expanded` and `aria-controls` pointing at the text (id via `x-id`).
-- Carousel autoplay pauses while the pointer is over it or focus is inside it, and resumes afterwards. Dragging/swiping or clicking inside the slides (e.g. "Lees verder") stops it for good, as does the pause button; the play button restarts it. Prev/next restart the 6-second timer.
+- The date is a `<time>` printed with `iso_format('L')`, the site locale's short date (`datetime` in `Y-m-d`); the toggle reads "Read more" / "Read less".
+- Every visible string and label is an English source string in `{{ trans }}`, translated through `lang/nl.json` ("Read more" → "Lees verder").
+- Accessibility: the star row is one `role="img"` labelled ":count out of 5 stars, verified" (with `stars`) (the verified mark is part of that label, its children are presentational); the Google link is icon-only, so it carries the `aria-label` "View the review by :name on Google" with the svg hidden; the toggle is a `type="button"` with `aria-expanded` and `aria-controls` pointing at the text (id via `x-id`).
+- Carousel autoplay pauses while the pointer is over it or focus is inside it, and resumes afterwards. Dragging/swiping or clicking inside the slides (e.g. "Read more") stops it for good, as does the pause button; the play button restarts it. Prev/next restart the 6-second timer.
 - Carousel and reduced motion: with `prefers-reduced-motion: reduce` it starts paused, and slides jump instead of animating.
 - Carousel slides stretch to the tallest card, so expanding one review makes the visible row taller.
-- Carousel accessibility: the root is a `region` with `aria-roledescription="carousel"`; each slide is a `group` labelled "{n} van {total}"; the viewport is `aria-live="off"` while playing and `polite` when paused; the pause/play button's label follows its state.
+- Carousel accessibility: the root is a `region` labelled "Reviews" with `aria-roledescription="carousel"`; each slide is a `group` labelled ":current of :total"; the buttons are labelled "Previous review", "Next review" and "Pause reviews" / "Play reviews"; the viewport is `aria-live="off"` while playing and `polite` when paused; the pause/play button's label follows its state.
 - This is a different shape from the `testimonials` section (which uses `components/testimonial`); they are deliberately separate.
 
 ## Uses

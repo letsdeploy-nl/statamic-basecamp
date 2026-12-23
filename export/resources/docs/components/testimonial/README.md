@@ -1,6 +1,6 @@
 # Testimonial
 
-A single testimonial card: avatar, name and role, optional star rating, the quote, and a "Verder lezen" link or "Lees verder" toggle. Rendered by the testimonials section, from inline rows or from a testimonials collection.
+A single testimonial card: avatar, name and role, optional star rating, the quote, and a "Continue reading" link or "Read more" toggle. Rendered by the testimonials section, from inline rows or from a testimonials collection.
 
 ## Usage
 
@@ -19,11 +19,12 @@ Takes no params; reads `name` (or `title`), `role`, `stars`, `content`, `avatar`
 ## Notes
 
 - One fieldset, two sources: the section's inline grid adds `name` and `url` around `import: components.testimonial`; collection entries use `title` and their own permalink as `url`. The template reads `{{ name ?? title }}` and `{{ url }}`, so both shapes render the same.
-- Presence-driven: no `stars` means no star row (a recommendation rather than a review); the row has `role="img"` and an "N van 5 sterren" label.
-- With a `url` the footer shows a "Verder lezen" outline button; without one it shows the "Lees verder" / "Lees minder" toggle, only when the text is actually clamped. The toggle carries `aria-expanded` and `aria-controls` (id via `x-id`).
+- Presence-driven: no `stars` means no star row (a recommendation rather than a review); the row has `role="img"` and a ":count out of 5 stars" label.
+- With a `url` the footer shows a "Continue reading" outline button; without one it shows the "Read more" / "Read less" toggle, only when the text is actually clamped. The toggle carries `aria-expanded` and `aria-controls` (id via `x-id`).
 - Star colour is the `rating` token.
+- The strings are English source strings in `{{ trans }}`, translated through `lang/nl.json` ("Verder lezen", "Lees verder", "Lees minder", ":count van 5 sterren").
 
 ## Uses
 
 - `review_clamp` — the `review` Alpine component (`expanded`, `isClamped`) behind the toggle.
-- `core/button` — the "Verder lezen" link reuses the `.button .button--variant-outline` classes.
+- `core/button` — the "Continue reading" link renders through `core/button/button` (`variant="outline"`, `link_type="url"`).

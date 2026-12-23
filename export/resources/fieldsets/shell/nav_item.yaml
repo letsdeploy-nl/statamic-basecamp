@@ -1,37 +1,31 @@
-title: 'Navigation item'
+title: Navigation item
 fields:
-  -
-    handle: variant
+  - handle: variant
     field:
       type: select
       display: Variant
-      instructions: 'How this link renders inside a dropdown. Top-level items and groups ignore it.'
+      instructions: How this link renders inside a dropdown. Top-level items and groups ignore it.
       default: simple
       width: 50
       options:
-        -
-          key: simple
-          value: 'Simple link'
-        -
-          key: description
-          value: 'Link with description'
-        -
-          key: icon
-          value: 'Icon, title & description'
-  -
-    handle: description
+        - key: simple
+          value: Simple link
+        - key: description
+          value: Link with description
+        - key: icon
+          value: Icon, title & description
+  - handle: description
     field:
       type: textarea
       display: Description
       width: 50
       antlers: true
       if:
-        variant: 'contains_any description,icon'
-  -
-    handle: icon
+        variant: contains_any description,icon
+  - handle: icon
     field:
       type: icon
       display: Icon
       width: 50
       if:
-        variant: 'equals icon'
+        variant: equals icon
