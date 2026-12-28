@@ -44,6 +44,7 @@ renders every row of a `buttons` grid in scope. A single link button, with the `
 - The `basecamp::core.button` fieldset still has a `title` field — it is where editors type the label — but the partial never reads it. Every place that renders a button from content passes it, with the icons around it, as the slot: `{{ partial src="core/button/button" }}{{ prefix_icon }}{{ title }}{{ suffix_icon }}{{ /partial }}` (`_buttons`, the hero overlay, `cta` groups in `location_hours` and the location card, the header actions).
 
 - Close non-pair partial calls (e.g. `{{ partial src="core/button/buttons" /}}`) with `/}}`: otherwise Antlers pairs them with a later `{{ /partial }}` in the same template and swallows everything in between.
+- `{{ href }}` parses Antlers in a field that allows it (`url` has `antlers: true` in `basecamp::core.button` and `basecamp::core.link`) before building the link, so a URL of `{{ company:contact:phone }}` with link type Tel gives `tel:` plus the number. A value passed as a param is used as given.
 
 ## Uses
 

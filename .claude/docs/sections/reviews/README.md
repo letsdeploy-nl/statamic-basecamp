@@ -42,6 +42,7 @@ Plus the shared section header and section settings.
 - Carousel accessibility: the root is a `region` labelled "Reviews" with `aria-roledescription="carousel"`; each slide is a `group` labelled ":current of :total"; the buttons are labelled "Previous review", "Next review" and "Pause reviews" / "Play reviews"; the viewport is `aria-live="off"` while playing and `polite` when paused; the pause/play button's label follows its state.
 - This is a different shape from the `testimonials` section (which uses `components/testimonial`); they are deliberately separate.
 - The carousel's loop wraps its slide in `{{ unless no_results }}`: with no reviews the `collection` tag renders its body once with no entry.
+- The avatar is `reviewer_photo` (the asset the Reviews addon downloads into its `reviews` container) and falls back to `reviewer_photo_url` (the Google URL older syncs stored); with neither, the card shows no avatar.
 
 ## Uses
 

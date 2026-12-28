@@ -2,6 +2,7 @@
 
 namespace Letsdeploy\StatamicBasecamp\Tags;
 
+use Statamic\Fields\Value;
 use Statamic\Tags\Tags;
 
 class Href extends Tags
@@ -65,8 +66,24 @@ class Href extends Tags
         return is_object($entry) && method_exists($entry, 'url') ? $entry->url() : null;
     }
 
+    /**
+     * A param wins over the field in scope. A field that allows Antlers (`antlers: true`, as `url` does)
+     * is parsed first, so `{{ company:contact:phone }}` in a link's URL gives the number, not the tag.
+     */
     private function read(string $key): mixed
     {
-        return $this->params->get($key) ?? $this->context->value($key);
+        if ($this->params->has($key)) {
+            return $this->params->get($key);
+        }
+
+        $value = $this->context->get($key);
+
+        if ($value instanceof Value) {
+            return $this->parser
+                ? $value->antlersValue($this->parser, $this->context->all())
+                : $value->value();
+        }
+
+        return $value;
     }
 }

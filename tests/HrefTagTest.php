@@ -3,6 +3,9 @@
 namespace Letsdeploy\StatamicBasecamp\Tests;
 
 use Statamic\Facades\Antlers;
+use Statamic\Fields\Field;
+use Statamic\Fields\Value;
+use Statamic\Fieldtypes\Text;
 
 class HrefTagTest extends TestCase
 {
@@ -18,6 +21,20 @@ class HrefTagTest extends TestCase
         $this->assertSame('mailto:info@example.com', $this->render('{{ href }}', ['link_type' => 'mail', 'url' => 'info@example.com']));
         $this->assertSame('https://wa.me/31612345678', $this->render('{{ href }}', ['link_type' => 'whatsapp', 'url' => '+31 6 1234 5678']));
         $this->assertSame('https://example.com', $this->render('{{ href }}', ['link_type' => 'url', 'url' => 'https://example.com']));
+    }
+
+    public function test_antlers_in_a_field_that_allows_it_is_parsed(): void
+    {
+        $fieldtype = (new Text)->setField(new Field('url', ['type' => 'text', 'antlers' => true]));
+
+        $context = [
+            'phone' => '+31 20 123 45 67',
+            'url' => new Value('{{ phone }}', 'url', $fieldtype),
+        ];
+
+        $this->assertSame('tel:+31201234567', $this->render('{{ href }}', $context + ['link_type' => 'tel']));
+        $this->assertSame('https://wa.me/31201234567', $this->render('{{ href }}', $context + ['link_type' => 'whatsapp']));
+        $this->assertSame('mailto:+31 20 123 45 67', $this->render('{{ href }}', $context + ['link_type' => 'email']));
     }
 
     public function test_params_win_over_the_context(): void

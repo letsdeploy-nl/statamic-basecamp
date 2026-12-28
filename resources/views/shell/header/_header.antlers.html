@@ -1,4 +1,4 @@
-<header class="sticky top-0 right-0 left-0 z-30 border-b border-border bg-header text-header-foreground" x-data="mobileMenu" x-trap.inert.noscroll.noautofocus="isActive" @keydown.window.escape="isActive && toggleMenu()">
+<header class="sticky top-0 right-0 left-0 z-30 border-b border-current/10 bg-header text-header-foreground" x-data="mobileMenu" x-trap.inert.noscroll.noautofocus="isActive" @keydown.window.escape="isActive && toggleMenu()">
     <div class="mx-auto flex h-header max-w-wide items-center justify-end gap-6 px-gutter xl:gap-12 md:h-header-md md:justify-start">
         <a class="absolute left-1/2 shrink-0 -translate-x-1/2 md:static md:translate-x-0" href="{{ site:url }}">
             {{ partial src="shell/header/logo" /}}

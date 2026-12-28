@@ -1,16 +1,19 @@
 <article x-data="review" x-id="['review-content']" class="space-y-2 rounded-review border border-border bg-card p-3 text-card-foreground">
     <div class="flex items-center gap-3">
-        {{ glide :src="reviewer_photo_url" width="60" height="60" format="avif" }}
-            <img
-                class="h-10 w-10 rounded-full"
-                src="{{ url }}"
-                alt="{{ alt }}"
-                draggable="false"
-                loading="lazy"
-                width="{{ width }}"
-                height="{{ height }}"
-            />
-        {{ /glide }}
+        {{ photo = reviewer_photo ?? reviewer_photo_url }}
+        {{ if photo }}
+            {{ glide :src="photo" width="60" height="60" format="avif" }}
+                <img
+                    class="h-10 w-10 rounded-full"
+                    src="{{ url }}"
+                    alt="{{ alt }}"
+                    draggable="false"
+                    loading="lazy"
+                    width="{{ width }}"
+                    height="{{ height }}"
+                />
+            {{ /glide }}
+        {{ /if }}
         <div class="flex-1">
             <p class="font-medium">{{ name }}</p>
             <time datetime="{{ created_at format="Y-m-d" }}">{{ created_at | iso_format('L') }}</time>

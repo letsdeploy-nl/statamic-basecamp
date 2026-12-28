@@ -47,6 +47,7 @@ Editors build the footer in the Footer global's `columns` replicator. Each set i
 - Logos come from the Brand global (`brand:logo_on_light`, `brand:logo_on_dark`). Their height is the `--footer-logo-height` token (defaults to `--header-logo-height`). A style query on `--footer-scheme`, written as an arbitrary variant on the two `<img>`s (`[@container_style(--footer-scheme:dark)]:hidden` / `:block`) (`light` | `dark`; set it to match when you recolor `--color-footer` — the default `--color-background` follows the page, hence `light` and `dark` in dark mode) picks which one shows. Same rule as the header: with both logos set, both `<img>`s render and the style query switches between them; with only one set (either one), that one shows in both schemes; with neither, the footer shows `site:name` as text (centred, `font-heading`).
 - Copyright reads "Copyright © {registration year} - {current year} - {site name}". The registration year only appears when `company:registration_date` is set.
 - The minimal footer (the `minimal` layout, see the header README) shows no navigation: its only links are the pages picked in the Footer global's `policies` field (privacy statement, terms), which ad platforms expect on a landing page. Without any picked, it shows none.
+- The top border is `border-current/10`, a tint of the footer's own text colour, so it stays a subtle line on a coloured footer as well as on the page surface.
 
 ## Uses
 
