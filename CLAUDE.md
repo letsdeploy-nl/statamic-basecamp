@@ -24,7 +24,7 @@ components and the CSS to match. A site installs it with `composer require` and 
 src/ServiceProvider.php        # view fallback, JSON translations, blueprint fallbacks, publish tag, has_reviews
 src/Tags/                      # the href and json_ld tags
 resources/views/{group}/{name}/   # one folder per component; group = core|components|shell|sections
-resources/views/layout.antlers.html, default.antlers.html, errors/404.antlers.html
+resources/views/layout.antlers.html, minimal.antlers.html (the landing-page layout), default.antlers.html, errors/404.antlers.html
 resources/fieldsets/{group}/   # fieldsets, namespace basecamp:: (basecamp::sections.hero)
 resources/fieldsets/entry/     # blocks a site attaches to a collection: entry.card, entry.settings
 resources/fieldsets/page_builder.yaml   # every section's stanza (basecamp::page_builder)

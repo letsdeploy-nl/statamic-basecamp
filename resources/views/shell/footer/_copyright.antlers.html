@@ -1,0 +1,5 @@
+<p class="text-center">
+    Copyright &copy;
+    {{ if company:registration_date }}{{ company:registration_date | format('Y') }} - {{ /if }}
+    {{ now | format('Y') }} - {{ site:name }}
+</p>

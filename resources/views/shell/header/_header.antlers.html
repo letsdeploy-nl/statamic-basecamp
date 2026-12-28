@@ -1,33 +1,11 @@
 <header class="sticky top-0 right-0 left-0 z-30 border-b border-border bg-header text-header-foreground" x-data="mobileMenu" x-trap.inert.noscroll.noautofocus="isActive" @keydown.window.escape="isActive && toggleMenu()">
-    <div class="mx-auto flex h-header max-w-wide items-center justify-end gap-12 px-gutter md:h-header-md md:justify-start">
-        <a class="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0" href="{{ site:url }}">
-            {{ if brand:logo_on_dark && brand:logo_on_light }}
-                <img
-                    class="h-(--header-logo-height) shrink-0 [@container_style(--header-scheme:dark)]:hidden"
-                    src="{{ brand:logo_on_light:url }}"
-                    draggable="false"
-                    alt="{{ site:name }}"
-                />
-                <img
-                    class="hidden h-(--header-logo-height) shrink-0 [@container_style(--header-scheme:dark)]:block"
-                    src="{{ brand:logo_on_dark:url }}"
-                    draggable="false"
-                    alt="{{ site:name }}"
-                />
-            {{ elseif brand:logo_on_light || brand:logo_on_dark }}
-                <img
-                    class="h-(--header-logo-height) shrink-0"
-                    src="{{ brand:logo_on_light:url ?? brand:logo_on_dark:url }}"
-                    draggable="false"
-                    alt="{{ site:name }}"
-                />
-            {{ else }}
-                <span class="text-lg font-heading">{{ site:name }}</span>
-            {{ /if }}
+    <div class="mx-auto flex h-header max-w-wide items-center justify-end gap-6 px-gutter xl:gap-12 md:h-header-md md:justify-start">
+        <a class="absolute left-1/2 shrink-0 -translate-x-1/2 md:static md:translate-x-0" href="{{ site:url }}">
+            {{ partial src="shell/header/logo" /}}
         </a>
 
         <nav class="hidden h-full md:block" aria-label="{{ trans key="Main menu" }}">
-            <ul class="flex h-full">
+            <ul class="flex h-full whitespace-nowrap">
                 {{ nav:main_nav }}
                 {{ unless no_results }}
                         {{ if children }}
@@ -40,7 +18,7 @@
                                 @mouseleave="close()"
                                 @keydown.escape="close(); $refs.trigger.focus()"
                             >
-                                <div class="flex items-center rounded-button hover:bg-muted data-open:bg-muted" :data-open="isOpen">
+                                <div class="flex items-center rounded-button hover:bg-current/10 data-open:bg-current/10" :data-open="isOpen">
                                     {{ if url }}
                                         <a class="flex items-center gap-1 rounded-button py-2 pr-1 pl-4" href="{{ url }}">
                                             <span>{{ title }}</span>
@@ -91,7 +69,7 @@
                         {{ else }}
                             <li class="flex h-full items-center">
                                 {{ if url }}
-                                    <a class="flex items-center gap-1 rounded-button px-4 py-2 hover:bg-muted" href="{{ url }}">
+                                    <a class="flex items-center gap-1 rounded-button px-4 py-2 hover:bg-current/10" href="{{ url }}">
                                         <span>{{ title }}</span>
                                     </a>
                                 {{ else }}
@@ -104,7 +82,7 @@
             </ul>
         </nav>
 
-        <div class="ml-auto hidden gap-3 lg:flex">
+        <div class="ml-auto hidden gap-3 whitespace-nowrap lg:flex lg:max-xl:[&>*:not(:last-child)]:hidden">
             {{ header:actions }}
                 {{ partial src="core/{type}/{type}" }}{{ prefix_icon }}{{ title }}{{ suffix_icon }}{{ /partial }}
             {{ /header:actions }}

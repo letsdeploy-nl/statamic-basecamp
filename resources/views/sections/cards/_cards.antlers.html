@@ -23,7 +23,9 @@
     {{ else }}
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {{ collection :from="cards_collection" :limit="cards_limit" }}
-                {{ partial src="components/card/card" :variant="cards_variant" :link_label="cards_link_label" /}}
+                {{ unless no_results }}
+                    {{ partial src="components/card/card" :variant="cards_variant" :link_label="cards_link_label" /}}
+                {{ /unless }}
             {{ /collection }}
         </div>
     {{ /if }}

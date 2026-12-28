@@ -37,6 +37,7 @@ Plus the shared section header and section settings.
 - Entry cards read `title`, `excerpt` (falling back to `content`), `featured_image`, `url` and an optional `card_meta` (a field on the collection's blueprint or a computed value) from the entry, the same names the custom grid uses.
 - `cards_link_label` applies to every card in the block. The default "View" is translated through `lang/nl.json`; a typed label is shown as is. The `cover` variant has an arrow only, so the label does not show there.
 - Picked entries are augmented entries, so they render exactly like collection cards; unpublished entries are left out by the entries fieldtype.
+- An empty collection makes Statamic's `collection` tag render its body once with no entry, so the card would show the current page. The collection loop wraps the card in `{{ unless no_results }}`; the section then shows only its header.
 
 ## Uses
 

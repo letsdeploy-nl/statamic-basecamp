@@ -13,9 +13,11 @@
     <div x-ref="viewport" class="overflow-hidden" :aria-live="playing ? 'off' : 'polite'">
         <ul class="flex touch-pan-y touch-pinch-zoom">
             {{ collection:reviews :limit="reviews_limit ?? 12" sort="created_at:desc" content:is_empty="false" }}
-                <li class="min-w-0 shrink-0 grow-0 basis-[calc((100%-(--spacing(6)))/var(--per-view))] pl-6 [--per-view:1] sm:[--per-view:2] lg:[--per-view:3] xl:[--per-view:4] 2xl:[--per-view:5] [&>article]:h-full" role="group" aria-roledescription="slide" aria-label="{{ trans key=":current of :total" :current="count" :total="total_results" }}">
-                    {{ partial src="sections/reviews/review" /}}
-                </li>
+                {{ unless no_results }}
+                    <li class="min-w-0 shrink-0 grow-0 basis-[calc((100%-(--spacing(6)))/var(--per-view))] pl-6 [--per-view:1] sm:[--per-view:2] lg:[--per-view:3] xl:[--per-view:4] 2xl:[--per-view:5] [&>article]:h-full" role="group" aria-roledescription="slide" aria-label="{{ trans key=":current of :total" :current="count" :total="total_results" }}">
+                        {{ partial src="sections/reviews/review" /}}
+                    </li>
+                {{ /unless }}
             {{ /collection:reviews }}
         </ul>
     </div>

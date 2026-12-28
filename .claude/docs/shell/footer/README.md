@@ -14,6 +14,8 @@ Editors build the footer in the Footer global's `columns` replicator. Each set i
 
 ## Files
 
+- `resources/views/shell/footer/_minimal.antlers.html` is the footer of the `minimal` layout: the logo, the site name with the Company address and KVK/BTW numbers, the `footer:policies` links and the copyright line, then the floating action. No columns.
+- `resources/views/shell/footer/_logo.antlers.html` and `_copyright.antlers.html` are the logo and the copyright line, shared by both footers.
 - `resources/views/shell/footer/_footer.antlers.html` renders, in order:
   - the logo: the light and dark `<img>`s when both are set, the one that is set otherwise (alt text is `site:name`), or `site:name` as text without a logo;
   - the column grid, which loops `footer:columns` and dispatches each set to `columns/{type}`;
@@ -25,7 +27,7 @@ Editors build the footer in the Footer global's `columns` replicator. Each set i
 - `resources/views/shell/footer/columns/_nav.antlers.html` renders one column `<div>` per top-level item of the picked navigation. The item title is the heading. Child items render as links, or as plain text when they have no URL.
 - Styling is Tailwind utilities in those views, built on the footer's tokens in `resources/css/theme.css`: `--color-footer` / `--color-footer-foreground` (default `--color-background` / `--color-foreground`, so the footer is the page surface set off by its top border), `--footer-scheme` (`light`, `dark` in a `prefers-color-scheme: dark` media rule) and `--footer-logo-height` (default `--header-logo-height`, falling back to `2rem`). The `<footer>` re-points the ring (`[--color-ring:var(--color-ring-on-surface)]`) so focus stays visible when a site gives the footer a coloured surface. The inner wrapper has `px-gutter` side padding; the grid is one column, two from `md`, and `repeat(auto-fit, minmax(11rem, 1fr))` from `lg`; every column is a `space-y-3` stack under a `font-medium` heading.
 - Related files outside the folder:
-  - `resources/blueprints/globals/footer.yaml`: the Footer global with the `columns` replicator and its four sets.
+  - `resources/blueprints/globals/footer.yaml`: the Footer global with the `columns` replicator and its four sets, and `policies` (an entries field: the pages the minimal footer links to).
   - `stubs/site/content/globals/footer.yaml`: the global set file.
   - `stubs/site/content/navigation/footer_nav.yaml`: the Footer navigation (pages collection, `max_depth: 2`, which matches the heading + links the nav column renders).
 
@@ -44,6 +46,7 @@ Editors build the footer in the Footer global's `columns` replicator. Each set i
 - The opening-hours table hides itself when no day is filled; the opening hours column then renders no heading either.
 - Logos come from the Brand global (`brand:logo_on_light`, `brand:logo_on_dark`). Their height is the `--footer-logo-height` token (defaults to `--header-logo-height`). A style query on `--footer-scheme`, written as an arbitrary variant on the two `<img>`s (`[@container_style(--footer-scheme:dark)]:hidden` / `:block`) (`light` | `dark`; set it to match when you recolor `--color-footer` — the default `--color-background` follows the page, hence `light` and `dark` in dark mode) picks which one shows. Same rule as the header: with both logos set, both `<img>`s render and the style query switches between them; with only one set (either one), that one shows in both schemes; with neither, the footer shows `site:name` as text (centred, `font-heading`).
 - Copyright reads "Copyright © {registration year} - {current year} - {site name}". The registration year only appears when `company:registration_date` is set.
+- The minimal footer (the `minimal` layout, see the header README) shows no navigation: its only links are the pages picked in the Footer global's `policies` field (privacy statement, terms), which ad platforms expect on a landing page. Without any picked, it shows none.
 
 ## Uses
 

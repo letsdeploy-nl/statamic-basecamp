@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="{{ site:short_locale }}" data-site="{{ site:handle }}">
+    <head>
+        {{ partial src="shell/head/head" /}}
+    </head>
+    <body class="flex min-h-dvh flex-col">
+        <a href="#main" class="sr-only focus:not-sr-only">{{ trans key="Skip to content" }}</a>
+
+        {{ partial src="shell/header/minimal" /}}
+
+        <main id="main" tabindex="-1">
+            {{ template_content }}
+        </main>
+
+        {{ partial src="shell/footer/minimal" /}}
+    </body>
+</html>

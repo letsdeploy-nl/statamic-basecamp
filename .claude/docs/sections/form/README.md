@@ -31,6 +31,7 @@ Plus the shared section header and section settings.
 - The `receiver` field only drives the display; mail delivery is configured on the form in the CP.
 - The UI strings are English source strings in `{{ trans }}`, translated through `lang/nl.json`: the success alert ("Thanks, we received your message and will get back to you!"), the error alert ("Something went wrong. Please try again later or give us a call.") and the submit button ("Send" → "Versturen"). "WhatsApp" is a plain string. Field labels come from the form's blueprint.
 - Inputs and alerts use `rounded-control` (the `--radius-control` token), the card `rounded-media`. A focused field takes the `ring` token (`border-ring`, `ring-ring/30`), the same colour as the focus ring elsewhere.
+- Statamic renders a checkboxes or radio field as `<label><input> text</label><br>` per option. `form.css` lays each option label out as a row (`flex items-center gap-2`), sizes the box `size-4` and hides the `<br>`: the field wrapper is a flex column, where each `<br>` became an empty line.
 
 ## Uses
 

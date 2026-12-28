@@ -19,11 +19,22 @@ class ServiceProvider extends AddonServiceProvider
     /** Blueprint groups a site overrides with a file at the normal path (`resources/blueprints/globals/brand.yaml`). */
     private const FALLBACK_BLUEPRINTS = ['globals', 'navigation'];
 
+    /**
+     * One JSON file per language, for the front end and the control panel alike. Registered here and not
+     * in `bootAddon`: Statamic translates a string while it boots, which loads the JSON lines for the
+     * locale, and a path added after that is never read.
+     */
+    public function register(): void
+    {
+        parent::register();
+
+        $this->loadJsonTranslationsFrom($this->path('lang'));
+    }
+
     public function bootAddon(): void
     {
         $this
             ->bootViewFallback()
-            ->bootJsonTranslations()
             ->bootFallbackBlueprints()
             ->bootSitePublishing()
             ->bootReviewsFlag();
@@ -36,14 +47,6 @@ class ServiceProvider extends AddonServiceProvider
     private function bootViewFallback(): self
     {
         View::addLocation($this->path('resources/views'));
-
-        return $this;
-    }
-
-    /** One JSON file per language, for the front end and the control panel alike. */
-    private function bootJsonTranslations(): self
-    {
-        $this->loadJsonTranslationsFrom($this->path('lang'));
 
         return $this;
     }

@@ -1,0 +1,17 @@
+{{ partial src="core/section/section" }}
+    {{ if latitude && longitude && config:services:mapbox:token }}
+        <div
+            class="h-100 overflow-hidden rounded-media border border-border bg-muted md:h-125"
+            x-data="map"
+            data-token="{{ config:services:mapbox:token }}"
+            data-map-style="{{ config:services:mapbox:style ?? 'mapbox://styles/mapbox/streets-v12' }}"
+            data-latitude="{{ latitude }}"
+            data-longitude="{{ longitude }}"
+            data-zoom="{{ zoom ?? 13 }}"
+            data-marker-title="{{ marker_title }}"
+        >
+            <span class="hidden text-primary" x-ref="marker"></span>
+            <div class="size-full" x-ref="map"></div>
+        </div>
+    {{ /if }}
+{{ /partial }}

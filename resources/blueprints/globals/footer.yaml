@@ -82,3 +82,11 @@ tabs:
                             mode: select
                             display: Menu
                             instructions: Leave empty to use the footer navigation (footer_nav).
+      - display: Policies
+        instructions: Pages linked in the minimal footer, such as the privacy statement and the terms and conditions.
+        fields:
+          - handle: policies
+            field:
+              type: entries
+              display: Policies
+              create: false

@@ -33,14 +33,15 @@ just doesn't start from a blank slate.
 
 ## What you get
 
-- **A page builder with 19 sections**, grouped for editors:
+- **A page builder with 20 sections**, grouped for editors:
   - *Intro*: Hero, Page header
   - *Content*: Content, Panels, Asset with links, Stories, Quote, Notice
   - *Lists*: Cards, FAQ, Labels
   - *Social proof*: Testimonials, Logos
-  - *Actions*: Form, Asset with contact, Location hours
+  - *Actions*: Form, Asset with contact, Location hours, Map (needs a Mapbox token)
   - *Addons*: Reviews (needs the Reviews addon)
   - *Advanced*: Slice (reusable blocks), Embed
+- **A minimal layout for landing pages**: logo-only header and a short footer with your policy links. Set `layout: minimal` on a collection.
 - **A header and footer** driven from the control panel: dropdown navigation, a mobile menu, call-to-action
   buttons, and footer columns you compose yourself.
 - **One theme.** Every color, font, width and radius is a token; your site sets the ones it changes.
@@ -84,7 +85,7 @@ just doesn't start from a blank slate.
 4. **Add the npm packages** the components use:
 
    ```bash
-   npm install alpinejs @alpinejs/collapse @alpinejs/focus embla-carousel embla-carousel-autoplay
+   npm install alpinejs @alpinejs/collapse @alpinejs/focus embla-carousel embla-carousel-autoplay mapbox-gl
    ```
 
 5. **Import the stylesheet** in `resources/css/site.css`, after Tailwind, and your own theme after it:
@@ -142,6 +143,7 @@ Everything is overridden the same way: put a file in your site and it replaces t
 | A fieldset | `resources/fieldsets/vendor/basecamp/…`, e.g. `resources/fieldsets/vendor/basecamp/sections/hero.yaml` |
 | The page builder | `resources/fieldsets/vendor/basecamp/page_builder.yaml` |
 | A globals or navigation blueprint | its normal path, e.g. `resources/blueprints/globals/company.yaml` |
+| Tags in the `<head>` (favicons, analytics…) | `resources/views/shell/head/_site.antlers.html` |
 | A script | `Alpine.data('stories', yourFactory)` after `Alpine.plugin(basecamp)` in `site.js` |
 | A translation | `lang/nl.json` in your site |
 

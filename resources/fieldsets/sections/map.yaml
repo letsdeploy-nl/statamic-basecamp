@@ -1,0 +1,35 @@
+title: Map
+fields:
+  - import: basecamp::core.section_header
+  - handle: latitude
+    field:
+      type: float
+      display: Latitude
+      instructions: Find the place on Google Maps, right-click it and copy the coordinates. The first value is the latitude.
+      width: 50
+      validate:
+        - required
+  - handle: longitude
+    field:
+      type: float
+      display: Longitude
+      instructions: The second value of the copied coordinates.
+      width: 50
+      validate:
+        - required
+  - handle: marker_title
+    field:
+      type: text
+      display: Marker title
+      instructions: Text in the popup that opens when the pin is clicked. Leave empty for a pin without a popup.
+      width: 50
+  - handle: zoom
+    field:
+      type: integer
+      display: Zoom
+      instructions: From 1 (the world) to 20 (street level).
+      default: 13
+      min: 1
+      max: 20
+      width: 50
+  - import: basecamp::core.section_settings

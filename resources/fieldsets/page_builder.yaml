@@ -120,6 +120,12 @@ fields:
               instructions: The Company address, contact details and opening hours in one card, with today highlighted and an optional image.
               fields:
                 - import: basecamp::sections.location_hours
+            map:
+              display: Map
+              icon: travel-map
+              instructions: An interactive map with one pin, such as an office or a project location. Needs a Mapbox token.
+              fields:
+                - import: basecamp::sections.map
         addons:
           display: Addons
           instructions: Blocks that need an extra addon installed.

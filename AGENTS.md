@@ -17,6 +17,8 @@ override as little as needed, because an overridden file no longer follows updat
   `resources/fieldsets/vendor/basecamp/page_builder.yaml`.
 - **A globals or navigation blueprint**: its normal path, e.g. `resources/blueprints/globals/company.yaml`.
 - **A token** (color, radius, font, width): `resources/css/theme.css`, inside `@theme { … }`.
+- **Tags in the `<head>`** (favicons, analytics, another addon's loader): `resources/views/shell/head/_site.antlers.html`. Don't copy the layout for this.
+- **A landing-page collection** (logo-only header, short footer with the policy links from the Footer global): `layout: minimal` in the collection's yaml.
 - **A script**: `Alpine.data('name', factory)` after `Alpine.plugin(basecamp)` in `resources/js/site.js`.
 - **A translation**: `lang/nl.json`.
 

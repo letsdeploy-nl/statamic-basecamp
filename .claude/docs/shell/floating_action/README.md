@@ -8,7 +8,7 @@ A single button pinned to the bottom-right corner of every page (unless an entry
 {{ partial src="shell/floating_action/floating_action" /}}
 ```
 
-You don't add this yourself: the footer renders it once, right after the `<footer>`, so it shows on every page that uses the addon's layout. It has no stylesheet: its utilities are in the view.
+You don't add this yourself: the footer (and the minimal footer) renders it once, right after the `<footer>`, so it shows on every page that uses the addon's layout. It has no stylesheet: its utilities are in the view.
 
 Editors configure it in the Floating action global. `type` picks the variant (`whatsapp` by default, or `button`). Per entry, the "Hide floating button" toggle (`hide_floating_action`) in the sidebar turns it off for that page.
 

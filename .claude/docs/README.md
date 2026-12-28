@@ -17,7 +17,7 @@ text renders through the bard loop, and the bard sets render `faq_accordion`, `s
 - `resources/fieldsets/page_builder.yaml` is a Replicator whose sets are organised in **set groups**
   (the CP's "add block" picker shows them as sections): `intro` (hero, page_header), `content`
   (content, panels, asset_with_links, stories, quote, notice), `lists` (cards, faq, labels), `social_proof`
-  (testimonials, logos), `actions` (form, asset_with_contact, location_hours), `addons` (reviews — sets that
+  (testimonials, logos), `actions` (form, asset_with_contact, location_hours, map), `addons` (reviews — sets that
   need another addon installed, so editors see why they can be empty), `advanced` (slice,
   embed). Each section is one stanza (`display`, `icon`, `instructions`,
   `fields: [{import: basecamp::sections.{handle}}]`). Groups are editor-facing only — saved content stores just
@@ -34,7 +34,7 @@ text renders through the bard loop, and the bard sets render `faq_accordion`, `s
   `default.antlers.html` renders the loop inside the layout's `<main>`; `sections/slice/_slice`
   loops the same way.
 - Sections: hero, page_header, logos, asset_with_links, asset_with_contact,
-  labels, slice, cards, reviews, testimonials, content, faq, panels, stories, quote, notice, form, location_hours, embed.
+  labels, slice, cards, reviews, testimonials, content, faq, panels, stories, quote, notice, form, location_hours, map, embed.
 
 ## Section wrapper + slot pattern
 
@@ -162,6 +162,7 @@ and section-header text renders through the bard loop — which is why the bard 
   and navigation **definitions** (`content/…`; `main_nav` max_depth 3, `footer_nav`
   max_depth 2 matching the heading + links its column renders) are content — the CP needs those files to exist;
   a blueprint alone doesn't make a global or nav appear. Trees are written by the CP on first save.
+- **Two layouts, one head.** `layout.antlers.html` (header, footer) and `minimal.antlers.html` (`shell/header/minimal`: logo only; `shell/footer/minimal`: Company address and the Footer global's `policies` links) for landing pages; a collection picks one with Statamic's own `layout:` key, so there is no field and no variant value. Both are a dozen lines around `shell/head/head` (title, canonical, Open Graph, Vite, JSON-LD), which ends with the empty `shell/head/site` a site overrides for favicons, analytics and other addons' loaders. Breadcrumbs render nothing when `current_layout` is `minimal`. The two headers share `_logo`, the two footers `_logo` and `_copyright`; both footers render the floating action.
 - **Main nav: one rule, no variants.** `shell/header/nav/_item` renders every dropdown item at every depth and
   calls itself for children: a link when the item has a `url`, a `<p>` label when it doesn't, plus the
   `description` / `icon` of `basecamp::shell.nav_item` when filled (presence-driven; `nav/_label` is the shared
@@ -253,7 +254,7 @@ and section-header text renders through the bard loop — which is why the bard 
 - Interactivity uses **Alpine.js** plus its **`@alpinejs/collapse`** (FAQ `x-collapse`) and **`@alpinejs/focus`**
   (`x-trap` on the open mobile menu) plugins — `resources/js/basecamp.js` calls `Alpine.plugin(…)` for both, which doesn't break the
   never-import-`alpinejs` rule; the stories section uses
-  **Embla Carousel** and the reviews `carousel` variant Embla plus **`embla-carousel-autoplay`** — all host-bundle deps. 
+  **Embla Carousel** and the reviews `carousel` variant Embla plus **`embla-carousel-autoplay`**; the map section lazy-loads **`mapbox-gl`** (its token comes from the site's `config/services.php`) — all host-bundle deps. 
 - **Images go through one partial, `core/image/image`** — an `<img>` with a WebP `srcset` built by
   Statamic's own `glide` tag (params `:image`, `class`, `sizes`, optional `alt`, `loading`, `ratio`;
   see `.claude/docs/core/image/README.md`). Image fields are plain `assets` fields (`max_files: 1`),

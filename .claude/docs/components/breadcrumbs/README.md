@@ -21,3 +21,4 @@ Takes no params. `sections/page_header` renders it above the `<h1>`.
 - The `<nav>`/`<ol>` open on the `first` iteration and close on the `last` one, inside the loop. Capturing the tag into a variable (`{{ x = {nav:breadcrumbs} }}`) silently renders nothing, so the tag pair is looped directly and gated with loop flags; only the Antlers pairs need to nest, the HTML may span iterations.
 - Colours ride on `currentColor` (opacity only, no explicit colours), so it sits on any band surface.
 - Deliberately no `BreadcrumbList` JSON-LD; that is left to the site or SEO Pro.
+- Renders nothing in the `minimal` layout (`current_layout == 'minimal'`): a trail back to Home would be the one way off a landing page.

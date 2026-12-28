@@ -29,6 +29,7 @@ Plus the shared section header and section settings.
 - The card reads `name ?? title` and `url`, so inline items and collection entries render through the same partial. An entry of a routed collection has a `url`, so its card shows the "Continue reading" link to the entry's page; entries of an unrouted collection get the clamp toggle instead.
 - The card is presence-driven: the star row only renders with `stars`; with a `url` the footer shows a "Continue reading" link, otherwise a "Read more" / "Read less" clamp toggle that only appears when the text overflows. The strings are translated through `lang/nl.json`.
 - The Google `reviews` masonry is a different shape and a separate section.
+- The collection loop wraps the testimonial in `{{ unless no_results }}`: an empty collection renders the tag body once with no entry.
 
 ## Uses
 

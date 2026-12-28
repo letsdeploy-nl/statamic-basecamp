@@ -58,6 +58,7 @@
 
     --color-button: light-dark(oklch(0.6 0.14 152), oklch(0.64 0.15 152));
     --color-button-foreground: oklch(0.98 0 0);
+    --color-button-hover: color-mix(in oklab, var(--color-button) 85%, var(--color-button-foreground));
 
     --color-header: var(--color-background);
     --color-header-foreground: var(--color-foreground);

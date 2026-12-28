@@ -41,6 +41,7 @@ Plus the shared section header and section settings.
 - Carousel slides stretch to the tallest card, so expanding one review makes the visible row taller.
 - Carousel accessibility: the root is a `region` labelled "Reviews" with `aria-roledescription="carousel"`; each slide is a `group` labelled ":current of :total"; the buttons are labelled "Previous review", "Next review" and "Pause reviews" / "Play reviews"; the viewport is `aria-live="off"` while playing and `polite` when paused; the pause/play button's label follows its state.
 - This is a different shape from the `testimonials` section (which uses `components/testimonial`); they are deliberately separate.
+- The carousel's loop wraps its slide in `{{ unless no_results }}`: with no reviews the `collection` tag renders its body once with no entry.
 
 ## Uses
 

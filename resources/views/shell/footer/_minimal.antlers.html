@@ -1,0 +1,23 @@
+<footer class="mt-auto border-t border-border bg-footer text-footer-foreground [--color-ring:var(--color-ring-on-surface)]">
+    <div class="mx-auto max-w-wide space-y-8 px-gutter py-12">
+        {{ partial src="shell/footer/logo" /}}
+
+        <div class="space-y-2">
+            <p class="font-medium">{{ site:name }}</p>
+            {{ partial src="components/contact/address" :source="company:address" /}}
+            {{ partial src="components/contact/business_ids" /}}
+        </div>
+
+        {{ if footer:policies }}
+            <ul class="flex flex-wrap gap-x-6 gap-y-2">
+                {{ footer:policies }}
+                    <li><a href="{{ url }}" class="hover:underline">{{ title }}</a></li>
+                {{ /footer:policies }}
+            </ul>
+        {{ /if }}
+
+        {{ partial src="shell/footer/copyright" /}}
+    </div>
+</footer>
+
+{{ partial src="shell/floating_action/floating_action" /}}
