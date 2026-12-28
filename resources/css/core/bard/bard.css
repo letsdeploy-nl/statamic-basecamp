@@ -40,6 +40,22 @@
         @apply border-l-4 border-border pl-4 italic text-muted-foreground;
     }
 
+    .rich-text table:not([class]) {
+        @apply w-full table-fixed border-collapse text-left;
+    }
+
+    .rich-text :is(th, td):not([class]) {
+        @apply py-2 pr-4 align-top;
+    }
+
+    .rich-text th:not([class]) {
+        @apply border-b border-border font-semibold;
+    }
+
+    .rich-text tr + tr > td:not([class]) {
+        @apply border-t border-border;
+    }
+
     .rich-text :is(strong, b):not([class]) {
         @apply font-semibold;
     }

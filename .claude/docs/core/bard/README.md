@@ -40,6 +40,7 @@ For a Bard field with another handle, loop it yourself and dispatch to the same 
 - The element styles only apply to elements without a `class` (`h2:not([class])` and so on), so classed children like the figure keep the vertical rhythm (`> * + *` spacing) but skip the text styling. A set's root element therefore needs a `class` attribute, or the element styles land on it.
 - An uploaded video file takes priority over the URL. The iframe gets the generic title "Embedded video", translated through `lang/nl.json`.
 - Figure, video player and embed frame use `rounded-media`, the shared `--radius-media` token.
+- Tables from the editor span the full width with equal columns (`w-full table-fixed`), cells top-aligned; header cells and every row after the first get a `border-border` line. A one-row table therefore shows no lines, which is how editors lay lists out in columns.
 
 ## Uses
 
