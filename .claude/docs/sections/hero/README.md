@@ -48,6 +48,7 @@ No section header or section settings: the hero renders its own `<section>`.
 - Keep the file small: a few seconds, 1080p at most, no audio track. It loads on every visit to the page.
 - In the stacked variant the image only rounds its corners (`bleed:rounded-4xl`) from 1600px wide, where it stops spanning the full viewport (`max-w-bleed`). Both numbers are tokens in `resources/css/theme.css`: `--container-bleed` and `--breakpoint-bleed`; keep them equal.
 - Vertical spacing comes from `resources/css/core/section/section.css`: a colored band directly after the hero (`data-section="header"`) hugs it, and a default section before it keeps its gap.
+- The stacked image is framed, not shown at its own proportions: square on mobile, 5:4 from `md` and 1920:1000 from `lg` (`object-cover`, positioned on the asset's focal point through `--hero-focus`). A portrait photo would otherwise push the rest of the page several screens down.
 
 ## Uses
 

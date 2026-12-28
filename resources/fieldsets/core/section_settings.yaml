@@ -20,6 +20,17 @@ fields:
             validate:
               - required
         - import: basecamp::core.pattern
+        - handle: content_width
+          field:
+            options:
+              - key: wide
+                value: Wide
+              - key: narrow
+                value: Narrow
+            type: button_group
+            display: Content width
+            instructions: Leave empty to use the width this section normally has.
+            clearable: true
         - handle: show_advanced
           field:
             type: revealer

@@ -34,3 +34,4 @@ It ships in the page builder as the `logos` set (group Social proof); to hide it
 - **Reduced motion:** the marquee only animates under `motion-safe:` and the slots never roll (`prefers-reduced-motion: reduce`). Without JavaScript the slots show the first four logos.
 - The grid uses 2 columns on small screens and grows to 3 and 4. The slots are always 4 columns; on mobile the cards and logos shrink (`h-16` cards, `h-8` logos, `p-2`, `gap-2`) so the four fit side by side. The grid is a wrapping flex row with `justify-center` and each card sized to exactly one column (`flex-basis` = (100% − gaps) / columns), so a short or last row is centred while full rows keep the same column count. The slots stay a CSS grid (always four cards).
 - Logos render at `h-12` and keep their aspect ratio (`object-contain`).
+- `faded` (toggle, off by default) puts `data-faded` on the wrapper and the logos at `opacity-40`; combine it with `grayscale` for a quiet row of customer logos.

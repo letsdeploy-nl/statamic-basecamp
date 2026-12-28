@@ -1,4 +1,4 @@
-<section class="group/hero" data-section="header" data-variant="stacked">
+<section class="group/hero" data-section="header" data-variant="stacked" style="--hero-focus: {{ image:focus_css }}">
     <div class="mx-auto flex max-w-wide flex-col gap-6 px-gutter py-6 md:py-8 lg:py-16">
         <div class="flex max-w-content flex-col gap-3 text-lg">
             {{ partial src="sections/hero/banner" /}}
@@ -16,7 +16,7 @@
         </div>
     {{ elseif image }}
         <div class="mx-auto max-w-bleed">
-            {{ partial src="core/image/image" :image="image" class="w-full bleed:rounded-4xl" loading="eager" sizes="(min-width: 1600px) 1600px, 100vw" /}}
+            {{ partial src="core/image/image" :image="image" class="aspect-square w-full object-cover [object-position:var(--hero-focus,50%_50%)] md:aspect-5/4 lg:aspect-[1920/1000] bleed:rounded-4xl" loading="eager" sizes="(min-width: 1600px) 1600px, 100vw" /}}
         </div>
     {{ /if }}
 </section>

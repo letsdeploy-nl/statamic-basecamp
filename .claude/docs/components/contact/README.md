@@ -34,3 +34,4 @@ Small contact building blocks — phone/WhatsApp/email links (in that order, ema
 - "KVK number" and "VAT number" are English source strings, translated through `lang/nl.json` ("KVK-nummer", "BTW-nummer").
 - Social, WhatsApp and maps links open in a new tab. The social icons are inline svg in `_socials`.
 - **Outline buttons:** each contact way renders through `core/button/button` with `variant="outline"` and the matching `link_type` (`tel`, `email`, `whatsapp`), its inline svg icon (`phone`, `envelope`, `whatsapp`) before the value in the slot. The list stacks them (`flex flex-col items-start`); the location hours card lays them out in a row.
+- The WhatsApp button is labelled "WhatsApp", not the number: a `wa.me` number has no spaces or plus sign and reads as noise. Phone and email show their value.

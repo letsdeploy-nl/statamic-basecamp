@@ -62,6 +62,13 @@ fields:
       width: 50
       if:
         cards_source: equals collection
+  - handle: cards_empty_text
+    field:
+      type: text
+      display: Empty message
+      instructions: Shown when the collection has no published entries. Leave empty to show nothing.
+      if:
+        cards_source: equals collection
   - handle: cards_items
     field:
       type: grid

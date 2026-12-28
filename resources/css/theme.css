@@ -109,6 +109,7 @@
     --spacing-gutter: calc(3 * var(--spacing));
 
     --radius-media: 0.75rem;
+    --radius-card: var(--radius-media);
     --radius-review: 1rem;
     --radius-button: calc(infinity * 1px);
     --radius-control: 0.5rem;

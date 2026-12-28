@@ -17,7 +17,7 @@ text renders through the bard loop, and the bard sets render `faq_accordion`, `s
 - `resources/fieldsets/page_builder.yaml` is a Replicator whose sets are organised in **set groups**
   (the CP's "add block" picker shows them as sections): `intro` (hero, page_header), `content`
   (content, panels, asset_with_links, stories, quote, notice), `lists` (cards, faq, labels), `social_proof`
-  (testimonials, logos), `actions` (form, asset_with_contact, location_hours, map), `addons` (reviews — sets that
+  (testimonials, logos), `actions` (cta, form, asset_with_contact, location_hours, map), `addons` (reviews — sets that
   need another addon installed, so editors see why they can be empty), `advanced` (slice,
   embed). Each section is one stanza (`display`, `icon`, `instructions`,
   `fields: [{import: basecamp::sections.{handle}}]`). Groups are editor-facing only — saved content stores just
@@ -34,7 +34,7 @@ text renders through the bard loop, and the bard sets render `faq_accordion`, `s
   `default.antlers.html` renders the loop inside the layout's `<main>`; `sections/slice/_slice`
   loops the same way.
 - Sections: hero, page_header, logos, asset_with_links, asset_with_contact,
-  labels, slice, cards, reviews, testimonials, content, faq, panels, stories, quote, notice, form, location_hours, map, embed.
+  labels, slice, cards, reviews, testimonials, content, faq, panels, stories, quote, notice, cta, form, location_hours, map, embed.
 
 ## Section wrapper + slot pattern
 
@@ -50,9 +50,8 @@ Most sections wrap their body in the shared section component:
 emits an optional `#section_id`, and conditionally renders a section header. Those values come from the
 `basecamp::core.section_settings` fieldset (a `settings` group); only the `variant` and `pattern` can be overridden per placement by
 `basecamp::core.section_overrides` (an `overrides` group). The pattern resolves `overrides:pattern ?? settings:pattern`;
-the override is an inlined clearable button group (no default, so empty = keep the slice's pattern). Content width is a developer choice set via a `content_width`
-param on the section partial (`narrow` caps the reading column, `default` is full width) — not an editor
-field; `content` and `form` pass `narrow`. Full-bleed sections like `hero` opt out and render their own `<section>`.
+the override is an inlined clearable button group (no default, so empty = keep the slice's pattern). Content width has a developer default per section, set via a `content_width`
+param on the section partial (`narrow` caps the reading column, `default` is full width; `content`, `form`, `faq`, `quote` and `notice` pass `narrow`), which an editor can override per section with `settings:content_width` (`wide` | `narrow`, a clearable button group: empty keeps the section's own width). Full-bleed sections like `hero` opt out and render their own `<section>`.
 
 **Vertical spacing is rules-only — never a field.** The CSS uses a "space-before" model: each section owns
 only the gap *above* it, so a colored last band sits flush against the footer for free. The one
@@ -96,7 +95,7 @@ and section-header text renders through the bard loop — which is why the bard 
 ## Section header + Bard set rendering
 
 - The section header is one file, `core/section_header/_section_header.antlers.html`; its `variant`
-  (`left` | `narrow` | `split`) is its root's `data-variant`; the children style themselves with `group-data-[variant=…]/section-header:` utilities.
+  (`left` | `center` | `narrow` | `split`) is its root's `data-variant`; the children style themselves with `group-data-[variant=…]/section-header:` utilities.
 - Bard fields declare custom **sets** (buttons, icon_list, opening_hours, video, image, faq, badges,
   plus default text). `core/bard/_bard.antlers.html` loops and dispatches `{{ partial src="core/bard/sets/{type}" }}`
   → `core/bard/sets/_{type}.antlers.html`, so **every bard set view lives in `core/bard/sets/`** — the reason the whole
@@ -139,8 +138,8 @@ and section-header text renders through the bard loop — which is why the bard 
   **Dark mode is pure CSS, OS-driven, no toggle** (deliberate — don't add a `.dark` class or JS):
   `color-scheme: light dark` + `light-dark()` colors; keyword tokens (`--*-scheme`) and
   non-color rules (logos `white_in_dark`) use `@media (prefers-color-scheme: dark)`. No `dark:` utilities in components. `--font-sans` ships as the system sans-serif stack — the addon loads no webfont; a site that wants one loads it itself and sets the token.
-- **Corner radius is four tokens, by role.** `--radius-media` (`rounded-media`: cards, images, videos,
-  the form wrapper, icon chips), `--radius-button` (`rounded-button`: buttons and button-shaped nav
+- **Corner radius is five tokens, by role.** `--radius-media` (`rounded-media`: images, videos, cover cards,
+  the form wrapper), `--radius-card` (`rounded-card`: the default card and its icon chip; defaults to `--radius-media`), `--radius-button` (`rounded-button`: buttons and button-shaped nav
   pills; a full pill by default), `--radius-control` (`rounded-control`: form fields, alerts, dropdown
   items, media-list rows) and `--radius-review` (`rounded-review`: review/testimonial cards). Round icon
   buttons and avatars stay `rounded-full` (they are circles, not a brand choice); the stacked hero's

@@ -1,6 +1,6 @@
 {{ logos_variant = logos_variant ?? 'marquee' }}
 {{ partial src="core/section/section" }}
-    <div class="group/logos" data-variant="{{ logos_variant }}"{{ if grayscale }} data-grayscale{{ /if }}{{ if white_in_dark }} data-white-in-dark{{ /if }}>
+    <div class="group/logos" data-variant="{{ logos_variant }}"{{ if grayscale }} data-grayscale{{ /if }}{{ if faded }} data-faded{{ /if }}{{ if white_in_dark }} data-white-in-dark{{ /if }}>
         {{ partial src="sections/logos/variants/{logos_variant}" /}}
     </div>
 {{ /partial }}

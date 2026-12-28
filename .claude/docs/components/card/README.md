@@ -46,6 +46,8 @@ The section keeps the card fields together as one panel, wherever the blueprint 
 - One file per variant: add a variant by adding `variants/_{name}.antlers.html` with its own utilities, never by branching inside one template.
 - The cover body sets `[--color-ring:var(--color-ring-on-surface)]`, so the focus ring follows the overlay text colour instead of vanishing against the image.
 - The CTA arrow is an inline svg; it is decorative (`aria-hidden`), the title link carries the name.
+- **Placeholder.** A default card without an image and without an icon renders a plain muted square (`bg-muted`, nothing in it) in the image's place, but only shows it when another card in the same grid has an image: the Cards grid is `group/cards`, a real image block carries `data-card-image`, and the placeholder is `hidden group-has-[[data-card-image]]/cards:block`. So one team member without a photo lines up with the others, while a grid of text-only cards stays text-only. It is deliberately empty: an icon read as a missing image and a logo watermark as clutter. The cover variant has no placeholder.
+- **Radius.** The default card, its icon chip and focus ring use `rounded-card` (`--radius-card`, which defaults to `--radius-media`), so a site with large image corners can keep its cards tighter. The cover card is an image and keeps `rounded-media`.
 
 ## Uses
 

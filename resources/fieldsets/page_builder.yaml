@@ -103,6 +103,12 @@ fields:
           display: Actions
           instructions: Get visitors in touch.
           sets:
+            cta:
+              display: Call to action
+              icon: alert-alarm-bell
+              instructions: A title, a short text and buttons in a band of their own, to send visitors to the next step.
+              fields:
+                - import: basecamp::sections.cta
             form:
               display: Form
               instructions: Renders a Statamic form, sends submissions to the selected receiver, and scrolls to the configured container ID.

@@ -17,6 +17,8 @@ fields:
             options:
               - key: left
                 value: Left
+              - key: center
+                value: Centered
               - key: narrow
                 value: Narrow
               - key: split

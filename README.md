@@ -33,12 +33,12 @@ just doesn't start from a blank slate.
 
 ## What you get
 
-- **A page builder with 20 sections**, grouped for editors:
+- **A page builder with 21 sections**, grouped for editors:
   - *Intro*: Hero, Page header
   - *Content*: Content, Panels, Asset with links, Stories, Quote, Notice
   - *Lists*: Cards, FAQ, Labels
   - *Social proof*: Testimonials, Logos
-  - *Actions*: Form, Asset with contact, Location hours, Map (needs a Mapbox token)
+  - *Actions*: Call to action, Form, Asset with contact, Location hours, Map (needs a Mapbox token)
   - *Addons*: Reviews (needs the Reviews addon)
   - *Advanced*: Slice (reusable blocks), Embed
 - **A minimal layout for landing pages**: logo-only header and a short footer with your policy links. Set `layout: minimal` on a collection.

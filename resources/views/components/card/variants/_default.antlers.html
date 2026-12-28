@@ -1,18 +1,20 @@
-<div class="relative isolate flex flex-col overflow-hidden rounded-media border border-border bg-card text-card-foreground{{ if url }} group transition-colors hover:bg-muted{{ /if }}">
+<div class="relative isolate flex flex-col overflow-hidden rounded-card border border-border bg-card text-card-foreground{{ if url }} group transition-colors hover:bg-muted{{ /if }}">
     {{ if featured_image && !icon }}
-        <div class="relative aspect-square overflow-hidden">
+        <div class="relative aspect-square overflow-hidden" data-card-image>
             {{ partial src="core/image/image" :image="featured_image" class="absolute inset-0 size-full object-cover object-center transition-transform group-hover:scale-105" :alt="title" sizes="(min-width: 1200px) 400px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" /}}
         </div>
+    {{ elseif !icon }}
+        <div class="hidden aspect-square bg-muted group-has-[[data-card-image]]/cards:block" aria-hidden="true"></div>
     {{ /if }}
     <div class="flex flex-1 flex-col space-y-2 p-4">
         {{ if icon }}
-            <div class="mb-2 flex size-14 items-center justify-center rounded-media bg-accent text-accent-foreground [&_svg]:size-7">
+            <div class="mb-2 flex size-14 items-center justify-center rounded-card bg-accent text-accent-foreground [&_svg]:size-7">
                 {{ icon }}
             </div>
         {{ /if }}
         {{ if date }}<time class="block text-sm text-muted-foreground" datetime="{{ date format="Y-m-d" }}">{{ date | iso_format('L') }}</time>{{ /if }}
         <h3 class="text-h3 font-heading">
-            {{ if url }}<a href="{{ url }}" class="text-inherit no-underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none! focus-visible:after:rounded-media focus-visible:after:ring-2 focus-visible:after:ring-ring">{{ title }}</a>{{ else }}{{ title }}{{ /if }}
+            {{ if url }}<a href="{{ url }}" class="text-inherit no-underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none! focus-visible:after:rounded-card focus-visible:after:ring-2 focus-visible:after:ring-ring">{{ title }}</a>{{ else }}{{ title }}{{ /if }}
         </h3>
         {{ if excerpt }}
             <p class="line-clamp-3">{{ excerpt }}</p>

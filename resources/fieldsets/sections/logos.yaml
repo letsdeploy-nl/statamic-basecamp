@@ -21,6 +21,12 @@ fields:
       display: Grayscale
       instructions: Render the logos in grayscale for a uniform, muted look.
       width: 50
+  - handle: faded
+    field:
+      type: toggle
+      display: Faded
+      instructions: Show the logos at reduced strength, so the row stays in the background.
+      width: 50
   - handle: white_in_dark
     field:
       type: toggle

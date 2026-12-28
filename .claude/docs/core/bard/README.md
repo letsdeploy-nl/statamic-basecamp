@@ -41,6 +41,7 @@ For a Bard field with another handle, loop it yourself and dispatch to the same 
 - An uploaded video file takes priority over the URL. The iframe gets the generic title "Embedded video", translated through `lang/nl.json`.
 - Figure, video player and embed frame use `rounded-media`, the shared `--radius-media` token.
 - Tables from the editor span the full width with equal columns (`w-full table-fixed`), cells top-aligned; header cells and every row after the first get a `border-border` line. A one-row table therefore shows no lines, which is how editors lay lists out in columns.
+- The `buttons` set wraps its buttons in a `flex flex-wrap gap-3` row, so they sit side by side wherever the rich text is placed: in a panel's text column (a flex column) bare links would each take a line of their own.
 
 ## Uses
 
