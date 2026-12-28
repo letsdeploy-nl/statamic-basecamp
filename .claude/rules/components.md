@@ -55,7 +55,7 @@ update that README. How the components relate is in `.claude/docs/README.md`.
   `{{ trans key="English source string" }}` (params as extra attributes: `{{ trans key=":count out of 5
   stars" :count="stars" }}`), with the Dutch in `lang/nl.json`. English is the addon's default; a site
   with locale `nl` gets Dutch. Dates are `{{ date | iso_format('L') }}` (locale-aware), never a fixed
-  `d-m-Y`. CP labels and instructions in fieldsets are English too and translated in the same file —
+  `d-m-Y`. The names of global sets, navigations, collections and their blueprints (Brand, Company, Header, Footer, Main nav, Slices, Page) are **not** translated: they stay English in a Dutch control panel, so don't add them to `lang/nl.json`. CP labels and instructions in fieldsets are English too and translated in the same file —
   add the Dutch line when you add a field, and keep Dutch examples out of English instructions.
 - **Variants, one rule.** A section's variant field is `{handle}_variant` (`hero_variant`,
   `cards_variant`, `logos_variant`, `reviews_variant`, `notice_variant`), its partials live in

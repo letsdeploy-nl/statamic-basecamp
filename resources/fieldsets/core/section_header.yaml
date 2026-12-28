@@ -8,7 +8,7 @@ fields:
   - handle: header
     field:
       type: group
-      display: Header
+      display: Section header
       if:
         header_enabled: equals true
       fields:
