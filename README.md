@@ -115,6 +115,13 @@ just doesn't start from a blank slate.
    npm run build
    ```
 
+8. **Tell Claude about it** (optional): add this line to your site's `CLAUDE.md`, so Claude Code knows
+   how to override the addon and where its component docs are:
+
+   ```
+   @vendor/letsdeploy/statamic-basecamp/AGENTS.md
+   ```
+
 Fill the globals in the control panel (Brand, Company, Header and Footer), fill the navigations, and
 build your pages: a page without a template of its own uses the page builder.
 
@@ -157,7 +164,7 @@ For a full reskin, set the brand ramp (`--color-brand-50` … `--color-brand-950
 
 A color that differs in dark mode is written as `light-dark(<light>, <dark>)`. The full token list,
 multisite brands and the header/footer logo switch are covered in
-[`resources/docs/theme/README.md`](resources/docs/theme/README.md).
+[`.claude/docs/theme/README.md`](.claude/docs/theme/README.md).
 
 ### The page builder
 
@@ -260,19 +267,19 @@ between sections and the form fields Statamic renders.
 
 ## Documentation
 
-Every component has its own README in `resources/docs/`: usage, fields, files and gotchas. Good
+Every component has its own README in `.claude/docs/`: usage, fields, files and gotchas. Good
 places to start:
 
 | Topic | Read |
 | --- | --- |
-| Tokens, rebranding, dark mode, multisite | [`theme`](resources/docs/theme/README.md) |
-| The page builder | [`core/page_builder`](resources/docs/core/page_builder/README.md) |
-| Section wrapper, variants and spacing | [`core/section`](resources/docs/core/section/README.md) |
-| Header navigation and actions | [`shell/header`](resources/docs/shell/header/README.md) |
-| Footer columns | [`shell/footer`](resources/docs/shell/footer/README.md) |
-| Contact details, address and opening hours | [`components/contact`](resources/docs/components/contact/README.md) |
-| Background patterns | [`core/pattern`](resources/docs/core/pattern/README.md) |
-| Images, `srcset` and `sizes` | [`core/image`](resources/docs/core/image/README.md) |
+| Tokens, rebranding, dark mode, multisite | [`theme`](.claude/docs/theme/README.md) |
+| The page builder | [`core/page_builder`](.claude/docs/core/page_builder/README.md) |
+| Section wrapper, variants and spacing | [`core/section`](.claude/docs/core/section/README.md) |
+| Header navigation and actions | [`shell/header`](.claude/docs/shell/header/README.md) |
+| Footer columns | [`shell/footer`](.claude/docs/shell/footer/README.md) |
+| Contact details, address and opening hours | [`components/contact`](.claude/docs/components/contact/README.md) |
+| Background patterns | [`core/pattern`](.claude/docs/core/pattern/README.md) |
+| Images, `srcset` and `sizes` | [`core/image`](.claude/docs/core/image/README.md) |
 
 ## Updating
 
