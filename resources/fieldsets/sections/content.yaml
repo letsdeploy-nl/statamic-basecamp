@@ -1,0 +1,5 @@
+title: Content
+fields:
+  - import: basecamp::core.section_header
+  - import: basecamp::core.content
+  - import: basecamp::core.section_settings

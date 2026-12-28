@@ -1,0 +1,7 @@
+{{ if icon }}
+    <span class="flex size-12 shrink-0 items-center justify-center rounded-media bg-accent text-accent-foreground transition-colors group-hover/nav-item:bg-accent-foreground group-hover/nav-item:text-accent [&_svg]:size-6">{{ icon }}</span>
+{{ /if }}
+<span class="flex flex-col">
+    <span class="text-foreground{{ if children }} font-semibold{{ elseif description || icon }} font-medium{{ /if }}">{{ title }}</span>
+    {{ if description }}<span class="text-sm text-muted-foreground">{{ description }}</span>{{ /if }}
+</span>

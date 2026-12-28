@@ -1,7 +1,0 @@
-tree:
-  -
-    id: demo-footer-menu
-    title: Menu
-    children:
-      -
-        entry: home

@@ -1,0 +1,8 @@
+title: Embed
+fields:
+  - import: basecamp::core.section_header
+  - handle: code
+    field:
+      type: code
+      display: Code
+  - import: basecamp::core.section_settings

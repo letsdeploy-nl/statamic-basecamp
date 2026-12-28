@@ -1,0 +1,110 @@
+title: Cards
+fields:
+  - import: basecamp::core.section_header
+  - handle: cards_source
+    field:
+      type: button_group
+      display: Source
+      default: collection
+      width: 50
+      options:
+        - key: collection
+          value: Collection
+        - key: entries
+          value: Entries
+        - key: custom
+          value: Custom
+  - handle: cards_variant
+    field:
+      type: select
+      display: Variant
+      instructions: Cover fills the whole card with the image and overlays the title.
+      default: default
+      width: 50
+      options:
+        - key: default
+          value: Default
+        - key: cover
+          value: Cover (image fill)
+  - handle: cards_collection
+    field:
+      max_items: 1
+      type: collections
+      display: Collection
+      if:
+        cards_source: equals collection
+      validate:
+        - required_if:cards_source,collection
+  - handle: cards_entries
+    field:
+      type: entries
+      display: Entries
+      instructions: Pick the entries to show, in this order. They can come from any collection.
+      create: false
+      if:
+        cards_source: equals entries
+      validate:
+        - required_if:cards_source,entries
+  - handle: cards_limit
+    field:
+      type: integer
+      display: Amount of cards
+      instructions: With pagination on, this is the amount of cards per page.
+      min: 1
+      width: 50
+      if:
+        cards_source: equals collection
+  - handle: cards_paginate
+    field:
+      type: toggle
+      display: Pagination
+      instructions: Split the collection into pages, with page links below the cards.
+      width: 50
+      if:
+        cards_source: equals collection
+  - handle: cards_items
+    field:
+      type: grid
+      display: Cards
+      mode: stacked
+      if:
+        cards_source: equals custom
+      fields:
+        - handle: title
+          field:
+            type: text
+            display: Title
+            validate: required
+        - handle: content
+          field:
+            type: bard
+            display: Content
+            instructions: Unlinked cards show it in full with formatting; linked cards show a short plain-text excerpt. Shift+Enter adds a line break, e.g. between street and city.
+            buttons:
+              - bold
+              - italic
+              - anchor
+            remove_empty_nodes: false
+        - handle: featured_image
+          field: basecamp::entry.card.featured_image
+        - handle: icon
+          field: basecamp::entry.card.icon
+        - handle: url
+          field:
+            type: text
+            display: Link
+            instructions: Optional. Makes the whole card a link with an arrow. Leave empty to show the full content and buttons instead.
+            antlers: true
+        - handle: buttons
+          field: basecamp::core.buttons.buttons
+          config:
+            instructions: Shown at the bottom of the card when it has no link.
+            if:
+              url: empty
+  - handle: cards_link_label
+    field:
+      type: text
+      display: Link label
+      instructions: Text next to the arrow on linked cards. Empty shows the default ("View").
+      width: 50
+  - import: basecamp::core.section_settings

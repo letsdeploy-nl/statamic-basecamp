@@ -1,0 +1,5 @@
+title: FAQ
+fields:
+  - import: basecamp::core.section_header
+  - import: basecamp::components.faq
+  - import: basecamp::core.section_settings

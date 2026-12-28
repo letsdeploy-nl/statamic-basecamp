@@ -1,0 +1,17 @@
+title: Labels
+fields:
+  - import: basecamp::core.section_header
+  - handle: labels
+    field:
+      type: grid
+      display: Labels
+      mode: stacked
+      fields:
+        - handle: image
+          field:
+            container: assets
+            max_files: 1
+            type: assets
+            display: Image
+        - import: basecamp::core.link
+  - import: basecamp::core.section_settings

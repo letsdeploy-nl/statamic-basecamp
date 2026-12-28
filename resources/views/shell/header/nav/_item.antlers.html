@@ -1,0 +1,18 @@
+<li>
+    {{ if url }}
+        <a class="group/nav-item flex gap-3 rounded-control hover:bg-muted{{ if icon }} p-3{{ else }} px-3 py-2{{ /if }}" href="{{ url }}"{{ if on_click }} @click="{{ on_click }}"{{ /if }}>
+            {{ partial src="shell/header/nav/label" /}}
+        </a>
+    {{ else }}
+        <p class="flex gap-3{{ if icon }} p-3{{ else }} px-3 py-2{{ /if }}">
+            {{ partial src="shell/header/nav/label" /}}
+        </p>
+    {{ /if }}
+    {{ if children }}
+        <ul class="flex flex-col">
+            {{ children }}
+                {{ partial src="shell/header/nav/item" :on_click="on_click" /}}
+            {{ /children }}
+        </ul>
+    {{ /if }}
+</li>

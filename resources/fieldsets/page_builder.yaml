@@ -1,0 +1,148 @@
+title: Page builder
+fields:
+  - handle: page_builder
+    field:
+      type: replicator
+      display: Page builder
+      collapse: true
+      sets:
+        intro:
+          display: Intro
+          instructions: Opening blocks for the top of a page.
+          sets:
+            hero:
+              display: Hero
+              icon: hero-image-above-text
+              instructions: Large intro section with a title, body text, optional buttons and an image.
+              fields:
+                - import: basecamp::sections.hero
+            page_header:
+              display: Page header
+              icon: shopping-store
+              instructions: Compact header introducing a page with a title, short text and optional buttons.
+              fields:
+                - import: basecamp::sections.page_header
+        content:
+          display: Content
+          instructions: Text and media.
+          sets:
+            content:
+              display: Content
+              icon: fieldtype-textarea
+              instructions: Free-form rich text block for long-form content with formatting and embeds.
+              fields:
+                - import: basecamp::sections.content
+            panels:
+              display: Panels
+              instructions: Stacked panels combining an image with rich-text content.
+              fields:
+                - import: basecamp::sections.panels
+            asset_with_links:
+              display: Asset with links
+              icon: layout-split-right
+              instructions: Image on one side with a list of services or links on the other.
+              fields:
+                - import: basecamp::sections.asset_with_links
+            stories:
+              display: Stories
+              icon: layout-carousel-horizontal
+              instructions: A swipeable row of portrait photos with arrow buttons.
+              fields:
+                - import: basecamp::sections.stories
+            quote:
+              display: Quote
+              icon: quote
+              instructions: One statement or customer quote, set large and italic in a narrow column.
+              fields:
+                - import: basecamp::sections.quote
+            notice:
+              display: Notice
+              icon: alert-warning-exclamation-mark
+              instructions: 'A highlighted message with an icon: info, success, warning or error.'
+              fields:
+                - import: basecamp::sections.notice
+        lists:
+          display: Lists
+          instructions: Grids and lists of items.
+          sets:
+            cards:
+              display: Cards
+              icon: layout-three-columns
+              instructions: Render cards from a collection, or author them by hand.
+              fields:
+                - import: basecamp::sections.cards
+            faq:
+              display: FAQ
+              icon: ai-chat-spark
+              instructions: Accordion of frequently asked questions with rich-text answers.
+              fields:
+                - import: basecamp::sections.faq
+            labels:
+              display: Labels
+              icon: medal-badge-star
+              instructions: Grid of badges or label images, each linking to a destination.
+              fields:
+                - import: basecamp::sections.labels
+        social_proof:
+          display: Social proof
+          instructions: Testimonials and logos.
+          sets:
+            testimonials:
+              display: Testimonials
+              icon: favorite-star
+              instructions: Recommendations and testimonials — pull from a collection or author them by hand. Add a star rating to present one as a review.
+              fields:
+                - import: basecamp::sections.testimonials
+            logos:
+              display: Logos
+              icon: fieldtype-grid
+              instructions: 'Partner or brand logos: an endless scrolling row, a static grid, or slots that roll through the logos.'
+              fields:
+                - import: basecamp::sections.logos
+        actions:
+          display: Actions
+          instructions: Get visitors in touch.
+          sets:
+            form:
+              display: Form
+              instructions: Renders a Statamic form, sends submissions to the selected receiver, and scrolls to the configured container ID.
+              fields:
+                - import: basecamp::sections.form
+            asset_with_contact:
+              display: Asset with contact
+              icon: layout-split-right
+              instructions: 'Image beside the Company contact links: phone, WhatsApp and email.'
+              fields:
+                - import: basecamp::sections.asset_with_contact
+            location_hours:
+              display: Location hours
+              icon: time-clock
+              instructions: The Company address, contact details and opening hours in one card, with today highlighted and an optional image.
+              fields:
+                - import: basecamp::sections.location_hours
+        addons:
+          display: Addons
+          instructions: Blocks that need an extra addon installed.
+          sets:
+            reviews:
+              display: Reviews
+              icon: favorite-star
+              instructions: Shows the newest Google reviews. Needs the Reviews addon (letsdeploy/statamic-reviews); shows nothing without it.
+              fields:
+                - import: basecamp::sections.reviews
+        advanced:
+          display: Advanced
+          instructions: Reusable slices and raw embeds.
+          sets:
+            slice:
+              display: Slice
+              icon: replace
+              instructions: Reuse a slice from the slices collection, with optional overrides.
+              fields:
+                - import: basecamp::sections.slice
+            embed:
+              display: Embed
+              icon: external-link
+              instructions: Drop in raw HTML or third-party embed code (videos, maps, widgets, etc.).
+              fields:
+                - import: basecamp::sections.embed

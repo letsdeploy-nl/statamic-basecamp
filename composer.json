@@ -1,13 +1,14 @@
 {
     "name": "letsdeploy/statamic-basecamp",
+    "type": "statamic-addon",
     "autoload": {
         "psr-4": {
-            "Letsdeploy\\StatamicBasecamp\\Tests\\": "tests"
+            "Letsdeploy\\StatamicBasecamp\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "App\\": "export/app/"
+            "Letsdeploy\\StatamicBasecamp\\Tests\\": "tests"
         }
     },
     "require": {
@@ -17,6 +18,9 @@
         "orchestra/testbench": "^10.8",
         "laravel/pint": "^1.29"
     },
+    "suggest": {
+        "letsdeploy/statamic-reviews": "Fills the reviews collection the Reviews section reads."
+    },
     "config": {
         "allow-plugins": {
             "pixelfear/composer-dist-plugin": true
@@ -25,8 +29,14 @@
     "extra": {
         "statamic": {
             "name": "Basecamp",
+            "slug": "basecamp",
             "description": "Every Statamic summit starts here.",
             "developer": "letsdeploy"
+        },
+        "laravel": {
+            "providers": [
+                "Letsdeploy\\StatamicBasecamp\\ServiceProvider"
+            ]
         }
     },
     "minimum-stability": "dev",

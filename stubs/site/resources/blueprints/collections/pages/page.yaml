@@ -1,0 +1,35 @@
+title: Page
+tabs:
+  main:
+    display: Main
+    sections:
+      - fields:
+          - handle: title
+            field:
+              type: text
+              required: true
+              validate:
+                - required
+      - display: Page builder
+        fields:
+          - import: basecamp::page_builder
+      - display: Listing card
+        instructions: How this entry looks when a Cards section lists it.
+        collapsible: true
+        collapsed: true
+        fields:
+          - import: basecamp::entry.card
+      - display: Entry settings
+        collapsible: true
+        collapsed: true
+        fields:
+          - import: basecamp::entry.settings
+  sidebar:
+    display: Sidebar
+    sections:
+      - fields:
+          - handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: max:200

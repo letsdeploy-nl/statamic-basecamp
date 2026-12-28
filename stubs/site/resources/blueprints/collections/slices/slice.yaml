@@ -1,0 +1,16 @@
+title: Slice
+tabs:
+  main:
+    display: Main
+    sections:
+      - fields:
+          - handle: title
+            field:
+              type: text
+              required: true
+              localizable: false
+              validate:
+                - required
+      - display: Page builder
+        fields:
+          - import: basecamp::page_builder

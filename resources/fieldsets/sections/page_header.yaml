@@ -1,0 +1,31 @@
+title: Page header
+fields:
+  - handle: title
+    field:
+      type: text
+      display: Title
+      antlers: true
+      default: '{{ page.title }}'
+  - import: basecamp::core.intro
+  - import: basecamp::core.buttons
+  - handle: show_reviews
+    field:
+      type: toggle
+      display: Show reviews
+      instructions: Show the review summary of the Reviews addon (letsdeploy/statamic-reviews). Hidden without the addon or when there are no reviews.
+      default: true
+      width: 50
+  - handle: show_badges
+    field:
+      type: toggle
+      display: Show badges
+      instructions: Show the trust badges from the Company global. Hidden when there are no badges.
+      default: true
+      width: 50
+  - handle: show_usps
+    field:
+      type: toggle
+      display: Show selling points
+      instructions: Show the selling points from the Company global after the reviews and badges. Hidden when there are none.
+      default: false
+  - import: basecamp::core.pattern

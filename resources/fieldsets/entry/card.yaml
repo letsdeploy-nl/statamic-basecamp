@@ -1,0 +1,27 @@
+title: Listing card
+fields:
+  - handle: featured_image
+    field:
+      container: assets
+      max_files: 1
+      type: assets
+      display: Image
+      if:
+        icon: empty
+  - handle: icon
+    field:
+      type: icon
+      display: Icon
+      instructions: Optional. Shown as a tinted chip in place of an image.
+      if:
+        featured_image: empty
+  - handle: excerpt
+    field:
+      type: textarea
+      display: Excerpt
+      instructions: Optional. The short text on the card. Leave empty to show the start of the content.
+  - handle: card_meta
+    field:
+      type: text
+      display: Card detail
+      instructions: Optional. A short detail at the bottom of the card, such as a price or a reading time.

@@ -1,0 +1,25 @@
+title: Asset with links
+fields:
+  - import: basecamp::core.section_header
+  - handle: image
+    field:
+      container: assets
+      type: assets
+      max_files: 1
+      display: Image
+  - handle: services
+    field:
+      type: grid
+      display: Services
+      mode: stacked
+      fields:
+        - import: basecamp::core.link
+        - handle: description
+          field:
+            type: markdown
+            display: Description
+            instructions: Optional short description shown under the label.
+            buttons:
+              - bold
+              - italic
+  - import: basecamp::core.section_settings

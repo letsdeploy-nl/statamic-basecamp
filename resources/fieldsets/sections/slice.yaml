@@ -1,0 +1,10 @@
+title: Slice
+fields:
+  - handle: slice
+    field:
+      collections:
+        - slices
+      max_items: 1
+      type: entries
+      display: Slice
+  - import: basecamp::core.section_overrides

@@ -1,0 +1,15 @@
+title: Quote
+fields:
+  - handle: quote
+    field:
+      type: textarea
+      display: Quote
+      instructions: A short statement or customer quote, shown large and italic.
+      validate:
+        - required
+  - handle: cite
+    field:
+      type: text
+      display: Author
+      instructions: Optional name shown below the quote.
+  - import: basecamp::core.section_settings

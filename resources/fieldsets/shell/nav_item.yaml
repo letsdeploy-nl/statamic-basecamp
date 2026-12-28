@@ -1,0 +1,15 @@
+title: Nav item
+fields:
+  - handle: description
+    field:
+      type: textarea
+      display: Description
+      instructions: Optional. A short line shown under the title in a dropdown.
+      width: 50
+      antlers: true
+  - handle: icon
+    field:
+      type: icon
+      display: Icon
+      instructions: Optional. Shows the link as a tile with this icon in a dropdown.
+      width: 50

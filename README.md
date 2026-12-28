@@ -19,17 +19,17 @@
 
 > Every Statamic summit starts here.
 
-Basecamp is a starter kit for **Statamic 6**: a page builder, a library of Antlers components and
-the CSS to match. Install it, set your brand colors, and start building pages.
+Basecamp is an addon for **Statamic 6**: a page builder, a library of Antlers components and the CSS
+to match. Require it, set your brand colors, and start building pages.
 
-It copies everything into your site. From then on the views, fieldsets, styles and scripts are
-your own files: change or delete whatever you like. The kit itself is removed after installing: your
-site does not depend on it, and no `composer update` can change how it looks.
+The addon owns the views, fieldsets, styles and scripts, and it stays installed. Your site holds only
+what is yours: its brand, its content, and the files you chose to override. An override is a file at
+the same path in your site; there is nothing to eject or publish first.
 
 Basecamp is **opinionated, not a bare-bones default**. It ships with the styling we prefer (the
 colors, spacing, type scale and component designs we use ourselves), so a site looks finished from
-the first page. Everything is a token or a file you own, so you can restyle it; it just doesn't start
-from a blank slate.
+the first page. Every value is a token and every file can be overridden, so you can restyle it; it
+just doesn't start from a blank slate.
 
 ## What you get
 
@@ -37,12 +37,13 @@ from a blank slate.
   - *Intro*: Hero, Page header
   - *Content*: Content, Panels, Asset with links, Stories, Quote, Notice
   - *Lists*: Cards, FAQ, Labels
-  - *Social proof*: Reviews, Testimonials, Logos
+  - *Social proof*: Testimonials, Logos
   - *Actions*: Form, Asset with contact, Location hours
+  - *Addons*: Reviews (needs the Reviews addon)
   - *Advanced*: Slice (reusable blocks), Embed
 - **A header and footer** driven from the control panel: dropdown navigation, a mobile menu, call-to-action
   buttons, and footer columns you compose yourself.
-- **One theme file.** Every color, font, width and radius is a token in `resources/css/theme.css`.
+- **One theme.** Every color, font, width and radius is a token; your site sets the ones it changes.
   The font defaults to the system sans-serif stack; set `--font-sans` to use your own.
 - **Dark mode** that follows the visitor's system setting: pure CSS, no toggle, no flash.
 - **Accessibility built in**: visible focus rings, keyboard-operable menus, a skip link, reduced-motion support.
@@ -53,136 +54,188 @@ from a blank slate.
 
 - Statamic 6
 - Tailwind CSS 4, built with Vite
-- Node, for the Vite build. The installer adds the npm packages (`alpinejs`, `@alpinejs/collapse`,
-  `@alpinejs/focus`, `embla-carousel`, `embla-carousel-autoplay`) to your `package.json`
+- Node, for the Vite build
 
 ## Installation
 
-```bash
-php please starter-kit:install letsdeploy/statamic-basecamp
-```
+1. **Require the addon.**
 
-> Installing **overwrites** files at the same paths, including the layout, the
-> default template and the 404 page. Commit your work first.
+   ```bash
+   composer require letsdeploy/statamic-basecamp
+   ```
 
-The installer asks whether you want Google reviews, registers `App\Providers\BasecampServiceProvider` in `bootstrap/providers.php` and
-adds the npm packages the kit needs to your `package.json`.
+2. **Remove the layout, default template and 404 Statamic's scaffold ships**, so the addon's are used.
+   A view in your site always wins over the addon's at the same path:
 
-The kit does not touch your own entry files, so wire it in yourself:
+   ```bash
+   rm resources/views/layout.antlers.html resources/views/default.antlers.html \
+      resources/views/errors/404.antlers.html
+   ```
 
-1. **Import the stylesheets** in `resources/css/site.css`, after Tailwind: the theme first, then the
-   five stylesheets the kit keeps. Everything else is Tailwind utilities in the views, which Tailwind
-   picks up from `resources/views` by itself.
+   Statamic's home page and its `home` template stay as they are until you replace them.
+
+3. **Publish what has to live in your site**: the global sets, the navigations, the `slices`
+   collection and the page and slice blueprints. Existing files are left alone.
+
+   ```bash
+   php artisan vendor:publish --tag=basecamp-site
+   ```
+
+4. **Add the npm packages** the components use:
+
+   ```bash
+   npm install alpinejs @alpinejs/collapse @alpinejs/focus embla-carousel embla-carousel-autoplay
+   ```
+
+5. **Import the stylesheet** in `resources/css/site.css`, after Tailwind, and your own theme after it:
 
    ```css
    @import "tailwindcss";
-
+   @import "../../vendor/letsdeploy/statamic-basecamp/resources/css/basecamp.css";
    @import "./theme.css";
-
-   @import "./core/bard/bard.css";
-   @import "./core/focus/focus.css";
-   @import "./core/pattern/pattern.css";
-   @import "./core/section/section.css";
-   @import "./sections/form/form.css";
    ```
 
-2. **Register the scripts** in `resources/js/site.js`:
+   `basecamp.css` brings the default theme, the addon's few stylesheets and a `@source` for its views
+   (Tailwind does not scan `vendor/` by itself). Create `resources/css/theme.css` for your brand; it
+   may start empty.
+
+6. **Register the scripts** in `resources/js/site.js`:
 
    ```js
    import Alpine from 'alpinejs';
-   import collapse from '@alpinejs/collapse';
-   import focus from '@alpinejs/focus';
-   import { review } from './components/review_clamp/review-clamp.js';
-   import { dropdown, mobileMenu } from './shell/header/header.js';
-   import { marquee, logoSlots } from './sections/logos/logos.js';
-   import { stories } from './sections/stories/stories.js';
-   import { reviewCarousel } from './sections/reviews/reviews.js';
-   import { heroVideo } from './sections/hero/hero.js';
-   import { usps } from './components/social_proof/social-proof.js';
-   import { openingHoursToday } from './components/opening_hours/opening-hours.js';
+   import basecamp from '../../vendor/letsdeploy/statamic-basecamp/resources/js/basecamp.js';
 
-   Alpine.plugin(collapse);
-   Alpine.plugin(focus);
-   Alpine.data('review', review);
-   Alpine.data('dropdown', dropdown);
-   Alpine.data('mobileMenu', mobileMenu);
-   Alpine.data('marquee', marquee);
-   Alpine.data('logoSlots', logoSlots);
-   Alpine.data('stories', stories);
-   Alpine.data('reviewCarousel', reviewCarousel);
-   Alpine.data('heroVideo', heroVideo);
-   Alpine.data('usps', usps);
-   Alpine.data('openingHoursToday', openingHoursToday);
-
+   Alpine.plugin(basecamp);
    Alpine.start();
    ```
 
-   Removing a component later? Delete its lines here too.
-
-3. **Build**:
+7. **Build**:
 
    ```bash
-   npm install
    npm run build
    ```
 
-The kit ships a home page built with the page builder, footer columns and navigation
-trees, so the site renders right away. Fill the globals in the control panel (Brand, Company, Header and Footer) and replace the home page
-with your own.
+Fill the globals in the control panel (Brand, Company, Header and Footer), fill the navigations, and
+build your pages: a page without a template of its own uses the page builder.
 
-The kit is written in English and ships Dutch in `lang/nl.json`, for the site and the control panel
-alike. A site whose locale is `nl` shows Dutch; add a file for any other language.
+The addon is written in English and ships Dutch, for the site and the control panel alike. A site
+whose locale is `nl` shows Dutch; add your own `lang/{locale}.json` for any other language.
 
 For search engines the layout prints a title, a canonical link and basic Open Graph tags. Meta
 descriptions and richer SEO are left to you, for example with SEO Pro.
 
 ## Make it yours
 
+Everything is overridden the same way: put a file in your site and it replaces the addon's.
+
+| To change | Put a file at |
+| --- | --- |
+| A token (color, radius, font…) | `resources/css/theme.css`, inside `@theme { … }` |
+| A view | the same path under `resources/views/`, e.g. `resources/views/sections/hero/_hero.antlers.html` |
+| A fieldset | `resources/fieldsets/vendor/basecamp/…`, e.g. `resources/fieldsets/vendor/basecamp/sections/hero.yaml` |
+| The page builder | `resources/fieldsets/vendor/basecamp/page_builder.yaml` |
+| A globals or navigation blueprint | its normal path, e.g. `resources/blueprints/globals/company.yaml` |
+| A script | `Alpine.data('stories', yourFactory)` after `Alpine.plugin(basecamp)` in `site.js` |
+| A translation | `lang/nl.json` in your site |
+
+Copy the addon's file from `vendor/letsdeploy/statamic-basecamp/resources/` as the starting point.
+Editing a fieldset or blueprint in the control panel writes that same override file for you. An
+overridden file no longer follows the addon's updates, so override as little as you need.
+
 ### Rebrand
 
-Open `resources/css/theme.css`. For a full reskin, change the brand ramp
-(`--color-brand-50` … `--color-brand-950`); the other colors derive from it. For smaller changes,
-set individual tokens:
+For a full reskin, set the brand ramp (`--color-brand-50` … `--color-brand-950`) in your
+`resources/css/theme.css`; the other colors derive from it. For smaller changes, set individual tokens:
 
 ```css
---color-button: light-dark(oklch(0.6 0.14 152), oklch(0.64 0.15 152));
---color-footer: var(--color-brand-950);
---radius-media: 1.5rem;
+@theme {
+    --color-button: light-dark(oklch(0.6 0.14 152), oklch(0.64 0.15 152));
+    --color-footer: var(--color-brand-950);
+    --radius-media: 1.5rem;
+}
 ```
 
 A color that differs in dark mode is written as `light-dark(<light>, <dark>)`. The full token list,
 multisite brands and the header/footer logo switch are covered in
-[`resources/docs/theme/README.md`](export/resources/docs/theme/README.md).
+[`resources/docs/theme/README.md`](resources/docs/theme/README.md).
 
-### Trim
+### The page builder
 
-You probably don't need all 19 sections. Remove the ones you don't use from
-`resources/fieldsets/page_builder.yaml` and delete their folders. Each component's README lists what
-it depends on, so you can see what is safe to remove.
+Your page and slice blueprints import the addon's builder (`import: basecamp::page_builder`), so every
+section is available and new ones arrive with an update.
+
+To hide sections, regroup them or add your own, copy
+`vendor/letsdeploy/statamic-basecamp/resources/fieldsets/page_builder.yaml` to
+`resources/fieldsets/vendor/basecamp/page_builder.yaml` and edit the copy. From then on the builder
+is your file: sections added to the addon later need their stanza added by hand.
 
 ### Add your own section
 
-A section is a view, a fieldset and an entry in the page builder:
+A section is a view, a fieldset and a stanza in your copy of the page builder:
 
 ```
 resources/views/sections/pricing/_pricing.antlers.html
 resources/fieldsets/sections/pricing.yaml
 ```
 
-Add a `pricing` set to `page_builder.yaml` that imports `sections.pricing`. The page builder picks it
-up by its handle; style it with Tailwind utilities in the view.
+```yaml
+pricing:
+  display: Pricing
+  fields:
+    - import: sections.pricing
+```
+
+The page builder renders a set with the view of the same name, whether it is yours or the addon's.
+Style it with Tailwind utilities in the view.
 
 ## Collections
 
-The kit ships the `pages` blueprint and a `slices` collection (reusable page-builder blocks for the
-**Slice** section). The installer offers one extra: the
+The addon provides the `pages` blueprint and a `slices` collection (reusable page-builder blocks for
+the **Slice** section). For the **Reviews** section, add the
 [`letsdeploy/statamic-reviews`](https://github.com/letsdeploy-nl/statamic-reviews) addon, which fills a
-`reviews` collection from Google for the **Reviews** section (it shows nothing without the addon).
+`reviews` collection and the Review global from Google. Both the section and the review summary in the
+hero and page header show nothing without it; the section sits in its own *Addons* group in the page builder.
 
-Anything else (articles, team, vacancies, locations, testimonials) is yours to build. Give a collection's
-blueprint the fields the card reads (`title`, `content`, `featured_image` or `icon`) and the
-**Cards** section lists it; add a `route` and `import: page_builder` for detail pages. The business's
+Anything else (blog, team, vacancies, locations, testimonials) is yours to build. The business's
 address, contact details and opening hours live on the Company global.
+
+### Building a collection's blueprint
+
+Basecamp gives you three blocks to put in a blueprint. Give each its own section, in the order you
+want, between your own fields:
+
+```yaml
+title: Post
+tabs:
+  main:
+    sections:
+      - fields:
+          - handle: title
+            field:
+              type: text
+              required: true
+      - display: Page builder
+        fields:
+          - import: basecamp::page_builder
+      - display: Listing card
+        instructions: How this entry looks when a Cards section lists it.
+        collapsible: true
+        fields:
+          - import: basecamp::entry.card
+      - display: Entry settings
+        collapsible: true
+        fields:
+          - import: basecamp::entry.settings
+```
+
+| Block | Gives the entry | Needed for |
+| --- | --- | --- |
+| `basecamp::page_builder` | the page builder | a detail page (the collection also needs a `route`) |
+| `basecamp::entry.card` | image, icon, excerpt and a detail line | being listed by the **Cards** section |
+| `basecamp::entry.settings` | the "hide floating button" toggle | per-entry settings |
+
+The same works in the control panel's blueprint editor: add a section, name it, and import the
+fieldset. The published page blueprint is exactly this recipe, so change it the same way.
 
 ## How it is organised
 
@@ -207,29 +260,37 @@ between sections and the form fields Statamic renders.
 
 ## Documentation
 
-Every component ships its own README in `resources/docs/`: usage, fields, files and gotchas. Good
+Every component has its own README in `resources/docs/`: usage, fields, files and gotchas. Good
 places to start:
 
 | Topic | Read |
 | --- | --- |
-| Tokens, rebranding, dark mode, multisite | [`theme`](export/resources/docs/theme/README.md) |
-| The page builder | [`core/page_builder`](export/resources/docs/core/page_builder/README.md) |
-| Section wrapper, variants and spacing | [`core/section`](export/resources/docs/core/section/README.md) |
-| Header navigation and actions | [`shell/header`](export/resources/docs/shell/header/README.md) |
-| Footer columns | [`shell/footer`](export/resources/docs/shell/footer/README.md) |
-| Contact details, address and opening hours | [`components/contact`](export/resources/docs/components/contact/README.md) |
-| Background patterns | [`core/pattern`](export/resources/docs/core/pattern/README.md) |
-| Images, `srcset` and `sizes` | [`core/image`](export/resources/docs/core/image/README.md) |
+| Tokens, rebranding, dark mode, multisite | [`theme`](resources/docs/theme/README.md) |
+| The page builder | [`core/page_builder`](resources/docs/core/page_builder/README.md) |
+| Section wrapper, variants and spacing | [`core/section`](resources/docs/core/section/README.md) |
+| Header navigation and actions | [`shell/header`](resources/docs/shell/header/README.md) |
+| Footer columns | [`shell/footer`](resources/docs/shell/footer/README.md) |
+| Contact details, address and opening hours | [`components/contact`](resources/docs/components/contact/README.md) |
+| Background patterns | [`core/pattern`](resources/docs/core/pattern/README.md) |
+| Images, `srcset` and `sizes` | [`core/image`](resources/docs/core/image/README.md) |
 
 ## Updating
 
-Because your site owns the files, updates are never applied for you. To take a fix from a newer
-version, copy the changed files from this repository's `export/` folder into your site and review the
-result with `git diff`. Or re-run `php please starter-kit:install letsdeploy/statamic-basecamp` on a
-branch and `git checkout` the files you want to keep.
+```bash
+composer update letsdeploy/statamic-basecamp
+npm run build
+```
 
-Views and the remaining stylesheets hold no values of their own, only theme tokens, so they can
-always be replaced wholesale. For `theme.css`, compare your copy with the one in this repository: added lines are new tokens to copy in.
+An update changes how your site renders, so read the release notes and look the site over
+afterwards. Files you overrode keep your version; compare them with the addon's when a release
+mentions them.
+
+## Developing against a local copy
+
+With the addon as a Composer `path` repository, Composer symlinks it into `vendor/`, and Vite then
+resolves the addon's npm imports from the addon's own folder instead of your site's `node_modules`.
+Either set `"options": {"symlink": false}` on the repository or add `resolve: { preserveSymlinks: true }`
+to your Vite config.
 
 ## Contributing
 
@@ -239,5 +300,5 @@ vendor/bin/phpunit
 composer pint
 ```
 
-Everything a site receives lives in `export/`, at the path it gets in the site. Components have no
-automated tests; check a change by installing the kit into a fresh Statamic site.
+The unit suite covers the PHP and the addon's wiring. Components have no automated tests; check a
+change by requiring the addon in a fresh Statamic site.
