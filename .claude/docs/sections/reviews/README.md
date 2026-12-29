@@ -43,6 +43,7 @@ Plus the shared section header and section settings.
 - This is a different shape from the `testimonials` section (which uses `components/testimonial`); they are deliberately separate.
 - The carousel's loop wraps its slide in `{{ unless no_results }}`: with no reviews the `collection` tag renders its body once with no entry.
 - The avatar is `reviewer_photo` (the asset the Reviews addon downloads into its `reviews` container) and falls back to `reviewer_photo_url` (the Google URL older syncs stored); with neither (a review added by hand, an anonymous one), the card shows the reviewer's initials in a circle of the same size (`h-10 w-10`, `bg-accent`), as the testimonial card does.
+- The photo is the first of `review_images`, the assets the Reviews addon downloads. The Google URLs older syncs stored (`review_image_urls`) expire and are not read.
 - The Google link in the card's corner only renders when the review has a `review_url`; a review added by hand has none and would otherwise get an empty link.
 
 ## Uses

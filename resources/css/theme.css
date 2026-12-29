@@ -55,10 +55,20 @@
     /* Components */
 
     --color-link: currentColor;
+    --color-link-on-primary: currentColor;
+    --color-link-on-page-header: var(--color-link);
 
     --color-button: light-dark(oklch(0.6 0.14 152), oklch(0.64 0.15 152));
     --color-button-foreground: oklch(0.98 0 0);
     --color-button-hover: color-mix(in oklab, var(--color-button) 85%, var(--color-button-foreground));
+
+    --color-button-on-primary: var(--color-button);
+    --color-button-on-primary-foreground: var(--color-button-foreground);
+    --color-button-on-primary-hover: color-mix(in oklab, var(--color-button-on-primary) 85%, var(--color-button-on-primary-foreground));
+
+    --color-button-on-page-header: var(--color-button);
+    --color-button-on-page-header-foreground: var(--color-button-foreground);
+    --color-button-on-page-header-hover: color-mix(in oklab, var(--color-button-on-page-header) 85%, var(--color-button-on-page-header-foreground));
 
     --color-header: var(--color-background);
     --color-header-foreground: var(--color-foreground);
@@ -82,8 +92,13 @@
 
     --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
     --font-quote: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+    --font-heading: var(--font-sans);
+    --font-heading-settings: normal;
     --font-weight-heading: 600;
+    --font-weight-body: 400;
 
+    --text-body: 1.125rem;
+    --text-body--line-height: 1.6;
     --text-display: 2.25rem;
     --text-display--line-height: 1.1;
     --text-h1: 1.875rem;

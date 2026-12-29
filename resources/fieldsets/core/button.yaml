@@ -82,6 +82,7 @@ fields:
   - handle: prefix_icon
     field:
       type: icon
+      set: icons
       display: Prefix icon
       width: 50
       if:
@@ -89,6 +90,7 @@ fields:
   - handle: suffix_icon
     field:
       type: icon
+      set: icons
       display: Suffix icon
       width: 50
       if:

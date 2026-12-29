@@ -1,0 +1,20 @@
+<div class="relative isolate flex aspect-4/5 flex-col justify-end overflow-hidden rounded-media border border-border bg-card text-card-foreground">
+    {{ if featured_image }}
+        <div class="absolute inset-0 -z-10 overflow-hidden">
+            {{ partial src="core/image/image" :image="featured_image" class="absolute inset-0 size-full object-cover object-center" :alt="title" sizes="(min-width: 1200px) 400px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" /}}
+        </div>
+    {{ /if }}
+    <div data-surface="overlay" class="flex h-full flex-col justify-end space-y-3 p-4{{ if featured_image }} bg-linear-to-t from-overlay/80 via-overlay/60 to-overlay/30 text-overlay-foreground{{ /if }}">
+        <h3 class="text-h3 font-heading">{{ title }}</h3>
+        {{ if address_visible }}{{ partial src="components/contact/address" :source="address" /}}{{ /if }}
+        {{ if note }}<p>{{ note }}</p>{{ /if }}
+        {{ if card_meta }}<p class="font-medium">{{ card_meta }}</p>{{ /if }}
+        {{ if team }}
+            <p><strong class="font-semibold">{{ if team_label }}{{ team_label }}{{ else }}{{ trans key="Team" }}{{ /if }}</strong>: {{ team }}{{ unless first }}{{ if last }} &amp; {{ else }}, {{ /if }}{{ /unless }}{{ title }}{{ /team }}</p>
+        {{ /if }}
+        <div class="flex flex-wrap gap-3 pt-2">
+            {{ if cta:title }}{{ cta }}{{ partial src="core/button/button" }}{{ prefix_icon }}{{ title }}{{ suffix_icon }}{{ /partial }}{{ /cta }}{{ /if }}
+            {{ if url }}{{ partial src="core/button/button" variant="outline" link_type="url" :url="url" }}{{ if link_label }}{{ link_label }}{{ else }}{{ trans key="View" }}{{ /if }}{{ /partial }}{{ /if }}
+        </div>
+    </div>
+</div>

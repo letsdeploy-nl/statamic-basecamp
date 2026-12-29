@@ -15,12 +15,13 @@ override as little as needed, because an overridden file no longer follows updat
   `resources/fieldsets/vendor/basecamp/sections/hero.yaml`.
 - **The page builder** (hide, add or regroup sections):
   `resources/fieldsets/vendor/basecamp/page_builder.yaml`.
-- **A globals or navigation blueprint**: its normal path, e.g. `resources/blueprints/globals/company.yaml`.
+- **A globals or navigation blueprint**: its normal path, e.g. `resources/blueprints/globals/brand.yaml`.
 - **A token** (color, radius, font, width): `resources/css/theme.css`, inside `@theme { … }`.
 - **Tags in the `<head>`** (favicons, analytics, another addon's loader): `resources/views/shell/head/_site.antlers.html`. Don't copy the layout for this.
 - **A landing-page collection** (logo-only header, short footer with the policy links from the Footer global): `layout: minimal` in the collection's yaml.
 - **A script**: `Alpine.data('name', factory)` after `Alpine.plugin(basecamp)` in `resources/js/site.js`.
 - **A translation**: `lang/nl.json`.
+- **The icons editors pick from**: the SVG files in `resources/icons` (the `icons` set every icon field uses).
 
 Check whether an override already exists before assuming the addon's version is what renders.
 
@@ -48,6 +49,9 @@ Give each block its own section in the collection's blueprint, in the order want
 - `basecamp::entry.card`: image, icon, excerpt and a detail line. The Cards section then lists the
   collection (Source → Collection); no views are needed.
 - `basecamp::entry.settings`: the "hide floating button" toggle.
+- `basecamp::entry.article`: a rich-text body and an author (a team member), for a collection whose `template` is
+  `articles/show` (the addon's article page). `php artisan vendor:publish --tag=basecamp-articles`
+  creates such a collection and the Articles global.
 
 ## Adding a section of the site's own
 
@@ -69,5 +73,17 @@ copy as `{{ trans key="…" }}` and links as `{{ href }}`.
 - `vendor/letsdeploy/statamic-basecamp/.claude/docs/theme/README.md`: every token.
 - `vendor/letsdeploy/statamic-basecamp/README.md`: installation and updating.
 
-Business details (address, contact, opening hours, socials) live on the Company global; the header
+Business details live in three places. How customers reach the business (address, contact details,
+opening hours) is the `business_profiles` collection: one entry per place, at least one, and the first
+in the list is the main one. Logos, the about text, socials, badges and selling points are on the Brand
+global; KVK, VAT number and registration date on the Legal global, which also stores an IBAN and a
+registered address for documents such as invoices (no view prints them). There is no Company global. In a view
+read `business_profile:contact:phone` for the main profile, or loop `{{ collection:business_profiles }}`;
+in an email or PDF use the collection tag. See
+`vendor/letsdeploy/statamic-basecamp/.claude/docs/components/business_profile/README.md`. The header
 and footer are filled from the Header and Footer globals and the `main_nav` / `footer_nav` navigations.
+
+People shown on the site are entries of the `team` collection (name, role, photo, short text), never
+users: an article's author, a form's receiver and a business profile's team are picked from it, and a
+Cards section lists it. Users are only for logging in. See
+`vendor/letsdeploy/statamic-basecamp/.claude/docs/components/team/README.md`.

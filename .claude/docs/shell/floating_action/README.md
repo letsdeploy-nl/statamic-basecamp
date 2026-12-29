@@ -22,8 +22,8 @@ Editors configure it in the Floating action global. `type` picks the variant (`w
 
 ## Notes
 
-- The variant is set by the global. With no Floating action global, or with `type` left at `whatsapp`, you get the WhatsApp branch. That branch reads `company:contact:whatsapp` and renders nothing when it is empty.
-- WhatsApp link: `{{ href link_type="whatsapp" :url="company:contact:whatsapp" }}` strips every non-digit from the number and links to `https://wa.me/{digits}`, in a new tab. The link is icon-only, so it carries `aria-label="WhatsApp"`. The icon is an inline `<svg aria-hidden="true">`.
+- The variant is set by the global. With no Floating action global, or with `type` left at `whatsapp`, you get the WhatsApp branch. That branch reads `business_profile:contact:whatsapp` (the main business profile, or the one being viewed) and renders nothing when it is empty.
+- WhatsApp link: `{{ href link_type="whatsapp" :url="business_profile:contact:whatsapp" }}` strips every non-digit from the number and links to `https://wa.me/{digits}`, in a new tab. The link is icon-only, so it carries `aria-label="WhatsApp"`. The icon is an inline `<svg aria-hidden="true">`.
 - The custom button gets its `href` from the shared `{{ href }}` tag (`src/Tags/Href.php`, see `core/button`), which follows the link fieldset's `link_type`:
   - `tel` gives `tel:`, with everything except digits and `+` stripped.
   - `email` gives `mailto:`.
@@ -38,5 +38,5 @@ Editors configure it in the Floating action global. `type` picks the variant (`w
 
 - `theme` — the `--color-whatsapp`, `--color-button` and `--radius-button` tokens.
 - The `{{ href }}` tag (`src/Tags/Href.php`) — both links.
-- The Company global: the WhatsApp variant reads `company:contact:whatsapp` (from `basecamp::components.contact_details`).
+- `business_profile` — the WhatsApp variant reads `business_profile:contact:whatsapp` (from `basecamp::components.contact_details`).
 - `basecamp::core.link` (fieldset): the custom button's `link_type`, `label`, `url` and `entry` fields.

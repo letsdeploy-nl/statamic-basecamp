@@ -1,0 +1,23 @@
+[data-surface='primary'] {
+    --color-button: var(--color-button-on-primary);
+    --color-button-foreground: var(--color-button-on-primary-foreground);
+    --color-button-hover: var(--color-button-on-primary-hover);
+    --color-link: var(--color-link-on-primary);
+    --color-ring: var(--color-ring-on-surface);
+}
+
+[data-surface='page-header'] {
+    --color-button: var(--color-button-on-page-header);
+    --color-button-foreground: var(--color-button-on-page-header-foreground);
+    --color-button-hover: var(--color-button-on-page-header-hover);
+    --color-link: var(--color-link-on-page-header);
+}
+
+[data-surface='footer'] {
+    --color-ring: var(--color-ring-on-surface);
+}
+
+[data-surface='overlay'] {
+    --color-ring: var(--color-ring-on-surface);
+    --color-success: currentColor;
+}

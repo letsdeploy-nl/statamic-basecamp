@@ -8,8 +8,9 @@ fields:
       fields:
         - handle: icon
           field:
-            default: checkmark
+            default: check
             type: icon
+            set: icons
             display: Icon
             width: 50
         - handle: icon_variant

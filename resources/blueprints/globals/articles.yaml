@@ -1,0 +1,66 @@
+title: Articles
+tabs:
+  main:
+    display: Main
+    sections:
+      - display: Beside the article
+        instructions: A card beside every article, with the author and a way to get in touch. Leave both fields empty to hide it.
+        fields:
+          - handle: sidebar_variant
+            field:
+              type: button_group
+              default: default
+              display: Variant
+              options:
+                - key: default
+                  value: Default
+                - key: primary
+                  value: Primary
+                - key: secondary
+                  value: Secondary
+          - handle: sidebar_text
+            field:
+              type: textarea
+              display: Text
+              instructions: One or two lines, such as an invitation to ask a question.
+          - handle: sidebar_button
+            field:
+              type: group
+              display: Button
+              fields:
+                - import: basecamp::core.button
+      - display: Image
+        fields:
+          - handle: image_whole
+            field:
+              type: toggle
+              default: false
+              display: Show the whole image
+              instructions: By default an article's image is cropped to the height of its title block, like a page header. Turn this on when the images have text in them, such as flyers, so nothing is cut off.
+      - display: Table of contents
+        fields:
+          - handle: contents
+            field:
+              type: toggle
+              default: false
+              display: Table of contents
+              instructions: Lists an article's headings beside the text. Only shows on articles with three or more headings.
+      - display: After every article
+        instructions: A slice shown under every article, such as a Cards section with more articles on the background and in the card style of your choice. Leave empty to show the three latest other articles.
+        fields:
+          - handle: after_article
+            field:
+              type: entries
+              collections:
+                - slices
+              max_items: 1
+              mode: select
+              display: Slice
+      - display: Sharing
+        fields:
+          - handle: share
+            field:
+              type: toggle
+              default: false
+              display: Share links
+              instructions: Show links to share the article on WhatsApp, LinkedIn, Facebook and X.

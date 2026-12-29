@@ -25,6 +25,8 @@ The layout already does this, and `header.js` is registered by the addon's `reso
 
 ## Notes
 
+- **A site adds its own item to the header** (a cart icon, a language switch) in `resources/views/shell/header/_site.antlers.html`. The addon's file is empty on purpose and renders after the actions; a site never has to copy `_header` for this, the same idea as `shell/head/_site`.
+
 - An empty navigation makes Statamic's `nav` tag render its body once with no data, so both nav loops (`_header`, `_sidenav`) wrap their body in `{{ unless no_results }}`: no blank menu item.
 - A parent item's link and chevron toggle are separate elements (the link navigates, the button opens the dropdown) wrapped in one `<div>`, which carries the hover/open pill so both read as one control.
 - The bar (the `max-w-wide` `<div>` inside the `<header>`) is not positioned, so the dropdowns (`absolute w-full`) and the mobile logo resolve against the sticky `<header>` and span the full viewport width rather than the `max-w-wide` bar.

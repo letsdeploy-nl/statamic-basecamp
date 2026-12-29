@@ -18,12 +18,14 @@ Pass `content_width="narrow"` to cap the column at reading width (the content, f
 
 ## Files
 
-- `resources/views/core/section/_section.antlers.html` — the `<section>` with `data-section="{variant}"` and its surface utilities (`data-[section=primary]:bg-primary …`, `data-[section=secondary]:bg-secondary …`; the `primary` band also re-points `--color-ring`), the inner wrapper (`max-w-wide`, `px-gutter` side padding — the `--spacing-gutter` token) and the content column (`data-width="default|narrow"` from `content_width`; `narrow` is `max-w-content`); renders `core/section_header/section_header` when `header_enabled` is on, then the slot.
+- `resources/views/core/section/_section.antlers.html` — the `<section>` with `data-section="{variant}"` and its surface utilities (`data-[section=primary]:bg-primary …`, `data-[section=secondary]:bg-secondary …`; the variant is held in `section_variant`, never `variant`, because a variable set here is visible to everything in the slot and a button without its own variant would pick it up; the `primary` band also carries `data-surface="primary"`, where `core/surface` re-points the button and the focus ring), the inner wrapper (`max-w-wide`, `px-gutter` side padding — the `--spacing-gutter` token) and the content column (`data-width="default|narrow"` from `content_width`; `narrow` is `max-w-content`); renders `core/section_header/section_header` when `header_enabled` is on, then the slot.
 - `resources/css/core/section/section.css` — only the vertical spacing between sections, keyed on the `data-section` attribute (`default` | `primary` | `secondary` on this wrapper, `header` on the hero and page header). It stays a stylesheet because the gap depends on the *preceding sibling*, which a utility on the element can't express. Everything else is inline in the view.
 - `resources/fieldsets/core/section_settings.yaml` — fieldset `basecamp::core.section_settings`: a `settings` group with `variant` (`default` | `primary` | `secondary`, default `default`), `pattern` (imported from `basecamp::core.pattern`) and, behind a `show_advanced` revealer, `section_id`.
 - `resources/fieldsets/core/section_overrides.yaml` — fieldset `basecamp::core.section_overrides`: an `overrides` group with a clearable `variant` and a clearable `pattern` button group (same options as `basecamp::core.pattern`, inlined because it has no default: empty means use the slice's own pattern). Imported by the slice section so one placement can recolour a reused slice.
 
 ## Notes
+
+- The section header renders only when it has a title, an intro or buttons. `header_enabled` defaults to on, so a section without header content would otherwise get an empty element and, through the wrapper's `space-y-9`, extra space above its body.
 
 - Variant precedence: `overrides:variant`, then `settings:variant`, then `default`. `data-section` is always emitted.
 - Pattern precedence: `overrides:pattern`, then `settings:pattern`. Independent of the variant, so a coloured slice recoloured to `default` needs its override pattern set to `none` to drop the motif.

@@ -1,7 +1,7 @@
 {{ if hours:monday || hours:tuesday || hours:wednesday || hours:thursday || hours:friday || hours:saturday || hours:sunday }}
     {{ days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] }}
     <table class="w-full"{{ if highlight_today }} x-data="openingHoursToday"{{ /if }}>
-        {{ if caption }}<caption class="text-left font-medium">{{ trans key="Opening hours" }}</caption>{{ /if }}
+        {{ if caption }}<caption class="text-left font-medium">{{ if reachable }}{{ trans key="Reachable" }}{{ else }}{{ trans key="Opening hours" }}{{ /if }}</caption>{{ /if }}
         {{ days }}
             {{ if hours[value] }}
                 <tr class="group/row{{ if list }} border-b border-border{{ /if }} data-today:bg-muted data-today:font-semibold" data-day="{{ value }}">

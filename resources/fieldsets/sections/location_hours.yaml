@@ -1,4 +1,4 @@
-title: Location hours
+title: Business profile section
 fields:
   - import: basecamp::core.section_header
   - handle: image

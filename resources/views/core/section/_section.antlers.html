@@ -1,14 +1,18 @@
 {{ pattern = overrides:pattern ?? settings:pattern }}
+{{ section_variant = overrides:variant ?? settings:variant ?? 'default' }}
 <section
-    data-section="{{ overrides:variant ?? settings:variant ?? 'default' }}"
-    class="relative isolate has-[[data-bleed]]:overflow-x-clip data-[section=primary]:bg-primary data-[section=primary]:text-primary-foreground data-[section=primary]:[--color-ring:var(--color-ring-on-surface)] data-[section=secondary]:bg-secondary data-[section=secondary]:text-secondary-foreground{{ if pattern && pattern != 'none' }} pattern pattern--{{ pattern }}{{ /if }}"
+    data-section="{{ section_variant }}"
+    {{ if section_variant == 'primary' }}data-surface="primary"{{ /if }}
+    class="relative isolate has-[[data-bleed]]:overflow-x-clip data-[section=primary]:bg-primary data-[section=primary]:text-primary-foreground data-[section=secondary]:bg-secondary data-[section=secondary]:text-secondary-foreground{{ if pattern && pattern != 'none' }} pattern pattern--{{ pattern }}{{ /if }}"
     {{ if settings:section_id }}id="{{ settings:section_id }}"{{ /if }}
 >
     <div class="mx-auto max-w-wide px-gutter">
         <div data-width="{{ settings:content_width ?? content_width ?? 'default' }}" class="space-y-9 data-[width=default]:w-full data-[width=wide]:w-full data-[width=narrow]:mx-auto data-[width=narrow]:max-w-content">
             {{ if header_enabled }}
                 {{ header }}
-                    {{ partial src="core/section_header/section_header" /}}
+                    {{ if title || intro || buttons }}
+                        {{ partial src="core/section_header/section_header" /}}
+                    {{ /if }}
                 {{ /header }}
             {{ /if }}
             {{ slot }}

@@ -4,14 +4,18 @@ fields:
   - handle: receiver
     field:
       max_items: 1
-      type: users
+      type: entries
+      collections:
+        - team
+      mode: select
       display: Receiver
+      instructions: The team member shown above the form, with their photo.
       width: 50
   - handle: receiver_note
     field:
       type: text
       display: Receiver note
-      instructions: Short line under the receiver's name, e.g. "Questions? Just send me a message."
+      instructions: Short line under the receiver's name, e.g. "Questions? Just send me a message." Leave empty to show their role.
       width: 50
       if:
         receiver: not empty

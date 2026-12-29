@@ -1,0 +1,43 @@
+title: Business profile
+fields:
+  - handle: address_visible
+    field:
+      type: toggle
+      default: true
+      display: Show address to customers
+      instructions: Turn off for a business customers cannot visit. The address and its route link are hidden, and the opening hours read as the hours you can be reached.
+  - import: basecamp::components.address
+  - handle: contact
+    field:
+      type: group
+      display: Contact
+      fields:
+        - import: basecamp::components.contact_details
+  - import: basecamp::components.opening_hours
+  - handle: note
+    field:
+      type: textarea
+      display: Note
+      instructions: Optional. One practical line, such as where to park.
+  - handle: team
+    field:
+      type: entries
+      collections:
+        - team
+      mode: select
+      display: Team
+      instructions: Optional. The team members who work here, listed on this profile's card.
+      width: 66
+  - handle: team_label
+    field:
+      type: text
+      display: Team label
+      instructions: Optional. The word before the names, such as "Stylists".
+      width: 33
+  - handle: cta
+    field:
+      type: group
+      display: Button
+      instructions: Optional. Shown with this profile, such as a booking link.
+      fields:
+        - import: basecamp::core.button

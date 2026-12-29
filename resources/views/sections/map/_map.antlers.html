@@ -1,17 +1,14 @@
 {{ partial src="core/section/section" }}
-    {{ if latitude && longitude && config:services:mapbox:token }}
-        <div
-            class="h-100 overflow-hidden rounded-media border border-border bg-muted md:h-125"
-            x-data="map"
-            data-token="{{ config:services:mapbox:token }}"
-            data-map-style="{{ config:services:mapbox:style ?? 'mapbox://styles/mapbox/streets-v12' }}"
-            data-latitude="{{ latitude }}"
-            data-longitude="{{ longitude }}"
-            data-zoom="{{ zoom ?? 13 }}"
-            data-marker-title="{{ marker_title }}"
-        >
-            <span class="hidden text-primary" x-ref="marker"></span>
-            <div class="size-full" x-ref="map"></div>
-        </div>
+    {{ if has_map && latitude && longitude }}
+        <a href="{{ static_map:directions :latitude="latitude" :longitude="longitude" }}" target="_blank" rel="noopener" class="relative block aspect-square overflow-hidden rounded-media border border-border bg-muted md:aspect-12/5" aria-label="{{ if marker_title }}{{ trans key="Open :place in Google Maps" :place="marker_title" }}{{ else }}{{ trans key="Open in Google Maps" }}{{ /if }}">
+            <picture>
+                <source media="(min-width: 768px)" srcset="{{ static_map :latitude="latitude" :longitude="longitude" :zoom="zoom" width="1200" height="500" }}">
+                <img src="{{ static_map :latitude="latitude" :longitude="longitude" :zoom="zoom" width="600" height="600" }}" alt="" class="absolute inset-0 size-full object-cover" loading="lazy" decoding="async">
+            </picture>
+            <span class="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-full flex-col items-center gap-1 text-primary">
+                {{ if marker_title }}<span class="rounded-control bg-card px-3 py-1 text-sm font-medium text-card-foreground shadow-md">{{ marker_title }}</span>{{ /if }}
+                <svg class="size-10 drop-shadow-md" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="currentColor" d="M128 252.6C128 148.4 214 64 320 64C426 64 512 148.4 512 252.6C512 371.9 391.8 514.9 341.6 569.4C329.8 582.2 310.1 582.2 298.3 569.4C248.1 514.9 127.9 371.9 127.9 252.6zM320 320C355.3 320 384 291.3 384 256C384 220.7 355.3 192 320 192C284.7 192 256 220.7 256 256C256 291.3 284.7 320 320 320z"/></svg>
+            </span>
+        </a>
     {{ /if }}
 {{ /partial }}

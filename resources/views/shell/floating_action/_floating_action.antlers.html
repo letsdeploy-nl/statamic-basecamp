@@ -13,9 +13,9 @@
             {{ /unless }}
         {{ /floating_action:button }}
     {{ else }}
-        {{ if company:contact:whatsapp }}
+        {{ if business_profile:contact:whatsapp }}
             <a
-                href="{{ href link_type="whatsapp" :url="company:contact:whatsapp" }}"
+                href="{{ href link_type="whatsapp" :url="business_profile:contact:whatsapp" }}"
                 target="_blank"
                 aria-label="WhatsApp"
                 class="fixed right-3 bottom-3 z-20 h-16 w-16 rounded-full bg-whatsapp p-2 text-whatsapp-foreground shadow-lg hover:bg-whatsapp/75"

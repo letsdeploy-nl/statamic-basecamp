@@ -1,10 +1,10 @@
-<footer class="mt-auto border-t border-current/10 bg-footer text-footer-foreground [--color-ring:var(--color-ring-on-surface)]">
+<footer data-surface="footer" class="mt-auto border-t border-current/10 bg-footer text-footer-foreground">
     <div class="mx-auto max-w-wide space-y-8 px-gutter py-12">
         {{ partial src="shell/footer/logo" /}}
 
         <div class="space-y-2">
             <p class="font-medium">{{ site:name }}</p>
-            {{ partial src="components/contact/address" :source="company:address" /}}
+            {{ if business_profile:address_visible }}{{ partial src="components/contact/address" :source="business_profile:address" /}}{{ /if }}
             {{ partial src="components/contact/business_ids" /}}
         </div>
 

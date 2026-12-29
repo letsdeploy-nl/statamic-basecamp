@@ -34,10 +34,10 @@ tabs:
                           field:
                             type: markdown
                             display: Text
-                            instructions: Leave empty to use the company info text.
+                            instructions: Leave empty to use the about text of the Brand global.
                     contact:
                       display: Contact
-                      instructions: The Company address, contact details and opening hours. KVK and VAT numbers show when filled on the Company global.
+                      instructions: The address, contact details and opening hours of every business profile. KVK and VAT numbers show when filled on the Legal global.
                       fields:
                         - handle: heading
                           field:
@@ -64,7 +64,7 @@ tabs:
                             width: 50
                     opening_hours:
                       display: Opening hours
-                      instructions: The Company opening hours. Shows nothing when no day is filled.
+                      instructions: The opening hours of the business profile. With several profiles it lists them.
                       fields:
                         - handle: heading
                           field:

@@ -3,11 +3,16 @@
 namespace Letsdeploy\StatamicBasecamp;
 
 use Illuminate\Support\Facades\View;
+use Statamic\Contracts\Entries\Entry as EntryContract;
 use Statamic\Facades\Blueprint;
 use Statamic\Facades\Cascade;
 use Statamic\Facades\Collection;
+use Statamic\Facades\Entry;
+use Statamic\Facades\Icon;
+use Statamic\Facades\Site;
 use Statamic\Facades\YAML;
 use Statamic\Providers\AddonServiceProvider;
+use Statamic\Statamic;
 
 class ServiceProvider extends AddonServiceProvider
 {
@@ -29,6 +34,7 @@ class ServiceProvider extends AddonServiceProvider
         parent::register();
 
         $this->loadJsonTranslationsFrom($this->path('lang'));
+        $this->mergeConfigFrom($this->path('config/basecamp.php'), 'basecamp');
     }
 
     public function bootAddon(): void
@@ -37,7 +43,10 @@ class ServiceProvider extends AddonServiceProvider
             ->bootViewFallback()
             ->bootFallbackBlueprints()
             ->bootSitePublishing()
-            ->bootReviewsFlag();
+            ->bootIconSet()
+            ->bootReviewsFlag()
+            ->bootBusinessProfiles()
+            ->bootSiteLanguage();
     }
 
     /**
@@ -71,23 +80,90 @@ class ServiceProvider extends AddonServiceProvider
 
     /**
      * What has to live in the site. `vendor:publish --tag=basecamp-site` copies the global sets, the
-     * navigations, the slices collection and the page and slice blueprints. It does not overwrite a
-     * file that exists unless `--force` is passed.
+     * navigations, the slices collection and the page and slice blueprints. `--tag=basecamp-articles` adds a blog: the articles collection, its
+     * blueprint and the Articles global. Neither overwrites a file that exists unless `--force` is passed.
      */
     private function bootSitePublishing(): self
     {
         $this->publishes([$this->path('stubs/site') => base_path()], 'basecamp-site');
+        $this->publishes([$this->path('stubs/articles') => base_path()], 'basecamp-articles');
 
         return $this;
     }
 
     /**
      * `{{ collection:reviews }}` throws when the collection doesn't exist. It comes from the optional
-     * letsdeploy/statamic-reviews addon, so the Reviews section checks `has_reviews` first.
+     * letsdeploy/statamic-reviews addon, so the Reviews section checks `has_reviews` first. `has_map` tells the Map section whether
+     * a MAPBOX_TOKEN is set, without exposing the token to views.
      */
     private function bootReviewsFlag(): self
     {
-        Cascade::hydrated(fn ($cascade) => $cascade->set('has_reviews', Collection::handleExists('reviews')));
+        Cascade::hydrated(function ($cascade) {
+            $cascade->set('has_reviews', Collection::handleExists('reviews'));
+            $cascade->set('has_map', filled(config('basecamp.mapbox.token')));
+        });
+
+        return $this;
+    }
+
+    /**
+     * Every icon field picks from the `icons` set: the SVG files in the site's `resources/icons`. The
+     * addon ships no icons, so without that folder the set is Statamic's own.
+     */
+    private function bootIconSet(): self
+    {
+        $directory = resource_path('icons');
+
+        Icon::register('icons', is_dir($directory) ? $directory : statamic_path('resources/svg/icons'));
+
+        return $this;
+    }
+
+    /**
+     * How customers reach the business lives on the entries of the `business_profiles` collection.
+     * `business_profile` is the one a page needs when it needs a single one: the profile being viewed,
+     * otherwise the first in the collection's order. `has_business_profiles` guards the collection tag.
+     */
+    private function bootBusinessProfiles(): self
+    {
+        Cascade::hydrated(function ($cascade) {
+            $exists = Collection::handleExists('business_profiles');
+
+            $cascade->set('has_business_profiles', $exists);
+
+            if (! $exists) {
+                return;
+            }
+
+            $content = $cascade->content();
+
+            $cascade->set(
+                'business_profile',
+                $content instanceof EntryContract && $content->collectionHandle() === 'business_profiles'
+                    ? $content
+                    : Entry::query()
+                        ->where('collection', 'business_profiles')
+                        ->where('site', Site::current()->handle())
+                        ->where('published', true)
+                        ->orderBy('order')
+                        ->first()
+            );
+        });
+
+        return $this;
+    }
+
+    /**
+     * Statamic sets the site's language only on its own front-end route. A 404 from any other route
+     * (a missing Glide image, for one) renders the same layout, so it gets the language here.
+     */
+    private function bootSiteLanguage(): self
+    {
+        Cascade::hydrated(function () {
+            if (! Statamic::isCpRoute()) {
+                app()->setLocale(Site::current()->lang());
+            }
+        });
 
         return $this;
     }

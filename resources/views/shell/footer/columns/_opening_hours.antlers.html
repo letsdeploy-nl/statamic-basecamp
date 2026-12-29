@@ -1,6 +1,30 @@
-{{ if company:opening_hours:monday || company:opening_hours:tuesday || company:opening_hours:wednesday || company:opening_hours:thursday || company:opening_hours:friday || company:opening_hours:saturday || company:opening_hours:sunday }}
-    <div class="space-y-3">
-        <p class="font-medium">{{ if heading }}{{ heading }}{{ else }}{{ trans key="Opening hours" }}{{ /if }}</p>
-        {{ partial src="components/opening_hours/table" :hours="company:opening_hours" /}}
-    </div>
+{{ if has_business_profiles }}
+    {{ collection:business_profiles as="profiles" }}
+        {{ if total_results > 1 }}
+            <div class="space-y-3">
+                <p class="font-medium">{{ if heading }}{{ heading }}{{ else }}{{ trans key="Opening hours" }}{{ /if }}</p>
+                <ul class="space-y-3">
+                    {{ profiles }}
+                        <li class="space-y-1">
+                            {{ if url }}
+                                <a href="{{ url }}" class="hover:underline">{{ title }}</a>
+                            {{ else }}
+                                <p class="font-medium">{{ title }}</p>
+                                {{ partial src="components/opening_hours/table" :hours="opening_hours" /}}
+                            {{ /if }}
+                        </li>
+                    {{ /profiles }}
+                </ul>
+            </div>
+        {{ else }}
+            {{ profiles }}
+                {{ if opening_hours:monday || opening_hours:tuesday || opening_hours:wednesday || opening_hours:thursday || opening_hours:friday || opening_hours:saturday || opening_hours:sunday }}
+                    <div class="space-y-3">
+                        <p class="font-medium">{{ if heading }}{{ heading }}{{ elseif address_visible }}{{ trans key="Opening hours" }}{{ else }}{{ trans key="Reachable" }}{{ /if }}</p>
+                        {{ partial src="components/opening_hours/table" :hours="opening_hours" /}}
+                    </div>
+                {{ /if }}
+            {{ /profiles }}
+        {{ /if }}
+    {{ /collection:business_profiles }}
 {{ /if }}

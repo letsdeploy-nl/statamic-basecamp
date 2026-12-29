@@ -1,0 +1,5 @@
+@utility font-heading {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    font-variation-settings: var(--font-heading-settings);
+}

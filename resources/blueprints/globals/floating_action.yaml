@@ -10,7 +10,7 @@ tabs:
               type: button_group
               display: Action type
               default: whatsapp
-              instructions: WhatsApp shows the round icon button using the company WhatsApp number. Custom button shows a labelled pill with your own icon and link.
+              instructions: WhatsApp shows the round icon button using the WhatsApp number of the main business profile. Custom button shows a labelled pill with your own icon and link.
               options:
                 - key: whatsapp
                   value: WhatsApp
@@ -28,4 +28,5 @@ tabs:
                 - handle: icon
                   field:
                     type: icon
+                    set: icons
                     display: Icon

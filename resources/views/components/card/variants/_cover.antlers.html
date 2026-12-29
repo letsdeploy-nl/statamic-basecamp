@@ -4,7 +4,7 @@
             {{ partial src="core/image/image" :image="featured_image" class="absolute inset-0 size-full object-cover object-center transition-transform group-hover:scale-105" :alt="title" sizes="(min-width: 1200px) 400px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" /}}
         </div>
     {{ /if }}
-    <div class="flex items-end justify-between gap-3 bg-linear-to-t from-overlay/70 via-overlay/30 to-transparent p-4 pt-16 text-overlay-foreground [--color-ring:var(--color-ring-on-surface)]">
+    <div data-surface="overlay" class="flex items-end justify-between gap-3 bg-linear-to-t from-overlay/70 via-overlay/30 to-transparent p-4 pt-16 text-overlay-foreground">
         <div class="space-y-1">
             {{ if date }}<time class="block text-sm text-overlay-foreground/80" datetime="{{ date format="Y-m-d" }}">{{ date | iso_format('L') }}</time>{{ /if }}
             <h3 class="text-h3 font-heading">

@@ -1,0 +1,13 @@
+{{ minutes = content | bard_text | strip_tags | word_count | divide:200 | ceil }}
+<div data-article-meta class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+    {{ author }}
+        <span class="flex items-center gap-2 font-medium">
+            {{ if featured_image }}
+                <img src="{{ glide :src="featured_image" width="80" height="80" fit="crop_focal" format="webp" }}" width="80" height="80" alt="" class="size-8 rounded-full object-cover" decoding="async">
+            {{ /if }}
+            {{ title }}
+        </span>
+    {{ /author }}
+    {{ if date }}<time class="opacity-70" datetime="{{ date format="Y-m-d" }}">{{ date | iso_format('LL') }}</time>{{ /if }}
+    {{ if minutes > 1 }}<span class="opacity-70">{{ trans key=":count min read" :count="minutes" }}</span>{{ /if }}
+</div>

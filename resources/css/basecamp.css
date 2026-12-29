@@ -2,8 +2,10 @@
 
 @import "./core/bard/bard.css";
 @import "./core/focus/focus.css";
+@import "./core/heading/heading.css";
 @import "./core/pattern/pattern.css";
 @import "./core/section/section.css";
+@import "./core/surface/surface.css";
 @import "./sections/form/form.css";
 
 @source "../views";

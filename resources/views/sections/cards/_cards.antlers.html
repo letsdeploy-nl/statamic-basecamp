@@ -12,9 +12,9 @@
             {{ /cards_entries }}
         </div>
     {{ elseif cards_paginate }}
-        {{ collection :from="cards_collection" :limit="cards_limit" paginate="true" }}
+        {{ collection :from="cards_collection" :id:not="page:id" :limit="cards_limit" paginate="true" }}
             {{ if no_results }}
-                {{ if cards_empty_text }}<p class="text-center text-lead">{{ cards_empty_text }}</p>{{ /if }}
+                {{ if cards_empty_text }}<p class="text-center md:text-lead">{{ cards_empty_text }}</p>{{ /if }}
             {{ else }}
                 <div class="group/cards grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {{ entries }}
@@ -25,9 +25,9 @@
             {{ /if }}
         {{ /collection }}
     {{ else }}
-        {{ collection :from="cards_collection" :limit="cards_limit" as="cards" }}
+        {{ collection :from="cards_collection" :id:not="page:id" :limit="cards_limit" as="cards" }}
             {{ if no_results }}
-                {{ if cards_empty_text }}<p class="text-center text-lead">{{ cards_empty_text }}</p>{{ /if }}
+                {{ if cards_empty_text }}<p class="text-center md:text-lead">{{ cards_empty_text }}</p>{{ /if }}
             {{ else }}
                 <div class="group/cards grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {{ cards }}

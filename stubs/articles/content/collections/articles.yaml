@@ -1,0 +1,14 @@
+title: Articles
+template: articles/show
+route: '/blog/{slug}'
+date: true
+sort_dir: desc
+date_behavior:
+  past: public
+  future: private
+revisions: false
+inject:
+  seo:
+    description: '@seo:excerpt'
+    og_type: article
+    image: '@seo:featured_image'

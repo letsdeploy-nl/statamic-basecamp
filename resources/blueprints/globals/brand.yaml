@@ -23,3 +23,40 @@ tabs:
               display: Logo (darkmode)
               localizable: false
               width: 50
+      - display: About
+        fields:
+          - handle: info
+            field:
+              type: markdown
+              display: About text
+              instructions: A short text about the business, shown in the footer's About column.
+      - display: Socials
+        instructions: The brand's social accounts, shown wherever socials appear (footer, contact blocks).
+        fields:
+          - import: basecamp::components.socials
+      - display: Badges
+        instructions: Trust badges and quality marks used as social proof. Toggle them on per hero or page header, or drop them into rich text via the Badges block.
+        fields:
+          - handle: badges
+            field:
+              type: grid
+              display: Badges
+              mode: stacked
+              reorderable: true
+              add_row: Add badge
+              fields:
+                - handle: image
+                  field:
+                    container: assets
+                    max_files: 1
+                    type: assets
+                    display: Image
+                    validate: required
+                - import: basecamp::core.link
+      - display: Selling points
+        instructions: Short USPs shown with a check mark after the reviews and badges. Toggle them on per hero or page header.
+        fields:
+          - handle: usps
+            field:
+              type: list
+              display: Selling points

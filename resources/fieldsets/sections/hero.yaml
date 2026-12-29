@@ -38,7 +38,6 @@ fields:
     field:
       type: markdown
       display: Content
-      default: '{{ page.content }}'
       antlers: true
   - handle: buttons
     field:

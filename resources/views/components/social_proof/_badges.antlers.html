@@ -1,6 +1,6 @@
-{{ if company:badges }}
+{{ if brand:badges }}
     <div class="flex flex-wrap items-center gap-4">
-        {{ company:badges }}
+        {{ brand:badges }}
             {{ if entry || url }}
                 <a
                     class="no-underline"
@@ -14,6 +14,6 @@
             {{ else }}
                 <img class="h-12 object-contain md:h-14" src="{{ image }}" alt="{{ label }}" />
             {{ /if }}
-        {{ /company:badges }}
+        {{ /brand:badges }}
     </div>
 {{ /if }}

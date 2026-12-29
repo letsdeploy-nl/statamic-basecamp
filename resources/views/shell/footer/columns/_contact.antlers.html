@@ -1,8 +1,25 @@
+{{ column_address = show_address }}
+{{ column_hours = show_opening_hours }}
 <div class="space-y-3">
     <p class="font-medium">{{ if heading }}{{ heading }}{{ else }}{{ trans key="Contact" }}{{ /if }}</p>
-    {{ if show_address }}{{ partial src="components/contact/address" :source="company:address" /}}{{ /if }}
-    {{ partial src="components/contact/business_ids" /}}
-    {{ partial src="components/contact/contact" :source="company:contact" /}}
-    {{ if show_opening_hours }}{{ partial src="components/opening_hours/table" :hours="company:opening_hours" caption="true" /}}{{ /if }}
+    {{ if has_business_profiles }}
+        {{ collection:business_profiles as="profiles" }}
+            {{ several = total_results > 1 }}
+            {{ profiles }}
+                <div class="space-y-3">
+                    {{ if several }}
+                        <p class="font-medium">{{ if url }}<a href="{{ url }}" class="hover:underline">{{ title }}</a>{{ else }}{{ title }}{{ /if }}</p>
+                    {{ /if }}
+                    {{ if column_address && address_visible }}{{ partial src="components/contact/address" :source="address" /}}{{ /if }}
+                    {{ unless several }}{{ partial src="components/contact/business_ids" /}}{{ /unless }}
+                    {{ partial src="components/contact/contact" :source="contact" /}}
+                    {{ if column_hours }}{{ partial src="components/opening_hours/table" :hours="opening_hours" caption="true" :reachable="!address_visible" /}}{{ /if }}
+                </div>
+            {{ /profiles }}
+            {{ if several }}{{ partial src="components/contact/business_ids" /}}{{ /if }}
+        {{ /collection:business_profiles }}
+    {{ else }}
+        {{ partial src="components/contact/business_ids" /}}
+    {{ /if }}
     {{ if show_socials }}{{ partial src="components/contact/socials" /}}{{ /if }}
 </div>

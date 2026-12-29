@@ -1,5 +1,25 @@
 {{ partial src="core/section/section" }}
     {{ partial src="components/media_list/media_list" }}
-        {{ partial src="sections/asset_with_contact/links" :source="company:contact" /}}
+        {{ if has_business_profiles }}
+            {{ collection:business_profiles as="profiles" }}
+                {{ if total_results > 1 }}
+                    {{ profiles }}
+                        {{ if contact:phone }}
+                            {{ partial src="components/media_list/item" link_type="tel" :url="contact:phone" :label="('Call' | trans) + ' ' + title" :meta="contact:phone" /}}
+                        {{ /if }}
+                        {{ if contact:whatsapp }}
+                            {{ partial src="components/media_list/item" link_type="whatsapp" :url="contact:whatsapp" label="WhatsApp {title}" :meta="contact:whatsapp" /}}
+                        {{ /if }}
+                        {{ if contact:email }}
+                            {{ partial src="components/media_list/item" link_type="email" :url="contact:email" :label="('Email' | trans) + ' ' + title" :meta="contact:email" /}}
+                        {{ /if }}
+                    {{ /profiles }}
+                {{ else }}
+                    {{ profiles }}
+                        {{ partial src="sections/asset_with_contact/links" :source="contact" /}}
+                    {{ /profiles }}
+                {{ /if }}
+            {{ /collection:business_profiles }}
+        {{ /if }}
     {{ /partial }}
 {{ /partial }}

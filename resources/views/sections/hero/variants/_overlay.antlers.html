@@ -1,4 +1,4 @@
-<section class="group/hero relative overflow-hidden py-20 [--color-ring:var(--color-ring-on-surface)] [--color-success:currentColor] md:py-40 lg:py-60" data-section="header" data-variant="overlay" style="--hero-focus: {{ image:focus_css }}">
+<section class="group/hero relative overflow-hidden py-20 md:py-40 lg:py-60" data-section="header" data-surface="overlay" data-variant="overlay" style="--hero-focus: {{ image:focus_css }}">
     {{ if video }}
         {{ partial src="sections/hero/video" /}}
     {{ else }}
@@ -10,7 +10,7 @@
     <div class="relative mx-auto flex max-w-wide flex-col gap-4 px-gutter text-overlay-foreground">
         {{ partial src="sections/hero/banner" /}}
         <h1 class="text-h2 font-heading lg:text-display">{{ title }}</h1>
-        <div class="max-w-narrow text-lead">
+        <div class="max-w-narrow md:text-lead">
             {{ content }}
         </div>
         <div class="flex flex-wrap gap-3">

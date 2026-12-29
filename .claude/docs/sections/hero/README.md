@@ -16,8 +16,8 @@ It ships in the page builder as the `hero` set; to hide it from editors, remove 
 - `image` — one image (assets container `assets`); rendered through `core/image/image` with `loading="eager"`.
 - `video` — optional video asset (assets container `assets`, one file, mp4 or webm). Replaces the image; the image becomes its poster.
 - `show_reviews` — show the review summary of the Reviews addon, `letsdeploy/statamic-reviews` (default on; hidden without the addon or when there are no reviews).
-- `show_badges` — show the trust badges from the Company global (default on; hidden when there are no badges).
-- `show_usps` — show the selling points from the Company global after the reviews and badges (default off; hidden when there are none).
+- `show_badges` — show the trust badges from the Brand global (default on; hidden when there are no badges).
+- `show_usps` — show the selling points from the Brand global after the reviews and badges (default off; hidden when there are none).
 
 No section header or section settings: the hero renders its own `<section>`.
 
@@ -35,11 +35,11 @@ No section header or section settings: the hero renders its own `<section>`.
 ## Notes
 
 - The field is `hero_variant`, in line with the other sections' prefixed variant fields (`cards_variant`, `logos_variant`, `reviews_variant`). Heroes saved under the former `variant` handle keep rendering: the view falls back to `variant`, then to `overlay`.
-- The overlay variant re-points `--color-success` to `currentColor` (`[--color-success:currentColor]` on its root), so on the image the selling-point check (`text-success`) and anything else in the `success` colour takes the text colour instead of green.
+- The overlay variant is `data-surface="overlay"`, where `core/surface` points `--color-success` at `currentColor`, so on the image the selling-point check (`text-success`) and anything else in the `success` colour takes the text colour instead of green.
 - The buttons sit in a wrapping flex row (`gap-3`) in both variants. The title uses `font-heading` (the `--font-weight-heading` token), the lead `text-lead`, and the inner column `px-gutter`.
 - The banner only renders when both `banner:text` and `banner:link` are filled. The whole line is one link; the arrow is decoration (`aria-hidden`), so the text is the link's accessible name. It is deliberately not a button: no border, background or padding, just `text-lg font-medium` (the hero's lead size) in `--color-foreground` (the overlay text colour on the overlay variant), a faint `decoration-current/30` underline on the text that turns solid on hover, and a `size-4` arrow that nudges right on hover.
-- Both `title` and `content` default to `{{ page.content }}`.
-- The overlay variant sets `--color-ring: var(--color-ring-on-surface)` (an arbitrary property on its root), so the focus ring follows the overlay text colour.
+- `title` defaults to `{{ page.title }}`. `content` has no default: the page blueprint has no `content` field, so the intro is typed in the hero.
+- The same surface points `--color-ring` at `--color-ring-on-surface`, so the focus ring follows the overlay text colour.
 - The overlay variant honours the asset's focal point: `image:focus_css` is passed as `--hero-focus` and used as `object-position` (default `50% 50%`). The dark overlay only renders when an image is set, but the text stays white either way.
 - When `video` is set it replaces the image in both variants: the image is not rendered, and the image (resized by Glide to 1920px wide) becomes the video's `poster` (WebP, quality 75), shown while it loads. The overlay variant positions the video with the image's focal point too.
 - The video has `autoplay muted loop playsinline preload="metadata"` and `aria-hidden="true"`: it is decoration, so it carries no audio and no controls. Browsers only autoplay muted video.

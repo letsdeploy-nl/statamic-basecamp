@@ -18,7 +18,7 @@ fields:
     field:
       type: select
       display: Variant
-      instructions: Cover fills the whole card with the image and overlays the title.
+      instructions: Cover fills the whole card with the image and overlays the title. Business profile is for listing business profiles, with the address and its button.
       default: default
       width: 50
       options:
@@ -26,6 +26,8 @@ fields:
           value: Default
         - key: cover
           value: Cover (image fill)
+        - key: profile
+          value: Business profile
   - handle: cards_collection
     field:
       max_items: 1

@@ -74,6 +74,22 @@ class AddonTest extends TestCase
         );
     }
 
+    public function test_the_blog_files_are_publishable_and_use_the_article_block(): void
+    {
+        $paths = ServiceProvider::pathsToPublish(ServiceProvider::class, 'basecamp-articles');
+
+        $this->assertSame([realpath(__DIR__.'/../stubs/articles')], array_map('realpath', array_keys($paths)));
+
+        $blueprint = Blueprint::make()->setContents(
+            YAML::file(__DIR__.'/../stubs/articles/resources/blueprints/collections/articles/article.yaml')->parse()
+        );
+
+        $this->assertTrue($blueprint->hasField('content'));
+        $this->assertTrue($blueprint->hasField('author'));
+        $this->assertTrue($blueprint->hasField('excerpt'));
+        $this->assertTrue(View::exists('articles.show'));
+    }
+
     public function test_globals_and_navigation_blueprints_fall_back_to_the_addon(): void
     {
         foreach (glob(__DIR__.'/../resources/blueprints/{globals,navigation}/*.yaml', GLOB_BRACE) as $file) {

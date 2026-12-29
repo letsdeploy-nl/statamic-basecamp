@@ -115,9 +115,10 @@ and section-header text renders through the bard loop — which is why the bard 
   `color-scheme: light dark` and `--header-scheme`/`--footer-scheme` (read by a style query, not a utility,
   and flipped in an `@media (prefers-color-scheme: dark)` rule — `@theme` can't hold a media query).
   **No other stylesheet and no view declares a value** — an update must be able to replace any view or stylesheet without
-  touching a site's brand; a new token goes in `theme.css` under its heading. A view may *re-point* a token on a
-  surface (`[--color-ring:var(--color-ring-on-surface)]` on the primary band, footer, hero overlay,
-  cover card bodies) but never set a literal colour. The marquee keyframes live in `theme.css`, inside `@theme` beside their `--animate-*` tokens.
+  touching a site's brand; a new token goes in `theme.css` under its heading. A coloured surface may *re-point* a token for
+  what sits on it (the button and focus ring on the primary band, the ring on the footer and overlays): the block
+  names itself with `data-surface` and `resources/css/core/surface/surface.css` holds the rule, token to token, never a
+  literal colour and never a `[--color-…]` class in a view (see `.claude/docs/core/surface/README.md`). The marquee keyframes live in `theme.css`, inside `@theme` beside their `--animate-*` tokens.
   Tailwind drops tokens nothing uses. **Multisite**: the layout's `<html data-site="{{ site:handle }}">`;
   a site's extra brands are `[data-site="x"] {…}` blocks at the end of `theme.css`. Colors use
   **surface + `*-foreground` pairing**: `background`/`foreground`, `card`, `popover`, `primary`,
@@ -131,8 +132,8 @@ and section-header text renders through the bard loop — which is why the bard 
   that differ in dark mode are one `light-dark(<light>, <dark>)` value each. Widths are
   `--container-{narrow|content|wide|bleed}` (`max-w-*`), the section gap is `--spacing-section`, the page
   side padding `--spacing-gutter` (`px-gutter`) and the header bar height `--spacing-header` /
-  `--spacing-header-md` (`h-header`, `top-header-md`); every title uses `--font-weight-heading`
-  (`font-heading`);
+  `--spacing-header-md` (`h-header`, `top-header-md`); every title uses the `font-heading` utility
+  (`--font-heading`, `--font-weight-heading` and `--font-heading-settings`, defined in `resources/css/core/heading/heading.css`); `<body>` carries `font-body` (`--font-weight-body`);
   breakpoints are Tailwind's defaults. New markup uses semantic utilities — never raw
   palette colors, never `black`/`white`.
   **Dark mode is pure CSS, OS-driven, no toggle** (deliberate — don't add a `.dark` class or JS):
@@ -156,12 +157,12 @@ and section-header text renders through the bard loop — which is why the bard 
 
 ## Other component contracts
 
-- Globals blueprints (`resources/blueprints/globals/`: `brand`, `company`, `header`,
-  `footer`, `floating_action`), each listed in its component's `files`. Global **sets**
+- Globals blueprints (`resources/blueprints/globals/`: `brand`, `legal`, `header`,
+  `footer`, `floating_action`, `articles`), each listed in its component's `files`. Global **sets**
   and navigation **definitions** (`content/…`; `main_nav` max_depth 3, `footer_nav`
   max_depth 2 matching the heading + links its column renders) are content — the CP needs those files to exist;
   a blueprint alone doesn't make a global or nav appear. Trees are written by the CP on first save.
-- **Two layouts, one head.** `layout.antlers.html` (header, footer) and `minimal.antlers.html` (`shell/header/minimal`: logo only; `shell/footer/minimal`: Company address and the Footer global's `policies` links) for landing pages; a collection picks one with Statamic's own `layout:` key, so there is no field and no variant value. Both are a dozen lines around `shell/head/head` (title, canonical, Open Graph, Vite, JSON-LD), which ends with the empty `shell/head/site` a site overrides for favicons, analytics and other addons' loaders. Breadcrumbs render nothing when `current_layout` is `minimal`. The two headers share `_logo`, the two footers `_logo` and `_copyright`; both footers render the floating action.
+- **Two layouts, one head.** `layout.antlers.html` (header, footer) and `minimal.antlers.html` (`shell/header/minimal`: logo only; `shell/footer/minimal`: the main business profile's address, the Legal global's KVK/BTW numbers and the Footer global's `policies` links) for landing pages; a collection picks one with Statamic's own `layout:` key, so there is no field and no variant value. Both are a dozen lines around `shell/head/head` (`{{ seo_pro:meta }}`, Vite, JSON-LD), which ends with the empty `shell/head/site` a site overrides for favicons, analytics and other addons' loaders. Breadcrumbs render nothing when `current_layout` is `minimal`. The two headers share `_logo`, the two footers `_logo` and `_copyright`; both footers render the floating action.
 - **Main nav: one rule, no variants.** `shell/header/nav/_item` renders every dropdown item at every depth and
   calls itself for children: a link when the item has a `url`, a `<p>` label when it doesn't, plus the
   `description` / `icon` of `basecamp::shell.nav_item` when filled (presence-driven; `nav/_label` is the shared
@@ -180,8 +181,8 @@ and section-header text renders through the bard loop — which is why the bard 
   can't add icons in the CP). Content-driven buttons pass the `basecamp::core.button` `title` field as the slot:
   `{{ partial src="core/button/button" }}{{ title }}{{ /partial }}`.
 - **Composable footer.** Driven by the `footer` global's `columns` replicator; `shell/footer/_footer`
-  dispatches each set to `shell/footer/columns/_{type}.antlers.html`. Column sets: `about`, `contact` (the Company address, contact,
-  hours, socials and `components/contact/_business_ids`), `opening_hours` (the Company hours; no output when no day is filled), `nav` (one column per top-level nav item; picker falls back `menu:handle ?? menu ?? 'footer_nav'`).
+  dispatches each set to `shell/footer/columns/_{type}.antlers.html`. Column sets: `about`, `contact` (per business profile its address, contact and
+  hours; `components/contact/_business_ids` directly under the address with one profile, once after the list with several; then the socials), `opening_hours` (one profile: its hours, no output when no day is filled; several: a list of the profiles), `nav` (one column per top-level nav item; picker falls back `menu:handle ?? menu ?? 'footer_nav'`).
   The footer grid uses `repeat(auto-fit, minmax(11rem,1fr))` at `lg`. **Toggle gotcha:** never
   `{{ if show_x ?? true }}` — `??` is non-strict, a saved `false` falls through; defaults live in
   the blueprint (`default: true`) and templates read the toggle plainly. The footer renders
@@ -192,7 +193,7 @@ and section-header text renders through the bard loop — which is why the bard 
   Pro concern). Rendered by `sections/page_header/_page_header` above the title.
 - **Social proof.** `components/social_proof/_review_summary` (reads the `review` global, which **`letsdeploy/statamic-reviews`
   provides and fills** — Basecamp ships neither its blueprint nor its set, and the summary renders nothing without it) and
-  `components/social_proof/_badges` (loops `company:badges`, building hrefs from the link fieldset's
+  `components/social_proof/_badges` (loops `brand:badges`, building hrefs from the link fieldset's
   `link_type`) — opted in per placement via independent `show_reviews`/`show_badges` toggles on
   hero + page_header (default on; each part renders nothing without data). Badges are also a Bard set. Sized `h-12 md:h-14` — distinct
   from the larger `labels` section.
@@ -207,41 +208,59 @@ and section-header text renders through the bard loop — which is why the bard 
   `_reviews` wraps everything in `{{ if has_reviews }}` and renders nothing without it.
 - **Floating corner action.** Configured by the `floating_action` global,
   `shell/floating_action/_floating_action.antlers.html`, included once from `shell/footer/_footer`. `type`
-  switch: `whatsapp` (default; `company:contact:whatsapp`) or `button` (labelled pill from a `button`
+  switch: `whatsapp` (default; `business_profile:contact:whatsapp`) or `button` (labelled pill from a `button`
   group). No global → WhatsApp branch.
-- **Company is the only source of business details.** The Company global holds `contact` (a group of
-  `basecamp::components.contact_details`: phone, email, whatsapp), `address` (`basecamp::components.address`),
-  `opening_hours` (`basecamp::components.opening_hours`), `socials` (`basecamp::components.socials`), plus `info`,
-  `registration_date`, `kvk`/`btw`, `badges` and `usps`. One business, one address, one set of hours:
-  there is **no locations or team collection** and no per-location override. `_contact`, `_address`
-  and `opening_hours/_table` still take their data as a param (`:source` / `:hours`) and render nothing
-  without it — the addon always passes the Company groups, and the param is the extension point for a
-  site that builds its own locations. `_socials` and `_business_ids` read the Company global directly.
-  `location_hours` is one card (address, contact, hours with today highlighted, optional image);
-  `asset_with_contact` lists the Company phone/WhatsApp/email. `_table` loops a list of day keys, is
-  presence-driven and takes optional `caption`, `list` and `highlight_today` params.
+- **Business details live in three places; there is no Company global.** How customers reach the business is the
+  `business_profiles` collection: one entry per place it can be reached (`basecamp::entry.business_profile`:
+  `address_visible`, `address` (`basecamp::components.address`), `contact` (a group of
+  `basecamp::components.contact_details`: phone, email, whatsapp), `opening_hours`
+  (`basecamp::components.opening_hours`), `note`, `team` + `team_label`, `cta`). How it presents itself is the **Brand** global (logos, `info`,
+  `socials`, `badges`, `usps`). Its registration is the **Legal** global (`kvk`, `btw`, `registration_date`, plus `iban` and a registered `address` that no view prints: they are for a site's own documents, such as invoices). The unit
+  is named after Google's Business Profile (Bedrijfsprofiel) and the toggle after its "Show business address to
+  customers": the name holds for a business nobody can visit, where "location" would not. **Every site has at least
+  one profile** and one or several run through the same code: the provider puts `has_business_profiles` and
+  `business_profile` on the cascade (the profile being viewed, otherwise the first in the collection's order for the
+  current site: the main one). A view that needs one profile reads `business_profile:…` (floating action, the form's
+  WhatsApp button, the minimal footer, the rich-text `opening_hours` set); a view that shows them all loops
+  `{{ collection:business_profiles as="profiles" }}` inside `{{ if has_business_profiles }}` (`location_hours`:
+  one card, or a tab per profile; `asset_with_contact`: the three contact rows, or rows per profile labelled
+  "Call {name}" / "WhatsApp {name}" / "Email {name}"; the footer's `contact` and `opening_hours` columns). `address_visible` is read plainly, so entries store it; off hides the
+  address and turns the footer's hours heading into "Reachable". Profiles have pages only when the site gives the
+  collection a `route`. `_contact`, `_address` and `opening_hours/_table` take their data as a param (`:source` /
+  `:hours`) and render nothing without it; `_socials` reads the Brand global and `_business_ids` the Legal global
+  directly. `_table` loops a list of day keys, is presence-driven and takes optional `caption`, `reachable`, `list`
+  and `highlight_today` params. See
+  `.claude/docs/components/business_profile/README.md`.
+- **People are the `team` collection, never users.** One entry per person (`title` is the name, the Listing card's
+  `featured_image` the photo and `excerpt` the short text, plus `role` from
+  `basecamp::entry.team_member`); every site has it, published with `basecamp-site`. The article's `author` and the
+  Form section's `receiver` are `entries` fields on `team`, a business profile has `team` + `team_label` (one line of
+  names on the `profile` card), and a Cards section lists the collection (the default card prints `role` under the
+  title). Users are only for logging in: Statamic needs Pro for more than one user, a person who never logs in should
+  not have an account, and a user has a single photo where a multisite brand may want its own. See `.claude/docs/components/team/README.md`.
 - **Media list.** `asset_with_contact` and `asset_with_links` are the same layout — an image beside a
   list of linked rows — so both render through `components/media_list` (`_media_list` as a pair, one
   `_item` per row with `label`, optional `meta` and its href from `{{ href }}`). Neither section has
   layout markup of its own.
 - **Card contract (how a site adds its own collection).** `components/card` reads `title`, `content`
   or `excerpt`, `featured_image`, `icon`, `date`, `url` and `card_meta` from the entry. A site-built
-  collection (blog, team, vacancies, treatments…) gets the editable ones from a "Listing card" section in its blueprint that imports
+  collection (vacancies, treatments…) gets the editable ones from a "Listing card" section in its blueprint that imports
   `basecamp::entry.card` (`featured_image`, `icon`, `excerpt`, `card_meta`); `title`, `url` and
   `date` come from the entry. It is then listed by the `cards` set with Source → Collection and needs no
   views. The cards section's custom rows reference the fieldset's `featured_image` and `icon` by field
   (`field: basecamp::entry.card.icon`), not by import, so they don't gain `excerpt`. Give the collection a `route` and `import: basecamp::page_builder` for detail pages.
 - **Entry blocks: how a blueprint is put together.** `resources/fieldsets/entry/` holds what a site attaches to
   a collection's entries: `entry.card` (the card's fields) and `entry.settings` (`hide_floating_action`); the third
-  block is `basecamp::page_builder`. **Each goes in its own blueprint section** (`display`, optional
+  block is `basecamp::page_builder`. `entry.article`, `entry.business_profile` and `entry.team_member` are the fields of the
+  addon's own content types, used by their published blueprints. **Each goes in its own blueprint section** (`display`, optional
   `instructions`, `collapsible`) so it shows as one panel and the site controls the order — never import one
   loose among other fields. The published page blueprint (title; Page builder; Listing card and Entry settings, both
   collapsed) is this recipe and nothing else: no `content` field, no hand-written `featured_image`. The README's
   "Building a collection's blueprint" has the recipe. The fieldset and its section are titled "Listing card", not
   "Card": in the CP's fieldset picker a bare "Card" reads like one card of the Cards section. The Cards section decides the card variant, not the entry. A new attachable block goes in `entry/` with a row in that README table.
-- **Cards are the listing for any collection.** There is no articles feature and no listing section
+- **Cards are the listing for any collection.** There is no listing section
   per content type: the `cards` set lists whatever collection a site builds (`cards_variant`
-  `default`|`cover`, `cards_paginate` collection-only; `cards_limit` becomes per-page). **Cover cards**:
+  `default`|`cover`|`profile`, `cards_paginate` collection-only; `cards_limit` becomes per-page). **Cover cards**:
   the cover variant fills a 4/5 frame, title on a fixed black scrim; `components/card/_card`
   normalizes the variant once and dispatches `components/card/variants/{variant}` (one file per variant
   — never branch variants inside one template). The card image is a plain `assets` field (`featured_image`) rendered through `core/image/image`.
@@ -250,10 +269,11 @@ and section-header text renders through the bard loop — which is why the bard 
   `paginate="true"` changes the collection tag's shape (entries nest in `{{ entries }}`), so
   `sections/cards/_cards` has a dedicated branch and `components/pagination/_pagination` renders
   *inside* the tag pair.
+- **Articles.** The one content type with a template of its own: `articles/show` renders an entry that has `basecamp::entry.article` (a `content` rich text and an `author`, a team member) and `basecamp::entry.card`, opening with the page-header band (title left, featured image right, uncropped) and one reading column below. Site differences (the contact card, share links) are fields on the Articles global, not template edits; the collection itself is an optional publish (`stubs/articles`, `--tag=basecamp-articles`). See `.claude/docs/components/article/README.md`.
 - Interactivity uses **Alpine.js** plus its **`@alpinejs/collapse`** (FAQ `x-collapse`) and **`@alpinejs/focus`**
   (`x-trap` on the open mobile menu) plugins — `resources/js/basecamp.js` calls `Alpine.plugin(…)` for both, which doesn't break the
   never-import-`alpinejs` rule; the stories section uses
-  **Embla Carousel** and the reviews `carousel` variant Embla plus **`embla-carousel-autoplay`**; the map section lazy-loads **`mapbox-gl`** (its token comes from the site's `config/services.php`) — all host-bundle deps. 
+  **Embla Carousel** and the reviews `carousel` variant Embla plus **`embla-carousel-autoplay`** — all host-bundle deps. The map section has no script: it is a picture from Mapbox's Static Images API, addressed by the `static_map` tag (token from `MAPBOX_TOKEN` through `config/basecamp.php`). 
 - **Images go through one partial, `core/image/image`** — an `<img>` with a WebP `srcset` built by
   Statamic's own `glide` tag (params `:image`, `class`, `sizes`, optional `alt`, `loading`, `ratio`;
   see `.claude/docs/core/image/README.md`). Image fields are plain `assets` fields (`max_files: 1`),
@@ -261,7 +281,7 @@ and section-header text renders through the bard loop — which is why the bard 
   update it when a grid changes.
 - **JSON-LD is built in PHP, never inlined in Antlers.** `src/Tags/JsonLd.php` (plain
   arrays, no schema library) reads everything from the cascade via `$this->context`, so call sites take no
-  params: `{{ push:json_ld }}{{ json_ld:faq }}{{ /push:json_ld }}` (the one schema the addon ships;
+  params: `{{ push:json_ld }}{{ json_ld:faq }}{{ /push:json_ld }}` (`faq` and `article` are the schemas the addon ships; `article` is pushed by `articles/show`;
   renders nothing when the questions grid is empty). The layout stub renders `{{ stack:json_ld }}`
   in its `<head>`. Optional properties are omitted (not `null`), Bard text goes through
   `Modify::value(...)->bardText()->stripTags()->decode()`, and the tag's `script()` helper encodes with

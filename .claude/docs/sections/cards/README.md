@@ -8,8 +8,8 @@ It ships in the page builder as the `cards` set; to hide it from editors, remove
 
 ## Fields
 
-- `cards_source` — `collection` (default), `entries` or `custom`.
-- `cards_variant` — `default` or `cover` (image fills the card, title overlaid).
+- `cards_source` — `collection` (default), `entries` or `custom`. A collection listing skips the entry it is shown on, so "more of these" on a detail page never lists the page itself.
+- `cards_variant` — `default`, `cover` (image fills the card, title overlaid) or `profile` (for listing business profiles: image, name, address, note, the profile's button and a link to its page).
 - `cards_collection` — the collection to list (one; required when source is `collection`).
 - `cards_entries` — hand-picked entries from any collection, shown in the picked order (required when source is `entries`). Use it for a selection, e.g. a few popular treatments, instead of a whole collection.
 - `cards_limit` — number of cards; with pagination on, the number per page (collection only).
@@ -35,7 +35,7 @@ Plus the shared section header and section settings.
 - **Grid:** the card row is a CSS grid with 1 / 2 / 3 columns (base / `md` / `lg`). A row with fewer cards (a single row of two, or the last row of seven) starts at the left. Cards in a row share the row's height.
 - Collection entries use the collection's own sort order: newest first for dated collections, the drag-and-drop order for orderable (structured) ones.
 - Paginating changes the `collection` tag's shape: entries nest in `{{ entries }}` and the page meta lands in scope as `{{ paginate }}`. That is why the paginated branch is separate and renders `components/pagination/pagination` inside the tag pair.
-- Entry cards read `title`, `excerpt` (falling back to `content`), `featured_image`, `url` and an optional `card_meta` (a field on the collection's blueprint or a computed value) from the entry, the same names the custom grid uses.
+- Entry cards read `title`, `role` (a team member's job title, printed under the title when the entry has one), `excerpt` (falling back to `content`), `featured_image`, `url` and an optional `card_meta` (a field on the collection's blueprint or a computed value) from the entry, the same names the custom grid uses.
 - `cards_link_label` applies to every card in the block. The default "View" is translated through `lang/nl.json`; a typed label is shown as is. The `cover` variant has an arrow only, so the label does not show there.
 - Picked entries are augmented entries, so they render exactly like collection cards; unpublished entries are left out by the entries fieldtype.
 - An empty collection: the collection branches check `no_results` and render no grid, so no card of the current page appears (Statamic renders the tag body once without an entry). `cards_empty_text` ("Empty message", collection source only) is shown in its place, centred, when filled; otherwise the section shows only its header.
@@ -43,5 +43,5 @@ Plus the shared section header and section settings.
 
 ## Uses
 
-- `card` — renders each card and its `default`/`cover` body variants.
+- `card` — renders each card and its `default`/`cover`/`profile` body variants.
 - `pagination` — page links for the paginated branch.

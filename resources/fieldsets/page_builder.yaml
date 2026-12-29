@@ -121,15 +121,15 @@ fields:
               fields:
                 - import: basecamp::sections.asset_with_contact
             location_hours:
-              display: Location hours
+              display: Business profile
               icon: time-clock
-              instructions: The Company address, contact details and opening hours in one card, with today highlighted and an optional image.
+              instructions: A card with the name, address, contact details and opening hours of a business profile, with today highlighted and an image. With several profiles, visitors switch between them.
               fields:
                 - import: basecamp::sections.location_hours
             map:
               display: Map
               icon: travel-map
-              instructions: An interactive map with one pin, such as an office or a project location. Needs a Mapbox token.
+              instructions: A map picture with one pin, such as an office or a project location; a click opens it in Google Maps. Needs a Mapbox token.
               fields:
                 - import: basecamp::sections.map
         addons:

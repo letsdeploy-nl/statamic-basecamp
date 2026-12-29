@@ -12,8 +12,8 @@ It ships in the page builder as the `page_header` set; to hide it from editors, 
 - `intro` — the shared intro Bard (`basecamp::core.intro`): basic formatting plus an `icon_list` set.
 - `buttons` — the shared buttons grid (`basecamp::core.buttons`).
 - `show_reviews` — show the review summary of the Reviews addon, `letsdeploy/statamic-reviews` (default on; hidden without the addon or when there are no reviews).
-- `show_badges` — show the trust badges from the Company global (default on; hidden when there are no badges).
-- `show_usps` — show the selling points from the Company global after the reviews and badges (default off; hidden when there are none).
+- `show_badges` — show the trust badges from the Brand global (default on; hidden when there are no badges).
+- `show_usps` — show the selling points from the Brand global after the reviews and badges (default off; hidden when there are none).
 - `pattern` — background motif (`basecamp::core.pattern`); `none` or empty = none.
 
 No section header or section settings: the page header renders its own `<section>`. That's why `pattern` is a top-level field here, not under `settings`.
@@ -21,7 +21,9 @@ No section header or section settings: the page header renders its own `<section
 ## Files
 
 - `resources/views/sections/page_header/_page_header.antlers.html` — breadcrumbs, title, intro (each Bard set dispatched to `core/bard/sets/{type}`), buttons, social proof.
-- No stylesheet: the view carries its Tailwind utilities. A chosen pattern mixes in `pattern pattern--{name}`. Its surface is `bg-page-header` / `text-page-header-foreground`, the `--color-page-header` / `--color-page-header-foreground` tokens in `resources/css/theme.css` (default `--color-accent` / `--color-accent-foreground`). The root carries `data-section="header"`, the hook for the section spacing rules.
+- **An optional `image`** (the `image` field): shown beside the title, as tall as the text and cropped around its focal point. With it the header is the two-column band the article page has; without it, the centred 800px column. For a page whose opening needs a picture, use this and not an image-beside-text section as the first block: the page keeps its `<h1>` and breadcrumbs.
+- The view renders through `components/page_band`, which owns the band and the image; this view supplies the text column. The intro is `.rich-text`, so lists and links in it are styled.
+- No stylesheet: the view carries its Tailwind utilities. Its root is `data-surface="page-header"`, which gives buttons the `--color-button-on-page-header` tokens (see `core/surface`). A chosen pattern mixes in `pattern pattern--{name}`. Its surface is `bg-page-header` / `text-page-header-foreground`, the `--color-page-header` / `--color-page-header-foreground` tokens in `resources/css/theme.css` (default `--color-accent` / `--color-accent-foreground`). The root carries `data-section="header"`, the hook for the section spacing rules.
 - `resources/fieldsets/sections/page_header.yaml` — the set fieldset (`import: basecamp::sections.page_header`).
 
 ## Notes

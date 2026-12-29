@@ -68,7 +68,7 @@ class Href extends Tags
 
     /**
      * A param wins over the field in scope. A field that allows Antlers (`antlers: true`, as `url` does)
-     * is parsed first, so `{{ company:contact:phone }}` in a link's URL gives the number, not the tag.
+     * is parsed first, so `{{ business_profile:contact:phone }}` in a link's URL gives the number, not the tag.
      */
     private function read(string $key): mixed
     {

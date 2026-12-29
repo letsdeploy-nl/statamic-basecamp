@@ -1,0 +1,35 @@
+{{ push:json_ld }}{{ json_ld:article }}{{ /push:json_ld }}
+<article class="last:pb-section">
+    {{ partial src="components/page_band/page_band" width="wide" :fit="articles:image_whole ? 'contain' : 'cover'" :image="featured_image" :image_alt="title" }}
+        <div class="space-y-4">
+            {{ partial src="components/breadcrumbs/breadcrumbs" /}}
+            <h1 class="text-h1 font-heading lg:text-display">{{ title }}</h1>
+            {{ if excerpt }}<p class="md:text-lead">{{ excerpt }}</p>{{ /if }}
+            {{ partial src="components/article/meta" /}}
+        </div>
+    {{ /partial }}
+    {{ headings = content | raw | where:type:heading | count }}
+    {{ show_contents = articles:contents && headings >= 3 }}
+    {{ has_aside = show_contents || articles:sidebar_text || articles:sidebar_button:title || articles:share }}
+    <div data-layout="{{ if has_aside }}split{{ else }}single{{ /if }}" class="group/body mx-auto grid gap-8 px-gutter pt-12 data-[layout=single]:max-w-content data-[layout=split]:max-w-wide md:pt-16 data-[layout=split]:lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
+        <div data-article-body class="rich-text order-2 min-w-0 lg:order-1 [&_h2]:scroll-mt-28">
+            {{ partial src="core/bard/bard" /}}
+        </div>
+        {{ if has_aside }}
+            <aside class="contents lg:sticky lg:top-28 lg:order-2 lg:block lg:space-y-6 lg:self-start">
+                {{ if show_contents }}<div class="order-1">{{ partial src="components/article/contents" /}}</div>{{ /if }}
+                <div class="order-3 empty:hidden">{{ partial src="components/article/author" /}}</div>
+                <div class="order-4 empty:hidden">{{ partial src="components/article/share" /}}</div>
+            </aside>
+        {{ /if }}
+    </div>
+</article>
+{{ if articles:after_article }}
+    {{ articles:after_article }}
+        {{ page_builder }}
+            {{ partial src="sections/{type}/{type}" /}}
+        {{ /page_builder }}
+    {{ /articles:after_article }}
+{{ else }}
+    {{ partial src="components/article/more" /}}
+{{ /if }}

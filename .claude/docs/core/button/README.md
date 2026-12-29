@@ -22,7 +22,7 @@ renders every row of a `buttons` grid in scope. A single link button, with the `
 - `resources/fieldsets/core/button.yaml` — fieldset `basecamp::core.button`: `title`, a `show_controls` revealer, and behind it `variant` (`primary` default, `outline`, `ghost`), `link_type` (`entry` default, `url`, `tel`, `email`, `whatsapp`), `url`, `entry`, `target` (`_self` | `_blank`), `prefix_icon` and `suffix_icon` (Font Awesome icon pickers).
 - `resources/fieldsets/core/buttons.yaml` — fieldset `basecamp::core.buttons`: a `buttons` grid importing `basecamp::core.button`.
 - `src/Tags/Href.php` — the `{{ href }}` tag, shared by everything that renders a `basecamp::core.button` or `basecamp::core.link`.
-- `resources/fieldsets/core/link.yaml` — fieldset `basecamp::core.link`, a plain link (no button styling): `link_type` (`entry` default, `url`, `tel`, `email`, `whatsapp` — the same keys as `basecamp::core.button`), `label`, `url`, `entry`. Imported by the labels and asset-with-links sections and the Company and Floating action globals.
+- `resources/fieldsets/core/link.yaml` — fieldset `basecamp::core.link`, a plain link (no button styling): `link_type` (`entry` default, `url`, `tel`, `email`, `whatsapp` — the same keys as `basecamp::core.button`), `label`, `url`, `entry`. Imported by the labels and asset-with-links sections and the Brand (badges) and Floating action globals.
 
 ## Notes
 
@@ -44,9 +44,11 @@ renders every row of a `buttons` grid in scope. A single link button, with the `
 - The `basecamp::core.button` fieldset still has a `title` field — it is where editors type the label — but the partial never reads it. Every place that renders a button from content passes it, with the icons around it, as the slot: `{{ partial src="core/button/button" }}{{ prefix_icon }}{{ title }}{{ suffix_icon }}{{ /partial }}` (`_buttons`, the hero overlay, `cta` groups in `location_hours` and the location card, the header actions).
 
 - Close non-pair partial calls (e.g. `{{ partial src="core/button/buttons" /}}`) with `/}}`: otherwise Antlers pairs them with a later `{{ /partial }}` in the same template and swallows everything in between.
-- `{{ href }}` parses Antlers in a field that allows it (`url` has `antlers: true` in `basecamp::core.button` and `basecamp::core.link`) before building the link, so a URL of `{{ company:contact:phone }}` with link type Tel gives `tel:` plus the number. A value passed as a param is used as given.
+- `{{ href }}` parses Antlers in a field that allows it (`url` has `antlers: true` in `basecamp::core.button` and `basecamp::core.link`) before building the link, so a URL of `{{ business_profile:contact:phone }}` with link type Tel gives `tel:` plus the number. A value passed as a param is used as given.
 
 ## Uses
 
 - None. Other components render it: `section_header`, `bard`, `hero`, `page_header`, the header actions (dispatched as `core/{type}/{type}`), the `form` section (WhatsApp and submit buttons) and the `testimonial` component ("Continue reading").
+- On the primary band and the page header the button takes `--color-button-on-primary` / `--color-button-on-page-header` (see `core/surface`); the view is the same everywhere.
+- The label stays on one line from `sm` up (`sm:whitespace-nowrap`) and the icon never shrinks (`[&_svg]:shrink-0`): an icon file without `width`/`height` attributes otherwise let some browsers size the button too narrow, wrapping a two-word label. Below `sm` a long label may wrap so it can't overflow the screen.
 - `floating_action` uses the `--color-button` tokens for its labelled pill; they live in `theme.css`, so deleting `button` doesn't affect it.

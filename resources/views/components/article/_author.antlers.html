@@ -1,0 +1,19 @@
+{{ if articles:sidebar_text || articles:sidebar_button:title }}<div data-variant="{{ articles:sidebar_variant ?? 'default' }}"{{ if articles:sidebar_variant == 'primary' }} data-surface="primary"{{ /if }} class="space-y-4 rounded-media border p-5 data-[variant=default]:border-border data-[variant=default]:bg-card data-[variant=default]:text-card-foreground data-[variant=primary]:border-transparent data-[variant=primary]:bg-primary data-[variant=primary]:text-primary-foreground data-[variant=secondary]:border-transparent data-[variant=secondary]:bg-secondary data-[variant=secondary]:text-secondary-foreground">
+    {{ author }}
+        <div class="flex items-center gap-3">
+            {{ if featured_image }}
+                <img src="{{ glide :src="featured_image" width="112" height="112" fit="crop_focal" format="webp" }}" width="112" height="112" alt="" class="size-14 rounded-full object-cover" loading="lazy" decoding="async">
+            {{ /if }}
+            <div>
+                <p class="font-medium">{{ title }}</p>
+                {{ if role }}<p class="text-sm opacity-70">{{ role }}</p>{{ /if }}
+            </div>
+        </div>
+    {{ /author }}
+    {{ if articles:sidebar_text }}<p>{{ articles:sidebar_text }}</p>{{ /if }}
+    {{ articles:sidebar_button }}
+        {{ if title }}
+            {{ partial src="core/button/button" }}{{ prefix_icon }}{{ title }}{{ suffix_icon }}{{ /partial }}
+        {{ /if }}
+    {{ /articles:sidebar_button }}
+</div>{{ /if }}

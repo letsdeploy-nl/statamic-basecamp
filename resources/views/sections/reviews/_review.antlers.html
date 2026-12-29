@@ -58,13 +58,13 @@
     </div>
     <div class="flex gap-3">
         <div x-ref="content" :id="$id('review-content')" class="w-full" :class="!expanded && 'line-clamp-5'">{{ content }}</div>
-        {{ if review_image_urls }}
+        {{ if review_images }}
             <div class="relative h-30 w-50 overflow-hidden rounded-review">
-                {{ review_image_urls limit="1" }}
-                    {{ glide :src="review_image_url" format="avif" }}
+                {{ review_images limit="1" }}
+                    {{ glide :src="url" width="400" format="avif" }}
                         <img class="h-full w-full object-cover" src="{{ url }}" loading="lazy" alt="" />
                     {{ /glide }}
-                {{ /review_image_urls }}
+                {{ /review_images }}
             </div>
         {{ /if }}
     </div>

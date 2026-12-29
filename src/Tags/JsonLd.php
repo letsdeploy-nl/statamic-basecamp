@@ -2,6 +2,10 @@
 
 namespace Letsdeploy\StatamicBasecamp\Tags;
 
+use Carbon\CarbonInterface;
+use Statamic\Contracts\Assets\Asset;
+use Statamic\Contracts\Entries\Entry;
+use Statamic\Facades\Site;
 use Statamic\Modifiers\Modify;
 use Statamic\Tags\Tags;
 
@@ -36,6 +40,42 @@ class JsonLd extends Tags
             '@type' => 'FAQPage',
             'mainEntity' => $questions->values()->all(),
         ]);
+    }
+
+    /**
+     * {{ json_ld:article }}
+     *
+     * Article schema from the entry in the cascade: title, date, author (a team member) and
+     * featured image. Renders nothing without a title.
+     */
+    public function article(): string
+    {
+        $title = (string) $this->context->value('title');
+
+        if ($title === '') {
+            return '';
+        }
+
+        $date = $this->context->value('date');
+        $updated = $this->context->value('updated_at');
+        $author = $this->context->value('author');
+        $image = $this->context->value('featured_image');
+
+        return $this->script(array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'Article',
+            'headline' => $title,
+            'mainEntityOfPage' => (string) $this->context->value('permalink') ?: null,
+            'datePublished' => $date instanceof CarbonInterface ? $date->toIso8601String() : null,
+            'dateModified' => $updated instanceof CarbonInterface ? $updated->toIso8601String() : null,
+            'author' => $author instanceof Entry ? array_filter([
+                '@type' => 'Person',
+                'name' => (string) $author->value('title'),
+                'jobTitle' => (string) $author->value('role') ?: null,
+            ]) : null,
+            'image' => $image instanceof Asset ? $image->absoluteUrl() : null,
+            'publisher' => ['@type' => 'Organization', 'name' => (string) Site::current()->name()],
+        ]));
     }
 
     /**

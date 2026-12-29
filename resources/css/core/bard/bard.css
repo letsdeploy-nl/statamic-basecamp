@@ -9,15 +9,15 @@
     }
 
     .rich-text h2:not([class]) {
-        @apply text-h2 font-heading;
-    }
-
-    .rich-text h3:not([class]) {
         @apply text-h3 font-heading;
     }
 
-    .rich-text h4:not([class]) {
+    .rich-text h3:not([class]) {
         @apply text-h4 font-heading;
+    }
+
+    .rich-text h4:not([class]) {
+        @apply text-base font-heading;
     }
 
     .rich-text p:not([class]) {

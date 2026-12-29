@@ -7,6 +7,13 @@ fields:
       antlers: true
       default: '{{ page.title }}'
   - import: basecamp::core.intro
+  - handle: image
+    field:
+      container: assets
+      max_files: 1
+      type: assets
+      display: Image
+      instructions: Optional. Shown beside the title, cropped to the height of the text around its focal point. Without an image the header is one centred column.
   - import: basecamp::core.buttons
   - handle: show_reviews
     field:

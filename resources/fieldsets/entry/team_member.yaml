@@ -1,0 +1,7 @@
+title: Team member
+fields:
+  - handle: role
+    field:
+      type: text
+      display: Role
+      instructions: Optional. Such as a job title. Shown under the name.

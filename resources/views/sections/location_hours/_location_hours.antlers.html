@@ -1,17 +1,61 @@
+{{ on_profile = page:collection:handle == 'business_profiles' }}
 {{ partial src="core/section/section" }}
-    <div class="grid grid-cols-1 gap-6{{ if image }} md:grid-cols-2{{ /if }}">
-        <div class="flex flex-col gap-5 rounded-media border border-border bg-card p-5 text-card-foreground md:p-8">
-            <div class="flex flex-col gap-1 [&>ul]:mt-2 [&>ul]:flex-row [&>ul]:flex-wrap [&>ul]:gap-3">
-                <h3 class="text-h3 font-heading">{{ site:name }}</h3>
-                {{ partial src="components/contact/address" :source="company:address" /}}
-                {{ partial src="components/contact/contact" :source="company:contact" /}}
-            </div>
-            {{ partial src="components/opening_hours/table" :hours="company:opening_hours" list="true" highlight_today="true" /}}
-        </div>
-        {{ if image }}
-            <div class="relative aspect-4/3 overflow-hidden rounded-media md:aspect-auto">
-                {{ partial src="core/image/image" :image="image" class="absolute inset-0 size-full object-cover" :alt="image:alt ?? site:name" sizes="(min-width: 1200px) 600px, (min-width: 768px) 50vw, 100vw" /}}
-            </div>
-        {{ /if }}
-    </div>
+    {{ if has_business_profiles }}
+        {{ collection:business_profiles as="profiles" }}
+            {{ unless no_results }}
+                {{ tabbed = total_results > 1 && !on_profile }}
+                <div x-data="{ active: 0 }" class="space-y-6">
+                    {{ if tabbed }}
+                        <div class="flex flex-wrap gap-3" role="tablist" aria-label="{{ trans key="Locations" }}">
+                            {{ profiles }}
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    id="profile-tab-{{ id }}"
+                                    aria-controls="profile-panel-{{ id }}"
+                                    class="cursor-pointer rounded-button border border-current/20 px-5 py-3 font-medium transition-colors aria-selected:border-transparent aria-selected:bg-button aria-selected:text-button-foreground"
+                                    aria-selected="{{ first ? 'true' : 'false' }}"
+                                    :aria-selected="active === {{ index }}"
+                                    @click="active = {{ index }}"
+                                >{{ title }}</button>
+                            {{ /profiles }}
+                        </div>
+                    {{ /if }}
+                    {{ profiles }}
+                        {{ if !on_profile || id == page:id }}
+                            {{ panel_image = featured_image ?? image }}
+                            <div
+                                class="grid grid-cols-1 gap-6{{ if panel_image }} md:grid-cols-2{{ /if }}"
+                                {{ if tabbed }}
+                                    id="profile-panel-{{ id }}"
+                                    role="tabpanel"
+                                    aria-labelledby="profile-tab-{{ id }}"
+                                    x-show="active === {{ index }}"
+                                    {{ unless first }}style="display: none"{{ /unless }}
+                                {{ /if }}
+                            >
+                                <div class="flex flex-col gap-5 rounded-media border border-border bg-card p-5 text-card-foreground md:p-8">
+                                    <div class="flex flex-col gap-1 [&>ul]:mt-2 [&>ul]:flex-row [&>ul]:flex-wrap [&>ul]:gap-3">
+                                        <h3 class="text-h3 font-heading">{{ title }}</h3>
+                                        {{ if address_visible }}{{ partial src="components/contact/address" :source="address" /}}{{ /if }}
+                                        {{ if note }}<p>{{ note }}</p>{{ /if }}
+                                        {{ partial src="components/contact/contact" :source="contact" /}}
+                                    </div>
+                                    {{ partial src="components/opening_hours/table" :hours="opening_hours" list="true" highlight_today="true" /}}
+                                    {{ if cta:title }}
+                                        <div>{{ cta }}{{ partial src="core/button/button" }}{{ prefix_icon }}{{ title }}{{ suffix_icon }}{{ /partial }}{{ /cta }}</div>
+                                    {{ /if }}
+                                </div>
+                                {{ if panel_image }}
+                                    <div class="relative aspect-4/3 overflow-hidden rounded-media md:aspect-auto">
+                                        {{ partial src="core/image/image" :image="panel_image" class="absolute inset-0 size-full object-cover" :alt="panel_image:alt ?? title" sizes="(min-width: 1200px) 600px, (min-width: 768px) 50vw, 100vw" /}}
+                                    </div>
+                                {{ /if }}
+                            </div>
+                        {{ /if }}
+                    {{ /profiles }}
+                </div>
+            {{ /unless }}
+        {{ /collection:business_profiles }}
+    {{ /if }}
 {{ /partial }}

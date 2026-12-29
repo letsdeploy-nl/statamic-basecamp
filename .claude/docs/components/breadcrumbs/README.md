@@ -1,6 +1,6 @@
 # Breadcrumbs
 
-A URL-ancestry trail ("Home / Diensten / Current page") shown above the page title in the page header.
+A URL-ancestry trail (a house icon, then "Diensten / Current page") shown above the page title in the page header.
 
 ## Usage
 
@@ -17,7 +17,7 @@ Takes no params. `sections/page_header` renders it above the `<h1>`.
 ## Notes
 
 - Renders nothing on the home page or any page without ancestors: crumbs only show when `total_results > 1`.
-- The first crumb is always labelled "Home", whatever the home entry's title is. "Home" and the nav label "Breadcrumb" are English source strings in `{{ trans }}`, translated through `lang/nl.json`.
+- The first crumb is a house icon (inline svg), whatever the home entry's title is; its link is labelled "Home" for screen readers. "Home" and the nav label "Breadcrumb" are English source strings in `{{ trans }}`, translated through `lang/nl.json`.
 - The `<nav>`/`<ol>` open on the `first` iteration and close on the `last` one, inside the loop. Capturing the tag into a variable (`{{ x = {nav:breadcrumbs} }}`) silently renders nothing, so the tag pair is looped directly and gated with loop flags; only the Antlers pairs need to nest, the HTML may span iterations.
 - Colours ride on `currentColor` (opacity only, no explicit colours), so it sits on any band surface.
 - Deliberately no `BreadcrumbList` JSON-LD; that is left to the site or SEO Pro.

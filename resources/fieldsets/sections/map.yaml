@@ -21,7 +21,7 @@ fields:
     field:
       type: text
       display: Marker title
-      instructions: Text in the popup that opens when the pin is clicked. Leave empty for a pin without a popup.
+      instructions: A label above the pin. Leave empty for a pin without a label.
       width: 50
   - handle: zoom
     field:

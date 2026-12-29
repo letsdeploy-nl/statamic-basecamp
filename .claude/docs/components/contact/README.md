@@ -1,17 +1,17 @@
 # Contact
 
-Small contact building blocks — phone/WhatsApp/email links (in that order, email last), a postal address, social icons and the KVK/BTW numbers — read from the Company global. Rendered by the footer's contact and about columns and the location hours and asset-with-contact sections.
+Small contact building blocks — phone/WhatsApp/email links (in that order, email last), a postal address, social icons and the KVK/BTW numbers — for a business profile, the Brand global (socials) and the Legal global (KVK/BTW). Rendered by the footer's contact and about columns and the location hours and asset-with-contact sections.
 
 ## Usage
 
 ```antlers
-{{ partial src="components/contact/contact" :source="company:contact" /}}
-{{ partial src="components/contact/address" :source="company:address" /}}
+{{ partial src="components/contact/contact" :source="business_profile:contact" /}}
+{{ partial src="components/contact/address" :source="business_profile:address" /}}
 {{ partial src="components/contact/socials" /}}
 {{ partial src="components/contact/business_ids" /}}
 ```
 
-`contact` takes a group of `phone`, `email` and `whatsapp` as `source`; `address` takes an `address` group as `source`. Both render nothing without it. The addon always passes the Company global's groups; the parameter is there so a site can pass another group with the same fields (a location entry, a team member). `socials` and `business_ids` take no `source`: they always read the Company global.
+`contact` takes a group of `phone`, `email` and `whatsapp` as `source`; `address` takes an `address` group as `source`. Both render nothing without it. The addon passes a business profile's groups: the main profile's (`business_profile:contact`) or, inside a loop over the `business_profiles` collection, the entry's own `contact` and `address`. A site can pass any group with the same fields (a team member). `socials` and `business_ids` take no `source`: `socials` always reads the Brand global, `business_ids` the Legal global.
 
 ## Files
 
@@ -22,12 +22,15 @@ Small contact building blocks — phone/WhatsApp/email links (in that order, ema
 - No stylesheet: the four views carry their Tailwind utilities inline.
 - `resources/fieldsets/components/contact_details.yaml` — fieldset `basecamp::components.contact_details`: `phone`, `email`, `whatsapp`.
 - `resources/fieldsets/components/address.yaml` — fieldset `basecamp::components.address`: an `address` group (`street`, `postal_code`, `city`, `country`, `maps_url`).
-- `resources/fieldsets/components/socials.yaml` — fieldset `basecamp::components.socials`: a `socials` group, one URL per network above. Used by the Company global (brand accounts).
-- `resources/blueprints/globals/company.yaml` — the Company global: `contact` (a group importing `basecamp::components.contact_details`), `address` (`basecamp::components.address`), brand `socials` (`basecamp::components.socials`), `kvk` and `btw`.
+- `resources/fieldsets/components/socials.yaml` — fieldset `basecamp::components.socials`: a `socials` group, one URL per network above. Imported by the Brand global (brand accounts).
+- `resources/fieldsets/entry/business_profile.yaml` — imports `basecamp::components.address` and, in its `contact` group, `basecamp::components.contact_details`.
+- `resources/blueprints/globals/brand.yaml` — the Brand global imports `basecamp::components.socials`.
+- `resources/blueprints/globals/legal.yaml` — the Legal global: `kvk`, `btw`, `iban`, `registration_date` and a registered `address`. `_business_ids` prints the first two; `iban` and the address are for a site's own documents.
 
 ## Notes
 
-- Contact details, the address and the socials all live on the Company global.
+- Contact details and the address live on a business profile, the socials on the Brand global, the KVK and VAT numbers on the Legal global.
+- `address` has no knowledge of `address_visible`: the view that renders a profile decides whether to call it.
 - Presence-driven: a filled value renders, an empty one hides, and a block with nothing to show renders no wrapper at all.
 - `business_ids` and `socials` ignore `source`.
 - The hrefs are built by the button's `{{ href }}` tag (`src/Tags/Href.php`): the phone `tel:` href keeps only digits and `+`; the WhatsApp link keeps only digits, so editors can type any format.

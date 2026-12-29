@@ -10,6 +10,7 @@ fields:
   - handle: icon
     field:
       type: icon
+      set: icons
       display: Icon
       instructions: Optional. Shows the link as a tile with this icon in a dropdown.
       width: 50

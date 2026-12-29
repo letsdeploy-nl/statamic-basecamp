@@ -21,7 +21,7 @@ It ships in the page builder as the `quote` set (group Content); to hide it from
 ## Notes
 
 - **Font:** the quote uses the `--font-quote` token (`font-quote` utility) set in `resources/css/theme.css`, which defaults to the system serif stack (Georgia, Cambria, Times). Point it at a webfont per site — load the font in the layout's `<head>` and set `--font-quote: 'Literata', serif;` (any family with an italic).
-- **Size:** `text-h2` on mobile, `text-h1` from `md`, with `leading-snug` (looser than the heading line height, since a quote often wraps over several lines), inside a `max-w-narrow` column so lines stay short.
+- **Size:** `text-h3` on mobile, `text-h2` from `md` (the size of a section title, not of the page title), with `leading-snug` (looser than the heading line height, since a quote often wraps over several lines), inside a `max-w-narrow` column so lines stay short.
 - Both fields go through `sanitize` (HTML-escaped); `nl2br` turns the textarea's line breaks into `<br>`.
 - The text inherits the section's foreground color and the author is that color at 70% opacity, so it reads on plain and colored bands alike.
 

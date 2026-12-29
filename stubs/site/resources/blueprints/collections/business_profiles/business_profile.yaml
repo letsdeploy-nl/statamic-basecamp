@@ -1,0 +1,43 @@
+title: Business profile
+tabs:
+  main:
+    display: Main
+    sections:
+      - fields:
+          - handle: title
+            field:
+              type: text
+              required: true
+              instructions: The name of the business, or of this location when there are several.
+              validate:
+                - required
+      - display: Business profile
+        instructions: How customers reach you. The first profile in the list is the main one, used by the floating WhatsApp button and the forms.
+        fields:
+          - import: basecamp::entry.business_profile
+      - display: Listing card
+        instructions: The image shown with this profile.
+        collapsible: true
+        collapsed: true
+        fields:
+          - import: basecamp::entry.card
+      - display: Page builder
+        instructions: Only used when business profiles have pages of their own (a route on the collection).
+        collapsible: true
+        collapsed: true
+        fields:
+          - import: basecamp::page_builder
+      - display: Entry settings
+        collapsible: true
+        collapsed: true
+        fields:
+          - import: basecamp::entry.settings
+  sidebar:
+    display: Sidebar
+    sections:
+      - fields:
+          - handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: max:200

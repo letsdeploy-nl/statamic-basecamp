@@ -62,6 +62,56 @@ fields:
                     type: text
                     display: Caption
                     instructions: Optional. Shown below the image.
+            tip:
+              display: Tip
+              instructions: A highlighted box for a tip or a side note.
+              fields:
+                - handle: title
+                  field:
+                    type: text
+                    display: Title
+                    instructions: Optional, such as "Tip".
+                - handle: text
+                  field:
+                    type: markdown
+                    buttons:
+                      - bold
+                      - italic
+                      - link
+                    display: Text
+            quote:
+              display: Quote
+              instructions: A quote, with the person who said it.
+              fields:
+                - handle: quote
+                  field:
+                    type: textarea
+                    display: Quote
+                - handle: person
+                  field:
+                    type: entries
+                    collections:
+                      - team
+                    max_items: 1
+                    mode: select
+                    display: Team member
+                    instructions: Who said it. Pick a team member, or fill in a name and photo below for someone else.
+                - handle: name
+                  field:
+                    type: text
+                    display: Name
+                    width: 50
+                    if:
+                      person: empty
+                - handle: avatar
+                  field:
+                    type: assets
+                    container: assets
+                    max_files: 1
+                    display: Photo
+                    width: 50
+                    if:
+                      person: empty
             faq:
               display: FAQ
               icon: ai-chat-spark

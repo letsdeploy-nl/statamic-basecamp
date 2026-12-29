@@ -1,0 +1,12 @@
+title: Article
+fields:
+  - import: basecamp::core.content
+  - handle: author
+    field:
+      type: entries
+      collections:
+        - team
+      max_items: 1
+      mode: select
+      display: Author
+      instructions: Optional. The team member shown with the date above the article.

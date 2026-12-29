@@ -38,18 +38,23 @@ just doesn't start from a blank slate.
   - *Content*: Content, Panels, Asset with links, Stories, Quote, Notice
   - *Lists*: Cards, FAQ, Labels
   - *Social proof*: Testimonials, Logos
-  - *Actions*: Call to action, Form, Asset with contact, Location hours, Map (needs a Mapbox token)
+  - *Actions*: Call to action, Form, Asset with contact, Business profile, Map (a picture with a pin; needs a Mapbox token in `.env`)
   - *Addons*: Reviews (needs the Reviews addon)
   - *Advanced*: Slice (reusable blocks), Embed
 - **A minimal layout for landing pages**: logo-only header and a short footer with your policy links. Set `layout: minimal` on a collection.
 - **A header and footer** driven from the control panel: dropdown navigation, a mobile menu, call-to-action
   buttons, and footer columns you compose yourself.
 - **One theme.** Every color, font, width and radius is a token; your site sets the ones it changes.
-  The font defaults to the system sans-serif stack; set `--font-sans` to use your own.
+  The font defaults to the system sans-serif stack; set `--font-sans` to use your own, and
+  `--font-heading` for titles in another face.
 - **Dark mode** that follows the visitor's system setting: pure CSS, no toggle, no flash.
 - **Accessibility built in**: visible focus rings, keyboard-operable menus, a skip link, reduced-motion support.
 - **Slices** for reusable blocks, and optional Google reviews through an addon.
-- **JSON-LD** for FAQs.
+- **A team**: one entry per person, used as the author of an article, the receiver of a form and the
+  people at a business profile. Nobody needs a control-panel account to appear on the site.
+- **Articles**, as one optional install step: an article page with author, date, reading time, the image
+  beside the title, share links and more articles.
+- **JSON-LD** for FAQs and articles.
 
 ## Requirements
 
@@ -75,8 +80,9 @@ just doesn't start from a blank slate.
 
    Statamic's home page and its `home` template stay as they are until you replace them.
 
-3. **Publish what has to live in your site**: the global sets, the navigations, the `slices`
-   collection and the page and slice blueprints. Existing files are left alone.
+3. **Publish what has to live in your site**: the global sets, the navigations, the `slices`,
+   `business_profiles` and `team` collections and their blueprints, and the page blueprint. Existing
+   files are left alone.
 
    ```bash
    php artisan vendor:publish --tag=basecamp-site
@@ -85,8 +91,11 @@ just doesn't start from a blank slate.
 4. **Add the npm packages** the components use:
 
    ```bash
-   npm install alpinejs @alpinejs/collapse @alpinejs/focus embla-carousel embla-carousel-autoplay mapbox-gl
+   npm install alpinejs @alpinejs/collapse @alpinejs/focus embla-carousel embla-carousel-autoplay
    ```
+
+   Icon fields pick from the SVG files in `resources/icons` (one file per icon, named after it). Put
+   your icon set there; without the folder editors get Statamic's built-in icons.
 
 5. **Import the stylesheet** in `resources/css/site.css`, after Tailwind, and your own theme after it:
 
@@ -123,14 +132,22 @@ just doesn't start from a blank slate.
    @vendor/letsdeploy/statamic-basecamp/AGENTS.md
    ```
 
-Fill the globals in the control panel (Brand, Company, Header and Footer), fill the navigations, and
+Create a business profile (Collections → Business profiles) with your address, contact details and
+opening hours: the footer, the contact sections, the forms and the floating WhatsApp button read it,
+and a site needs at least one. Add the people who appear on the site as team members (Collections →
+Team): an article's author and a form's receiver are picked from them. Fill the globals in the control panel (Brand, Legal, Header and Footer), fill the navigations, and
 build your pages: a page without a template of its own uses the page builder.
 
 The addon is written in English and ships Dutch, for the site and the control panel alike. A site
 whose locale is `nl` shows Dutch; add your own `lang/{locale}.json` for any other language.
 
-For search engines the layout prints a title, a canonical link and basic Open Graph tags. Meta
-descriptions and richer SEO are left to you, for example with SEO Pro.
+The title, meta description, canonical link and Open Graph tags come from
+[SEO Pro](https://statamic.com/addons/statamic/seo-pro), which Basecamp requires and Composer installs
+with it. Set its defaults in the control panel.
+
+Front-end strings follow the site's language, not the app's: set `lang: nl` on the site in
+`resources/sites.yaml` for Dutch (`nl_NL` does not match and shows English). The control panel follows
+`APP_LOCALE` and each user's own preference, so it can stay English.
 
 ## Make it yours
 
@@ -142,7 +159,7 @@ Everything is overridden the same way: put a file in your site and it replaces t
 | A view | the same path under `resources/views/`, e.g. `resources/views/sections/hero/_hero.antlers.html` |
 | A fieldset | `resources/fieldsets/vendor/basecamp/…`, e.g. `resources/fieldsets/vendor/basecamp/sections/hero.yaml` |
 | The page builder | `resources/fieldsets/vendor/basecamp/page_builder.yaml` |
-| A globals or navigation blueprint | its normal path, e.g. `resources/blueprints/globals/company.yaml` |
+| A globals or navigation blueprint | its normal path, e.g. `resources/blueprints/globals/brand.yaml` |
 | Tags in the `<head>` (favicons, analytics…) | `resources/views/shell/head/_site.antlers.html` |
 | A script | `Alpine.data('stories', yourFactory)` after `Alpine.plugin(basecamp)` in `site.js` |
 | A translation | `lang/nl.json` in your site |
@@ -200,13 +217,34 @@ Style it with Tailwind utilities in the view.
 ## Collections
 
 The addon provides the `pages` blueprint and a `slices` collection (reusable page-builder blocks for
-the **Slice** section). For the **Reviews** section, add the
+the **Slice** section).
+
+For articles (a blog, news), run `php artisan vendor:publish --tag=basecamp-articles`. It adds an `articles` collection
+at `/blog/{slug}` and an Articles global. An article is a title, one rich-text body, an author (a team member) and the
+Listing card (image and excerpt); the page is the addon's `articles/show` template. List the articles
+on any page with the **Cards** section, and fill the Articles global to show a contact card beside
+every article or to turn on share links. See [`components/article`](.claude/docs/components/article/README.md). For the **Reviews** section, add the
 [`letsdeploy/statamic-reviews`](https://github.com/letsdeploy-nl/statamic-reviews) addon, which fills a
 `reviews` collection and the Review global from Google. Both the section and the review summary in the
 hero and page header show nothing without it; the section sits in its own *Addons* group in the page builder.
 
-Anything else (blog, team, vacancies, locations, testimonials) is yours to build. The business's
-address, contact details and opening hours live on the Company global.
+The `business_profiles` collection holds how customers reach the business: one entry with the name,
+address, contact details and opening hours, or one per location for a business with several. Turn off
+"Show address to customers" on a profile for a business nobody can visit; the hours then read as the
+hours you can be reached. The first profile in the list is the main one. With several, the opening-hours
+section shows a tab per profile and the footer lists them; give the collection a `route` when each
+should have a page of its own. Logos, the about text, socials, badges and selling points are on the
+Brand global; KVK, VAT number and registration date on the Legal global, which also holds an IBAN and a
+registered address for your own documents (neither is shown on the site). See
+[`components/business_profile`](.claude/docs/components/business_profile/README.md).
+
+The `team` collection holds the people behind the business: a name, a role, a photo and a short text
+each. Pick a team member as the author of an article or the receiver of a form, add them to a business
+profile's team, or list the collection on a page with the **Cards** section. They are not users: a
+user is for logging in, and a person shown on the site needs no account. Give the collection a `route`
+when each member should have a page. See [`components/team`](.claude/docs/components/team/README.md).
+
+Anything else (vacancies, testimonials) is yours to build.
 
 ### Building a collection's blueprint
 
@@ -263,9 +301,9 @@ contact details, opening hours…), `shell` (header, footer) and `sections` (the
 
 Styling is Tailwind utilities written in the templates, built on the theme tokens (`bg-primary`,
 `rounded-media`). Variants are a data attribute on the element (`data-variant="outline"`) styled with
-`data-[variant=outline]:…` utilities. Six stylesheets remain for what a template can't carry: the
-theme, the focus ring, the background pattern, rich text from the editor (`.rich-text`), the spacing
-between sections and the form fields Statamic renders.
+`data-[variant=outline]:…` utilities. Eight stylesheets remain for what a template can't carry: the
+theme, the focus ring, the heading utility, the background pattern, rich text from the editor (`.rich-text`), the spacing
+between sections, what coloured surfaces change for their content and the form fields Statamic renders.
 
 ## Documentation
 

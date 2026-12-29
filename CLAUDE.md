@@ -15,25 +15,31 @@ components and the CSS to match. A site installs it with `composer require` and 
   fieldset in `resources/fieldsets/vendor/basecamp/…`; a globals or navigation blueprint at its normal
   path; a token in its own `@theme`; a script by registering `Alpine.data` again; a translation in its
   `lang/nl.json`.
-- **The addon is the website, not its content types.** It ships no collections besides `slices` and
+- **The addon is the website, not its content types.** It ships no collections besides `slices`,
+  `business_profiles` (how customers reach the business: every site has at least one), `team` (the
+  people shown on the site) and the optional
+  articles (`--tag=basecamp-articles`: an `articles` collection on the addon's `articles/show`), and
   no demo content. A site builds its own collections from the entry blocks (see `AGENTS.md`).
 
 ## Where things are
 
 ```
-src/ServiceProvider.php        # view fallback, JSON translations, blueprint fallbacks, publish tag, has_reviews
-src/Tags/                      # the href and json_ld tags
+src/ServiceProvider.php        # view fallback, JSON translations, blueprint fallbacks, publish tags, icons set, has_reviews, business_profile
+src/Tags/                      # the href, json_ld and static_map tags
+config/basecamp.php            # the Mapbox token and style for the Map section, from .env
 resources/views/{group}/{name}/   # one folder per component; group = core|components|shell|sections
 resources/views/layout.antlers.html, minimal.antlers.html (the landing-page layout), default.antlers.html, errors/404.antlers.html
 resources/fieldsets/{group}/   # fieldsets, namespace basecamp:: (basecamp::sections.hero)
-resources/fieldsets/entry/     # blocks a site attaches to a collection: entry.card, entry.settings
+resources/fieldsets/entry/     # blocks a site attaches to a collection: entry.card, entry.settings, entry.article, entry.business_profile, entry.team_member
 resources/fieldsets/page_builder.yaml   # every section's stanza (basecamp::page_builder)
 resources/blueprints/globals|navigation/   # fallback blueprints
-resources/css/basecamp.css     # the CSS entry a site imports (theme.css + five stylesheets + @source)
+resources/css/basecamp.css     # the CSS entry a site imports (theme.css + seven stylesheets + @source)
 resources/css/theme.css        # every token's default
 resources/js/basecamp.js       # the JS entry: an Alpine plugin registering every factory
 lang/nl.json                   # Dutch, for the front end and the control panel
 stubs/site/                    # published with vendor:publish --tag=basecamp-site
+stubs/articles/                # the optional articles, --tag=basecamp-articles
+resources/views/articles/show.antlers.html   # the article page
 tests/                         # the tags and the addon's wiring
 ```
 
@@ -78,12 +84,23 @@ composer pint                            # code style
   site has no file at that path.
 - **Collection blueprints are published**, not registered: Statamic lists a collection's blueprints
   from the site's folder, and `Blueprint::addNamespace('collections.pages', …)` throws in Statamic 6.
-- **Content is published** (`stubs/site`: global sets, nav definitions, the `slices` collection, the
-  page and slice blueprints) with Laravel's `publishes()`. Existing files are skipped unless `--force`.
+- **Content is published** (`stubs/site`: global sets, nav definitions, the `slices`,
+  `business_profiles` and `team` collections, the page, slice, business-profile and team-member blueprints) with Laravel's `publishes()`. Existing files are skipped unless `--force`.
 - **Entries**: `basecamp.css` and `basecamp.js`. Add a line there when you add a component stylesheet
   or script. Component JS never imports `alpinejs`; the site owns the one Alpine instance.
 - **Reviews** come from the optional `letsdeploy/statamic-reviews` addon (the `reviews` collection and
   the Review global). The section checks `has_reviews`; the review summary renders nothing without it.
+- **Business details**: there is no Company global. Address, contact details and opening hours are
+  entries of the `business_profiles` collection (one or several, same views); the provider puts
+  `has_business_profiles` and `business_profile` (the one being viewed, else the first in order) on the
+  cascade. Logos, about text, socials, badges and selling points are the Brand global; KVK, VAT number
+  and registration date the Legal global (which also stores an IBAN and a registered address that no
+  view prints). See `.claude/docs/components/business_profile/README.md`.
+- **People** are entries of the `team` collection, never users: the article `author`, the Form
+  section's `receiver` and a business profile's `team` are `entries` fields on it. Users are only for
+  logging in. See `.claude/docs/components/team/README.md`.
+- **SEO Pro is required** (`statamic/seo-pro` in `composer.json`): the head prints `{{ seo_pro:meta }}`
+  and no title, canonical or Open Graph tag of its own.
 - Keep runtime PHP to documented Statamic and Laravel APIs.
 
 ## Rules that apply everywhere
@@ -94,5 +111,6 @@ composer pint                            # code style
   declared outside `resources/css/theme.css`.
 - No inline comments in component files; explanations go in the component's README.
 - Every non-pair partial call is self-closing (`/}}`).
-- No icon files and no icon set: inline `<svg>` only.
+- No icon files in the addon: templates use inline `<svg>`; icon fields pick from the `icons` set, the
+  site's own `resources/icons` (Font Awesome Pro is licensed per site and never ships here).
 - Fieldsets are imported by namespaced handle (`import: basecamp::core.button`).

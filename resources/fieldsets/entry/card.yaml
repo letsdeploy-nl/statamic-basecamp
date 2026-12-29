@@ -11,6 +11,7 @@ fields:
   - handle: icon
     field:
       type: icon
+      set: icons
       display: Icon
       instructions: Optional. Shown as a tinted chip in place of an image.
       if:

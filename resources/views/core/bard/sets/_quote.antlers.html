@@ -1,0 +1,24 @@
+{{ if quote }}
+    <figure class="space-y-4 rounded-media border border-border bg-card p-5 text-card-foreground md:p-6">
+        <blockquote class="italic">
+            <p>{{ quote | sanitize | nl2br }}</p>
+        </blockquote>
+        {{ if person }}
+            {{ person }}
+                <figcaption class="flex items-center gap-3 font-semibold italic">
+                    {{ if featured_image }}
+                        <img src="{{ glide :src="featured_image" width="80" height="80" fit="crop_focal" format="webp" }}" width="80" height="80" alt="" class="size-10 rounded-full object-cover" loading="lazy" decoding="async">
+                    {{ /if }}
+                    {{ title }}
+                </figcaption>
+            {{ /person }}
+        {{ elseif name || avatar }}
+            <figcaption class="flex items-center gap-3 font-semibold italic">
+                {{ if avatar }}
+                    <img src="{{ glide :src="avatar" width="80" height="80" fit="crop_focal" format="webp" }}" width="80" height="80" alt="" class="size-10 rounded-full object-cover" loading="lazy" decoding="async">
+                {{ /if }}
+                {{ name }}
+            </figcaption>
+        {{ /if }}
+    </figure>
+{{ /if }}

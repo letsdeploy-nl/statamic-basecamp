@@ -1,0 +1,41 @@
+title: Team member
+tabs:
+  main:
+    display: Main
+    sections:
+      - fields:
+          - handle: title
+            field:
+              type: text
+              display: Name
+              required: true
+              validate:
+                - required
+      - display: Team member
+        instructions: The people behind the business. A team member can be the author of an article, the receiver of a form and part of a business profile's team.
+        fields:
+          - import: basecamp::entry.team_member
+      - display: Listing card
+        instructions: Their photo, and a short text for when a Cards section lists the team.
+        fields:
+          - import: basecamp::entry.card
+      - display: Page builder
+        instructions: Only used when team members have pages of their own (a route on the collection).
+        collapsible: true
+        collapsed: true
+        fields:
+          - import: basecamp::page_builder
+      - display: Entry settings
+        collapsible: true
+        collapsed: true
+        fields:
+          - import: basecamp::entry.settings
+  sidebar:
+    display: Sidebar
+    sections:
+      - fields:
+          - handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: max:200

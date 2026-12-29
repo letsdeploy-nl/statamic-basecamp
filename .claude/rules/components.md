@@ -55,7 +55,7 @@ update that README. How the components relate is in `.claude/docs/README.md`.
   `{{ trans key="English source string" }}` (params as extra attributes: `{{ trans key=":count out of 5
   stars" :count="stars" }}`), with the Dutch in `lang/nl.json`. English is the addon's default; a site
   with locale `nl` gets Dutch. Dates are `{{ date | iso_format('L') }}` (locale-aware), never a fixed
-  `d-m-Y`. The names of global sets, navigations, collections and their blueprints (Brand, Company, Header, Footer, Main nav, Slices, Page) are **not** translated: they stay English in a Dutch control panel, so don't add them to `lang/nl.json`. CP labels and instructions in fieldsets are English too and translated in the same file —
+  `d-m-Y`. The names of global sets, navigations, collections and their blueprints (Brand, Legal, Header, Footer, Articles, Main nav, Slices, Business profiles, Team, Page) are **not** translated: they stay English in a Dutch control panel, so don't add them to `lang/nl.json`. CP labels and instructions in fieldsets are English too and translated in the same file —
   add the Dutch line when you add a field, and keep Dutch examples out of English instructions.
 - **Variants, one rule.** A section's variant field is `{handle}_variant` (`hero_variant`,
   `cards_variant`, `logos_variant`, `reviews_variant`, `notice_variant`), its partials live in
@@ -63,11 +63,14 @@ update that README. How the components relate is in `.claude/docs/README.md`.
   (the section header's `variant`, `settings:variant`) are already namespaced and stay plain.
 - **Fieldsets and blueprints are one YAML style** (2-space indent, `- handle:` lists, as PyYAML's block
   style writes them). Keep it when hand-editing so site diffs against upstream stay quiet.
-- **No icon files, no icon set.** The addon ships no `resources/svg`. Every icon a template renders is
+- **Re-pointing a token for a surface** (the button on the primary band, the focus ring on the footer) goes in
+  `resources/css/core/surface/surface.css`, keyed on `data-surface`; never a `[--color-…]` class in a view.
+- **No icon files in the addon.** The addon ships no `resources/svg`. Every icon a template renders is
   inline `<svg … aria-hidden="true" viewBox="0 0 640 640">` markup sized with
   a utility; the drawings are the few Font Awesome icons the templates need (see
-  `.claude/docs/icons/README.md`). Icon *fields* use Statamic's built-in set (no `set:` key). Never add an icon folder or ship
-  an icon set as files (licence terms) — a site with its own licence adds its icons in its own repo.
+  `.claude/docs/icons/README.md`). Every icon *field* has `set: icons`: the set the provider registers
+  on the site's `resources/icons` folder. Never add an icon folder or ship an icon set as files
+  (licence terms: this repository is public) — each site holds its own copy in its own repo.
 - **No inline comments in component files** (Antlers `{{# #}}`, CSS `/* */`, JS `//`). Everything
   worth explaining — params, presence rules, gotchas, accessibility reasons — goes in the
   component's `.claude/docs/{group}/{name}/README.md` (Usage / Files / Notes / Uses). Change the code → update its README.
@@ -81,7 +84,7 @@ update that README. How the components relate is in `.claude/docs/README.md`.
   A bare `{{ partial … }}` gets paired with a later `{{ /partial }}` in the same template (the section
   wrapper, a button) — it silently swallows the markup in between, or throws "Unclosed if" / "Unpaired
   else" when the pairing crosses a control structure. Only `core/section/section`, `core/button/button`,
-  `core/{type}/{type}` and `components/media_list/media_list` are used as pairs.
+  `core/{type}/{type}`, `components/media_list/media_list` and `components/page_band/page_band` are used as pairs.
 - Don't capture a tag's result into a variable (`{{ x = {nav:breadcrumbs} }}` rendered nothing,
   silently). Loop the tag pair directly and gate inside it with loop meta variables
   (`total_results`, `first`, `last`); unbalanced *HTML* across iterations is fine, only Antlers
