@@ -18,6 +18,7 @@ override as little as needed, because an overridden file no longer follows updat
 - **A globals or navigation blueprint**: its normal path, e.g. `resources/blueprints/globals/brand.yaml`.
 - **A token** (color, radius, font, width): `resources/css/theme.css`, inside `@theme { … }`.
 - **Tags in the `<head>`** (favicons, analytics, another addon's loader): `resources/views/shell/head/_site.antlers.html`. Don't copy the layout for this.
+- **An item of your own in the header** (a cart icon, a language switch): `resources/views/shell/header/_site.antlers.html`. Like the head file it is empty in the addon, so filling it is not an override.
 - **A landing-page collection** (logo-only header, short footer with the policy links from the Footer global): `layout: minimal` in the collection's yaml.
 - **A script**: `Alpine.data('name', factory)` after `Alpine.plugin(basecamp)` in `resources/js/site.js`.
 - **A translation**: `lang/nl.json`.

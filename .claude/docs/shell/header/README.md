@@ -23,7 +23,11 @@ The layout already does this, and `header.js` is registered by the addon's `reso
 - `resources/js/shell/header/header.js` — two Alpine components: `x-data="dropdown"` (`toggle`, `open`, `close`, `clickOutside`) and `x-data="mobileMenu"` (`toggleMenu`, `openSubmenu`, `closeSubmenu`). It only holds state (`isActive`, `activeSubmenu`) and moves focus; every animation is a CSS transition in the views.
 - Also: `resources/blueprints/globals/header.yaml` (Header global: `actions` replicator of `button` sets), `resources/blueprints/navigation/main_nav.yaml` (imports `nav_item`), `stubs/site/content/globals/header.yaml` and `stubs/site/content/navigation/main_nav.yaml` (pages collection, `max_depth: 3`). The global and nav need these content files in the site to appear in the CP; `vendor:publish --tag=basecamp-site` copies them.
 
+- `resources/views/shell/header/_site.antlers.html` — empty on purpose: the site's own header item, rendered after the actions.
+
 ## Notes
+
+- The logo is `h-(--header-logo-height)` and, from `md`, `h-(--header-logo-height-md)`. A dropdown item's icon square is `bg-icon-chip`.
 
 - **A site adds its own item to the header** (a cart icon, a language switch) in `resources/views/shell/header/_site.antlers.html`. The addon's file is empty on purpose and renders after the actions; a site never has to copy `_header` for this, the same idea as `shell/head/_site`.
 

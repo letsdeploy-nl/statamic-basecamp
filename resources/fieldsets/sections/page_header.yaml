@@ -13,8 +13,14 @@ fields:
       max_files: 1
       type: assets
       display: Image
-      instructions: Optional. Shown beside the title, cropped to the height of the text around its focal point. Without an image the header is one centred column.
+      instructions: Optional. Shown beside the title, whole and at its own proportions. Without an image the header is one centred column.
   - import: basecamp::core.buttons
+  - handle: hide_breadcrumbs
+    field:
+      type: toggle
+      default: false
+      display: Hide breadcrumbs
+      width: 33
   - handle: show_reviews
     field:
       type: toggle

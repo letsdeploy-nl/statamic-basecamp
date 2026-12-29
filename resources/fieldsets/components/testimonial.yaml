@@ -5,6 +5,11 @@ fields:
       type: text
       display: Role
       instructions: Optional. e.g. job title and company.
+  - handle: date
+    field:
+      type: date
+      display: Date
+      instructions: Optional. Shown under the name.
   - handle: content
     field:
       type: textarea

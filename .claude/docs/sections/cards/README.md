@@ -12,6 +12,7 @@ It ships in the page builder as the `cards` set; to hide it from editors, remove
 - `cards_variant` — `default`, `cover` (image fills the card, title overlaid) or `profile` (for listing business profiles: image, name, address, note, the profile's button and a link to its page).
 - `cards_collection` — the collection to list (one; required when source is `collection`).
 - `cards_entries` — hand-picked entries from any collection, shown in the picked order (required when source is `entries`). Use it for a selection, e.g. a few popular treatments, instead of a whole collection.
+- `cards_sort` — optional order for a collection: newest first (`date:desc`), oldest first (`date:asc`) or title A to Z (`title:asc`). Empty keeps the collection's own order.
 - `cards_limit` — number of cards; with pagination on, the number per page (collection only).
 - `cards_paginate` — split the collection into pages with page links below (collection only).
 - `cards_items` — grid of hand-authored cards (custom only), each with:

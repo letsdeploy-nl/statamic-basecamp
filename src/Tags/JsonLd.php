@@ -74,8 +74,20 @@ class JsonLd extends Tags
                 'jobTitle' => (string) $author->value('role') ?: null,
             ]) : null,
             'image' => $image instanceof Asset ? $image->absoluteUrl() : null,
-            'publisher' => ['@type' => 'Organization', 'name' => (string) Site::current()->name()],
+            'publisher' => ['@type' => 'Organization', 'name' => $this->businessName()],
         ]));
+    }
+
+    /**
+     * The name of the business: the main business profile's, else the site's.
+     */
+    private function businessName(): string
+    {
+        $profile = $this->context->value('business_profile');
+
+        return $profile instanceof Entry && (string) $profile->value('title') !== ''
+            ? (string) $profile->value('title')
+            : (string) Site::current()->name();
     }
 
     /**

@@ -54,7 +54,7 @@ update that README. How the components relate is in `.claude/docs/README.md`.
 - **No hardcoded copy in views.** Every visible string, `aria-label` and Alpine label is
   `{{ trans key="English source string" }}` (params as extra attributes: `{{ trans key=":count out of 5
   stars" :count="stars" }}`), with the Dutch in `lang/nl.json`. English is the addon's default; a site
-  with locale `nl` gets Dutch. Dates are `{{ date | iso_format('L') }}` (locale-aware), never a fixed
+  with locale `nl` gets Dutch. Dates are `{{ date | iso_format('LL') }}` (locale-aware, the long form: "11 december 2026"), never a fixed
   `d-m-Y`. The names of global sets, navigations, collections and their blueprints (Brand, Legal, Header, Footer, Articles, Main nav, Slices, Business profiles, Team, Page) are **not** translated: they stay English in a Dutch control panel, so don't add them to `lang/nl.json`. CP labels and instructions in fieldsets are English too and translated in the same file —
   add the Dutch line when you add a field, and keep Dutch examples out of English instructions.
 - **Variants, one rule.** A section's variant field is `{handle}_variant` (`hero_variant`,

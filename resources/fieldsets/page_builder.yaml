@@ -142,6 +142,12 @@ fields:
               instructions: Shows the newest Google reviews. Needs the Reviews addon (letsdeploy/statamic-reviews); shows nothing without it.
               fields:
                 - import: basecamp::sections.reviews
+            product:
+              display: Product
+              icon: shopping-cart
+              instructions: A product with its price and a button that puts it in the cart. Needs the Cargo addon (duncanmcclean/statamic-cargo); shows nothing without it.
+              fields:
+                - import: basecamp::sections.product
         advanced:
           display: Advanced
           instructions: Reusable slices and raw embeds.

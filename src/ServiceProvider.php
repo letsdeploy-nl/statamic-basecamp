@@ -2,6 +2,8 @@
 
 namespace Letsdeploy\StatamicBasecamp;
 
+use DuncanMcClean\Cargo\Cargo;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
 use Statamic\Contracts\Entries\Entry as EntryContract;
 use Statamic\Facades\Blueprint;
@@ -46,6 +48,7 @@ class ServiceProvider extends AddonServiceProvider
             ->bootIconSet()
             ->bootReviewsFlag()
             ->bootBusinessProfiles()
+            ->bootShop()
             ->bootSiteLanguage();
     }
 
@@ -148,6 +151,38 @@ class ServiceProvider extends AddonServiceProvider
                         ->orderBy('order')
                         ->first()
             );
+        });
+
+        return $this;
+    }
+
+    /**
+     * The Product section sells through the optional duncanmcclean/statamic-cargo addon, whose tags
+     * only exist when it is installed: the section checks `has_shop` first. `shop` carries what the
+     * buy box needs: whether prices include tax, and where the cart is (the site's route named
+     * `cart`, else Cargo's checkout route).
+     */
+    private function bootShop(): self
+    {
+        Cascade::hydrated(function ($cascade) {
+            $installed = class_exists(Cargo::class);
+
+            $cascade->set('has_shop', $installed);
+
+            if (! $installed) {
+                return;
+            }
+
+            $checkout = (string) config('statamic.cargo.routes.checkout', 'checkout');
+
+            $cascade->set('shop', [
+                'prices_include_tax' => (bool) config('statamic.cargo.taxes.price_includes_tax'),
+                'cart_url' => match (true) {
+                    Route::has('cart') => route('cart'),
+                    Route::has($checkout) => route($checkout),
+                    default => null,
+                },
+            ]);
         });
 
         return $this;

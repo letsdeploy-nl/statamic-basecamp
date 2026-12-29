@@ -22,6 +22,7 @@ Plus the shared section header and section settings. The links themselves have n
 ## Notes
 
 - With one profile the rows read "Call us", "WhatsApp" and "Email us" (in that order); a channel that is not filled in gets no row.
+- With one profile whose address is shown and has a `maps_url`, a fourth row, "Route", opens that address; its second line is the street.
 - With several profiles each row is labelled with the action and the profile: "Call {title}", "WhatsApp {title}" and "Email {title}", with the number or address underneath as before.
 - The links are built by the shared `{{ href }}` tag from the `link_type` each row passes (`tel`, `whatsapp`, `email`): `tel:` links strip everything except digits and `+`; `wa.me` links strip everything except digits. WhatsApp opens in a new tab.
 - The image honours the asset's focal point: the template passes `image:src:focus_css` as the `--media-focus` custom property, used as `object-position` (default `50% 50%`).

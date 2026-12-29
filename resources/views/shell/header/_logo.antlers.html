@@ -1,19 +1,19 @@
 {{ if brand:logo_on_dark && brand:logo_on_light }}
     <img
-        class="h-(--header-logo-height) shrink-0 [@container_style(--header-scheme:dark)]:hidden"
+        class="h-(--header-logo-height) md:h-(--header-logo-height-md) shrink-0 [@container_style(--header-scheme:dark)]:hidden"
         src="{{ brand:logo_on_light:url }}"
         draggable="false"
         alt="{{ site:name }}"
     />
     <img
-        class="hidden h-(--header-logo-height) shrink-0 [@container_style(--header-scheme:dark)]:block"
+        class="hidden h-(--header-logo-height) md:h-(--header-logo-height-md) shrink-0 [@container_style(--header-scheme:dark)]:block"
         src="{{ brand:logo_on_dark:url }}"
         draggable="false"
         alt="{{ site:name }}"
     />
 {{ elseif brand:logo_on_light || brand:logo_on_dark }}
     <img
-        class="h-(--header-logo-height) shrink-0"
+        class="h-(--header-logo-height) md:h-(--header-logo-height-md) shrink-0"
         src="{{ brand:logo_on_light:url ?? brand:logo_on_dark:url }}"
         draggable="false"
         alt="{{ site:name }}"

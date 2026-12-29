@@ -1,6 +1,6 @@
-# Location hours
+# Business profile (section)
 
-In the page builder this section is called **Business profile**. Its handle, folder and set type stay `location_hours`, so existing content keeps working.
+In the page builder this section is called **Business profile** (its fieldset is titled "Business profile section"). Its handle, folder and set type stay `location_hours`, so existing content keeps working.
 
 The address, contact links and opening hours of a business profile in one card, with today highlighted, next to an optional image. A business with several profiles gets a tab per profile.
 

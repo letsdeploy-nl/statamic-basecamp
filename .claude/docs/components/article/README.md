@@ -17,12 +17,12 @@ A site with its own collection uses the same template by setting `template: arti
 - `basecamp::entry.article` — `content` (the `basecamp::core.content` rich text: the whole article) and `author` (one team member, an entry of the `team` collection; optional).
 - `basecamp::entry.card` — `featured_image` (also the image in the article's header band), `excerpt` (the intro under the article's title, the card text and, through the collection's `inject`, the meta description) and `card_meta`.
 - The date comes from the dated collection.
-- Articles global (`resources/blueprints/globals/articles.yaml`, a fallback blueprint): `sidebar_variant` (`default` | `primary` | `secondary`: the card's colour, as a section's), `sidebar_text`, `sidebar_button` (a `basecamp::core.button` group), `image_whole` (show an article's image uncropped; off by default), `contents` (the table of contents, for the whole site), `after_article` (one slice) and `share`.
+- Articles global (`resources/blueprints/globals/articles.yaml`, a fallback blueprint): `sidebar_variant` (`default` | `primary` | `secondary`: the card's colour, as a section's), `sidebar_text`, `sidebar_button` (a `basecamp::core.button` group), `contents` (the table of contents, for the whole site), `after_article` (one slice) and `share`.
 
 ## Files
 
 - `resources/views/articles/show.antlers.html` — the page: the header band (breadcrumbs, `<h1>`, excerpt, meta line, featured image), the body with its side column, then more articles. Pushes `{{ json_ld:article }}`.
-- `resources/views/components/article/_meta.antlers.html` — author (the team member's photo and name), date, reading time (words / 200, rounded up; hidden for an article under two minutes).
+- `resources/views/components/article/_meta.antlers.html` — author (the team member's photo and name), date, reading time from the `{{ reading_time }}` tag (hidden for an article under two minutes).
 - `resources/views/components/article/_contents.antlers.html` — the table of contents box (`x-data="articleContents"`).
 - `resources/js/components/article/article.js` — the `articleContents` factory, registered in `resources/js/basecamp.js`.
 - `resources/views/components/article/_author.antlers.html` — the card in the side column: the author's photo, name and role, the global's text and button. Renders nothing when both are empty.
@@ -30,12 +30,13 @@ A site with its own collection uses the same template by setting `template: arti
 - `resources/views/components/article/_more.antlers.html` — the fallback under the article when the global picks no slice: the three latest other entries of the same collection as cards, under "More articles", as a `data-section="default"` block.
 - `resources/fieldsets/entry/article.yaml`, `resources/blueprints/globals/articles.yaml`.
 - `stubs/articles/` — what the publish tag copies.
-- `src/Tags/JsonLd.php` — `article()`: headline, dates, author (a `Person` with the member's name and, when filled, `jobTitle` from their `role`), image, publisher (the site's name). Renders nothing without a title.
+- `src/Tags/JsonLd.php` — `article()`: headline, dates, author (a `Person` with the member's name and, when filled, `jobTitle` from their `role`), image, publisher (the main business profile's name, else the site's). Renders nothing without a title.
+- `src/Tags/ReadingTime.php` — `{{ reading_time }}`: the minutes to read `content`, at 200 words a minute, rounded up. It walks the raw rich text, so text inside sets (a FAQ, a tip, a quote) counts too.
 
 ## Notes
 
 - The band is `components/page_band` (with `width="wide"`), the same partial the page header section uses.
-- **The article opens like every other page**: a band in the `page-header` colour (`data-surface="page-header"`), with breadcrumbs, title, the excerpt (when filled, in `text-lead`) and meta on the left and the featured image on the right, as tall as the title block and cropped around its focal point (`fit="cover"`, the same as a page header; a wide frame under the title below `lg`). The image lives in the band, so the text below starts at once. A site whose images have text in them, such as flyers, turns on `image_whole` on the Articles global: the image is then shown whole, at its own proportions.
+- **The article opens like every other page**: a band in the `page-header` colour (`data-surface="page-header"`), with breadcrumbs, title, the excerpt (when filled, in `text-lead`) and meta on the left and the featured image on the right, whole and at its own proportions (capped at `max-h-120`, and at `max-h-56` centred under the title below `lg`), the same as a page header. The image lives in the band, so the text below starts at once, and a banner, a cover and a flyer all fit.
 - **Below the band the same split continues** (`data-layout="split"`, 3fr / 2fr): the text on the left under the title, a side column on the right under the image holding the table of contents, the author card and the share links. From `lg` the column is sticky (`top-28`, clear of the sticky header).
 - **The side column exists only when it has something to hold** (the table of contents, a filled author card, or share links). Otherwise the body is one centred reading column (`data-layout="single"`, `max-w-content`). The text is the page's body size, no larger.
 - **Below `lg`** the aside is `display: contents`, so its parts are ordered around the text: the table of contents first, as a collapsed "In this article" box, then the text, then the card and the share links.

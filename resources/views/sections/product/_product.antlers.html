@@ -1,0 +1,23 @@
+{{ if has_shop }}
+    {{ item = product ?? page }}
+    {{ partial src="core/section/section" }}
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-center lg:gap-12">
+            {{ if item:featured_image }}
+                <div class="overflow-hidden rounded-media bg-muted">
+                    {{ partial src="core/image/image" :image="item:featured_image" class="block h-auto w-full" :alt="item:title" sizes="(min-width: 1200px) 600px, (min-width: 768px) 50vw, 100vw" /}}
+                </div>
+            {{ /if }}
+            <div class="flex flex-col items-start gap-6">
+                <{{ heading ?? 'h2' }} class="text-h2 font-heading">{{ item:title }}</{{ heading ?? 'h2' }}>
+                {{ if intro }}
+                    <div class="rich-text">
+                        {{ intro }}
+                            {{ partial src="core/bard/sets/{type}" /}}
+                        {{ /intro }}
+                    </div>
+                {{ /if }}
+                {{ partial src="components/buy_box/buy_box" :product="item" :label="button_label" /}}
+            </div>
+        </div>
+    {{ /partial }}
+{{ /if }}

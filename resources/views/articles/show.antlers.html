@@ -1,6 +1,6 @@
 {{ push:json_ld }}{{ json_ld:article }}{{ /push:json_ld }}
 <article class="last:pb-section">
-    {{ partial src="components/page_band/page_band" width="wide" :fit="articles:image_whole ? 'contain' : 'cover'" :image="featured_image" :image_alt="title" }}
+    {{ partial src="components/page_band/page_band" width="wide" :image="featured_image" :image_alt="title" }}
         <div class="space-y-4">
             {{ partial src="components/breadcrumbs/breadcrumbs" /}}
             <h1 class="text-h1 font-heading lg:text-display">{{ title }}</h1>

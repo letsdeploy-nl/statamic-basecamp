@@ -25,7 +25,7 @@ components and the CSS to match. A site installs it with `composer require` and 
 
 ```
 src/ServiceProvider.php        # view fallback, JSON translations, blueprint fallbacks, publish tags, icons set, has_reviews, business_profile
-src/Tags/                      # the href, json_ld and static_map tags
+src/Tags/                      # the href, json_ld, static_map and reading_time tags
 config/basecamp.php            # the Mapbox token and style for the Map section, from .env
 resources/views/{group}/{name}/   # one folder per component; group = core|components|shell|sections
 resources/views/layout.antlers.html, minimal.antlers.html (the landing-page layout), default.antlers.html, errors/404.antlers.html
@@ -99,8 +99,12 @@ composer pint                            # code style
 - **People** are entries of the `team` collection, never users: the article `author`, the Form
   section's `receiver` and a business profile's `team` are `entries` fields on it. Users are only for
   logging in. See `.claude/docs/components/team/README.md`.
+- **A shop** comes from the optional `duncanmcclean/statamic-cargo` addon. Basecamp ships only the Product
+  section and its buy box, behind `has_shop`; the cart, checkout, mails and invoices stay in the site.
 - **SEO Pro is required** (`statamic/seo-pro` in `composer.json`): the head prints `{{ seo_pro:meta }}`
   and no title, canonical or Open Graph tag of its own.
+- **Two slots a site fills without overriding**: `shell/head/_site` (favicons, analytics, other addons'
+  loaders) and `shell/header/_site` (an item of its own in the header). Both are empty here.
 - Keep runtime PHP to documented Statamic and Laravel APIs.
 
 ## Rules that apply everywhere

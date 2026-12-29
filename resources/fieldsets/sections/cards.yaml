@@ -47,6 +47,22 @@ fields:
         cards_source: equals entries
       validate:
         - required_if:cards_source,entries
+  - handle: cards_sort
+    field:
+      type: select
+      display: Order
+      instructions: Leave empty for the collection's own order.
+      clearable: true
+      width: 50
+      options:
+        - key: 'date:desc'
+          value: Newest first
+        - key: 'date:asc'
+          value: Oldest first
+        - key: 'title:asc'
+          value: Title, A to Z
+      if:
+        cards_source: equals collection
   - handle: cards_limit
     field:
       type: integer

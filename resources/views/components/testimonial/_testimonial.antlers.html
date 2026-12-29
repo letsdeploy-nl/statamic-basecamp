@@ -22,6 +22,9 @@
             {{ if role }}
                 <p class="text-sm text-muted-foreground">{{ role }}</p>
             {{ /if }}
+            {{ if date }}
+                <time class="block text-sm text-muted-foreground" datetime="{{ date format="Y-m-d" }}">{{ date | iso_format('LL') }}</time>
+            {{ /if }}
         </div>
     </div>
     {{ if stars }}

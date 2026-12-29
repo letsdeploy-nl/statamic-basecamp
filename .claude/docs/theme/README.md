@@ -22,9 +22,9 @@ The site's file is a `@theme` block holding only what differs. It comes last, so
   - `@theme`, grouped under short headings:
     - **Brand ramp** — `--color-brand-50` … `--color-brand-950` (OKLCH).
     - **Colors** — the semantic set, each surface with a `-foreground`: `background`, `card`, `popover`, `muted`, `secondary`, `primary`, `accent`, plus `border`, `ring`, `ring-on-surface`, `overlay` (+ `-foreground`), `destructive`, `success`, `warning`, `info` (notices), `rating` (stars), `verified` (badge). All `--color-*`.
-    - **Components** — `--color-link` (+ `--color-link-on-primary`, `--color-link-on-page-header`: rich-text links on those surfaces), `--color-button(-foreground)` + `--color-button-hover` (derived: the fill mixed 15% towards the foreground; follows a site's `--color-button`), `--color-button-on-primary` and `--color-button-on-page-header` (each with `-foreground` and a derived `-hover`; the button on the primary band and on the page header, both default to the normal button), `--color-header(-foreground)` + `--header-logo-height` + `--spacing-header` / `--spacing-header-md` (the header bar's height, `4rem` and `5rem` from `md`: `h-header`, `md:h-header-md`, and `top-header-md` for the dropdown panel), `--color-page-header(-foreground)`, `--color-footer(-foreground)` + `--footer-logo-height`, `--color-whatsapp(-foreground)`, `--pattern-opacity`.
+    - **Components** — `--color-link` (+ `--color-link-on-primary`, `--color-link-on-page-header`: rich-text links on those surfaces), `--color-button(-foreground)` + `--color-button-hover` (derived: the fill mixed 15% towards the foreground; follows a site's `--color-button`), `--color-button-on-primary` and `--color-button-on-page-header` (each with `-foreground` and a derived `-hover`; the button on the primary band and on the page header, both default to the normal button), `--color-header(-foreground)` + `--header-logo-height` (+ `--header-logo-height-md`, the height from `md`; defaults to the base height) + `--spacing-header` / `--spacing-header-md` (the header bar's height, `4rem` and `5rem` from `md`: `h-header`, `md:h-header-md`, and `top-header-md` for the dropdown panel), `--color-page-header(-foreground)`, `--color-footer(-foreground)` + `--footer-logo-height`, `--color-whatsapp(-foreground)`, `--pattern-opacity`, `--color-icon-chip(-foreground)` (the tinted square behind a card or nav-item icon; defaults to `accent`), `--spacing-badge` / `--spacing-badge-md` (the height of trust badges: `h-badge`, `md:h-badge-md`; 3rem and 3.5rem).
     - **Typography** — `--font-sans` (system sans-serif), `--font-quote` (system serif), the title tokens `--font-heading` (the family, defaults to `--font-sans`), `--font-weight-heading` (`600`) and `--font-heading-settings` (`font-variation-settings` for a variable font, `normal`), all three applied by the `font-heading` utility on every title, `--font-weight-body` (`400`, `font-body` on `<body>`), text sizes `body` (`1.125rem`: the running text from `md` up; below `md` the page uses Tailwind's `text-base`, 1rem), `display`, `h1`–`h4`, `lead`.
-    - **Layout and shape** — `--container-narrow` (600px), `--container-content` (800px), `--container-wide` (1200px), `--container-bleed` (1600px) as `max-w-narrow` … `max-w-bleed`; `--breakpoint-bleed` (1600px, the `bleed:` variant: the width from which the stacked hero's media stops touching the viewport edges and gets rounded corners — keep it equal to `--container-bleed`); `--spacing-section` (the gap between sections) and `--spacing-gutter` (`px-gutter`, the page's side padding: section, header, footer, hero, page header, 404); `--radius-media` (`0.75rem`, images, videos, cover cards, the form wrapper), `--radius-card` (the default card and its icon chip; defaults to `--radius-media`), `--radius-review` (`1rem`, review and testimonial cards), `--radius-button` (`rounded-button`, a full pill by default: buttons, the floating action pill, the header's top-level nav items) and `--radius-control` (`rounded-control`, `0.5rem`: form fields and alerts, dropdown and mobile-menu items, media list rows).
+    - **Layout and shape** — `--container-narrow` (600px), `--container-content` (800px), `--container-wide` (1200px), `--container-bleed` (1600px) as `max-w-narrow` … `max-w-bleed`; `--breakpoint-bleed` (1600px, the `bleed:` variant: the width from which the stacked hero's media stops touching the viewport edges and gets rounded corners — keep it equal to `--container-bleed`); `--spacing-section` (the gap between sections) and `--spacing-gutter` (`px-gutter`, the page's side padding: section, header, footer, hero, page header, 404); `--aspect-card-cover` (`4 / 5`, the shape of the cover and business-profile cards: `aspect-card-cover`); `--radius-media` (`0.75rem`, images, videos, cover cards, the form wrapper), `--radius-card` (the default card and its icon chip; defaults to `--radius-media`), `--radius-review` (`1rem`, review and testimonial cards), `--radius-button` (`rounded-button`, a full pill by default: buttons, the floating action pill, the header's top-level nav items) and `--radius-control` (`rounded-control`, `0.5rem`: form fields and alerts, dropdown and mobile-menu items, media list rows).
     - **Motion** — `--animate-marquee` / `--animate-marquee-reverse`, the logos marquee (its keyframes `marquee` / `marquee-reverse` live in `logos.css`).
   - a plain `:root` rule: `color-scheme: light dark` and the logo switches `--header-scheme` / `--footer-scheme` (`light`), flipped to `dark` in an `@media (prefers-color-scheme: dark)` rule. They sit outside `@theme` because they are read by a style query, not a utility, and Tailwind can't put a media query inside `@theme`.
 
@@ -37,6 +37,8 @@ Set the tokens in the site's own `theme.css`, inside `@theme { … }`. Never edi
 - Full reskin: change the brand ramp. `primary`, `accent` and `ring` derive from it.
 - Surface tweaks: change the semantic or component colours — a colour that should differ in dark mode becomes `light-dark(<light>, <dark>)`. When you recolor `--color-header` or `--color-footer`, set its `--*-scheme` to match the surface's lightness (it picks the logo).
 - When the button colour is the same as `--color-primary` (or `--color-page-header`), the button would vanish on that surface: set `--color-button-on-primary` and `--color-button-on-primary-foreground` (or the `-on-page-header` pair). The hover follows.
+- A logo that should be taller on wide screens sets `--header-logo-height-md`; `@theme` cannot hold a media query, so the second token is the way.
+- `--color-icon-chip` recolours the icon squares on cards and in the navigation without touching `accent`; `--spacing-badge` resizes the trust badges; `--aspect-card-cover` reshapes the cover cards (`1 / 1` for square).
 - `--radius-media` reshapes images, videos, cards and the form wrapper at once. The hero image keeps its own radius.
 - `--radius-button` reshapes every button (set `0.5rem` for squared buttons); `--radius-control` the form fields, alerts, menu items and media list rows.
 - `--text-body` is the size of all running text from `md` up (18px by default, the same as `--text-lead`, so intros and body text don't differ); phones get 16px. Intros carry `md:text-lead`, so below `md` they are the body's 16px too, and a site that sets a larger `--text-lead` only enlarges them from `md` up. Set it to `1rem` for a 16px site.
@@ -44,6 +46,25 @@ Set the tokens in the site's own `theme.css`, inside `@theme { … }`. Never edi
 - `--spacing-gutter` is the side padding of every page-wide container; `--spacing-header` / `--spacing-header-md` the header bar's height.
 - `--color-overlay` / `--color-overlay-foreground` are the hero overlay and the cover card scrim (black and white by default; the strengths are set per component).
 - Component CSS should only `@apply` semantic utilities, never raw palette colours, so a rebrand reaches everything.
+
+## A light-only site
+
+Dark mode cannot be switched off with one token: a colour scheme is not a value a utility reads. Put this at the end of the site's `theme.css`:
+
+```css
+:root {
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --header-scheme: light;
+        --footer-scheme: light;
+    }
+}
+```
+
+`color-scheme: light` makes every `light-dark()` colour resolve to its light value; the media rule keeps the two logo switches from flipping. A site whose header or footer is a dark surface sets that one to `dark` in both rules.
 
 ## Multisite
 

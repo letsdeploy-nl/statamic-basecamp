@@ -1,0 +1,29 @@
+title: Product
+fields:
+  - handle: product
+    field:
+      type: entries
+      max_items: 1
+      mode: select
+      display: Product
+      instructions: The product to sell here. Leave empty on a product's own page to use that product.
+  - handle: heading
+    field:
+      type: button_group
+      display: Heading
+      instructions: Use H1 when this is the first block on the page.
+      default: h2
+      options:
+        - key: h1
+          value: H1
+        - key: h2
+          value: H2
+      width: 50
+  - handle: button_label
+    field:
+      type: text
+      display: Button label
+      instructions: Leave empty for the default ("Buy now").
+      width: 50
+  - import: basecamp::core.intro
+  - import: basecamp::core.section_settings

@@ -1,6 +1,6 @@
-{{ partial src="components/page_band/page_band" section="header" fit="cover" :image="image" }}
+{{ partial src="components/page_band/page_band" section="header" :image="image" }}
     <div class="space-y-6">
-        {{ partial src="components/breadcrumbs/breadcrumbs" /}}
+        {{ unless hide_breadcrumbs }}{{ partial src="components/breadcrumbs/breadcrumbs" /}}{{ /unless }}
         <h1 class="text-h1 font-heading">{{ title }}</h1>
         <div class="rich-text md:text-lead">
             {{ intro }}

@@ -33,13 +33,13 @@ just doesn't start from a blank slate.
 
 ## What you get
 
-- **A page builder with 21 sections**, grouped for editors:
+- **A page builder with 22 sections**, grouped for editors:
   - *Intro*: Hero, Page header
   - *Content*: Content, Panels, Asset with links, Stories, Quote, Notice
   - *Lists*: Cards, FAQ, Labels
   - *Social proof*: Testimonials, Logos
   - *Actions*: Call to action, Form, Asset with contact, Business profile, Map (a picture with a pin; needs a Mapbox token in `.env`)
-  - *Addons*: Reviews (needs the Reviews addon)
+  - *Addons*: Reviews (needs the Reviews addon), Product (needs the Cargo addon)
   - *Advanced*: Slice (reusable blocks), Embed
 - **A minimal layout for landing pages**: logo-only header and a short footer with your policy links. Set `layout: minimal` on a collection.
 - **A header and footer** driven from the control panel: dropdown navigation, a mobile menu, call-to-action
@@ -64,40 +64,51 @@ just doesn't start from a blank slate.
 
 ## Installation
 
-1. **Require the addon.**
+These steps start from a fresh `composer create-project statamic/statamic` site.
+
+1. **Require the addon.** SEO Pro comes with it: the title, meta description, canonical link and
+   Open Graph tags are SEO Pro's, and the layout prints none of its own.
 
    ```bash
    composer require letsdeploy/statamic-basecamp
    ```
 
-2. **Remove the layout, default template and 404 Statamic's scaffold ships**, so the addon's are used.
-   A view in your site always wins over the addon's at the same path:
+2. **Remove the views Statamic's scaffold ships**, so the addon's are used. A view in your site
+   always wins over the addon's at the same path:
 
    ```bash
    rm resources/views/layout.antlers.html resources/views/default.antlers.html \
-      resources/views/errors/404.antlers.html
+      resources/views/home.antlers.html resources/views/errors/404.antlers.html
    ```
 
-   Statamic's home page and its `home` template stay as they are until you replace them.
+   Also take `template: home` out of the scaffold's home entry (`content/collections/pages/home.md`),
+   or the home page looks for a view that is gone.
 
-3. **Publish what has to live in your site**: the global sets, the navigations, the `slices`,
-   `business_profiles` and `team` collections and their blueprints, and the page blueprint. Existing
-   files are left alone.
+3. **Publish what has to live in your site.** Existing files are left alone.
 
    ```bash
    php artisan vendor:publish --tag=basecamp-site
    ```
 
-4. **Add the npm packages** the components use:
+   That gives you the global sets (Brand, Legal, Header, Footer, Floating action), the two
+   navigations, the `slices`, `business_profiles` and `team` collections with their blueprints, and
+   the page blueprint. For articles (a blog, news), also run:
+
+   ```bash
+   php artisan vendor:publish --tag=basecamp-articles
+   ```
+
+4. **Set the site's language.** Front-end strings follow the site's `lang` in `resources/sites.yaml`,
+   not the app's locale. For Dutch it must be `lang: nl`; `nl_NL` does not match and shows English.
+   The control panel follows `APP_LOCALE` and each user's own preference, so it can stay English.
+
+5. **Add the npm packages** the components use (`bun add` works the same):
 
    ```bash
    npm install alpinejs @alpinejs/collapse @alpinejs/focus embla-carousel embla-carousel-autoplay
    ```
 
-   Icon fields pick from the SVG files in `resources/icons` (one file per icon, named after it). Put
-   your icon set there; without the folder editors get Statamic's built-in icons.
-
-5. **Import the stylesheet** in `resources/css/site.css`, after Tailwind, and your own theme after it:
+6. **Import the stylesheet** in `resources/css/site.css`, after Tailwind, and your own theme after it:
 
    ```css
    @import "tailwindcss";
@@ -109,7 +120,7 @@ just doesn't start from a blank slate.
    (Tailwind does not scan `vendor/` by itself). Create `resources/css/theme.css` for your brand; it
    may start empty.
 
-6. **Register the scripts** in `resources/js/site.js`:
+7. **Register the scripts** in `resources/js/site.js`:
 
    ```js
    import Alpine from 'alpinejs';
@@ -119,35 +130,72 @@ just doesn't start from a blank slate.
    Alpine.start();
    ```
 
-7. **Build**:
+8. **Add your icons.** Icon fields pick from the SVG files in `resources/icons`: one file per icon,
+   named after it. Our own sites put Font Awesome Pro's `solid` and `brands` folders there. Icon sets
+   are licensed per site and never ship with the addon; without the folder editors get Statamic's
+   built-in icons.
 
-   ```bash
-   npm run build
-   ```
+9. **Add your tags to the `<head>`**: favicons, analytics and other addons' loaders go in
+   `resources/views/shell/head/_site.antlers.html`. An item of your own in the header (a cart icon, a
+   language switch) goes in `resources/views/shell/header/_site.antlers.html`. Both files are empty in
+   the addon and meant to be filled, so they are not overrides.
 
-8. **Tell Claude about it** (optional): add this line to your site's `CLAUDE.md`, so Claude Code knows
-   how to override the addon and where its component docs are:
+10. **Build**:
 
-   ```
-   @vendor/letsdeploy/statamic-basecamp/AGENTS.md
-   ```
+    ```bash
+    npm run build
+    ```
 
-Create a business profile (Collections → Business profiles) with your address, contact details and
-opening hours: the footer, the contact sections, the forms and the floating WhatsApp button read it,
-and a site needs at least one. Add the people who appear on the site as team members (Collections →
-Team): an article's author and a form's receiver are picked from them. Fill the globals in the control panel (Brand, Legal, Header and Footer), fill the navigations, and
-build your pages: a page without a template of its own uses the page builder.
+11. **Tell Claude about it** (optional): add this line to your site's `CLAUDE.md`, so Claude Code
+    knows how to override the addon and where its component docs are:
 
-The addon is written in English and ships Dutch, for the site and the control panel alike. A site
-whose locale is `nl` shows Dutch; add your own `lang/{locale}.json` for any other language.
+    ```
+    @vendor/letsdeploy/statamic-basecamp/AGENTS.md
+    ```
 
-The title, meta description, canonical link and Open Graph tags come from
-[SEO Pro](https://statamic.com/addons/statamic/seo-pro), which Basecamp requires and Composer installs
-with it. Set its defaults in the control panel.
+### First content
 
-Front-end strings follow the site's language, not the app's: set `lang: nl` on the site in
-`resources/sites.yaml` for Dutch (`nl_NL` does not match and shows English). The control panel follows
-`APP_LOCALE` and each user's own preference, so it can stay English.
+- **A business profile** (Collections → Business profiles) with your address, contact details and
+  opening hours. The footer, the contact sections, the forms and the floating WhatsApp button read
+  it, and a site needs at least one.
+- **Team members** (Collections → Team) for the people who appear on the site: an article's author
+  and a form's receiver are picked from them.
+- **The globals**: Brand (logos, about text, socials, badges, selling points), Legal (KVK, VAT
+  number), Header and Footer. Then the navigations, and your pages: a page without a template of its
+  own uses the page builder.
+
+### Optional addons
+
+| Addon | Unlocks | Also needs |
+| --- | --- | --- |
+| [`letsdeploy/statamic-turnstile`](https://github.com/letsdeploy-nl/statamic-turnstile) | Spam protection on forms: add its Turnstile field to a form's blueprint | `{{ turnstile:scripts }}` in `shell/head/_site`, and `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` in `.env` |
+| [`letsdeploy/statamic-reviews`](https://github.com/letsdeploy-nl/statamic-reviews) | The **Reviews** section and the review summary in the hero and page header | its own publish steps and Apify token (see its README) |
+| `duncanmcclean/statamic-cargo` | The **Product** section: a product with its price and an add-to-cart button | your own cart and checkout pages, as Cargo documents |
+
+The **Map** section needs no addon, only `MAPBOX_TOKEN` in `.env` (and optionally `MAPBOX_STYLE`). It
+shows a map picture with a pin; a click opens the place in Google Maps.
+
+### Multisite
+
+The published collections and global sets know nothing about your sites. After publishing, add
+`sites:` (and `propagate: false` where each site has its own entries) to `business_profiles`, `team`
+and, if you use them, `articles` in `content/collections/`, and create each global's data per site in
+the control panel. Every site needs its own business profile. A second brand's colours go in a
+`[data-site="…"]` block in `theme.css` (see the theme README).
+
+### Developing against a local copy
+
+With the addon as a Composer `path` repository, Composer symlinks it into `vendor/`, and the build
+then looks for the addon's npm imports in the addon's own folder instead of your site's
+`node_modules`. The scaffold ships `vite.config.ts` (on vite-plus); add this to its config object, or
+set `"options": {"symlink": false}` on the repository:
+
+```ts
+resolve: { preserveSymlinks: true },
+```
+
+The addon is written in English and ships Dutch, for the site and the control panel alike. Add your
+own `lang/{locale}.json` for any other language.
 
 ## Make it yours
 
@@ -161,6 +209,7 @@ Everything is overridden the same way: put a file in your site and it replaces t
 | The page builder | `resources/fieldsets/vendor/basecamp/page_builder.yaml` |
 | A globals or navigation blueprint | its normal path, e.g. `resources/blueprints/globals/brand.yaml` |
 | Tags in the `<head>` (favicons, analytics…) | `resources/views/shell/head/_site.antlers.html` |
+| An item of your own in the header | `resources/views/shell/header/_site.antlers.html` |
 | A script | `Alpine.data('stories', yourFactory)` after `Alpine.plugin(basecamp)` in `site.js` |
 | A translation | `lang/nl.json` in your site |
 
@@ -216,8 +265,8 @@ Style it with Tailwind utilities in the view.
 
 ## Collections
 
-The addon provides the `pages` blueprint and a `slices` collection (reusable page-builder blocks for
-the **Slice** section).
+The addon provides the `pages` blueprint and three collections: `slices` (reusable page-builder
+blocks for the **Slice** section), `business_profiles` and `team`.
 
 For articles (a blog, news), run `php artisan vendor:publish --tag=basecamp-articles`. It adds an `articles` collection
 at `/blog/{slug}` and an Articles global. An article is a title, one rich-text body, an author (a team member) and the
@@ -226,7 +275,9 @@ on any page with the **Cards** section, and fill the Articles global to show a c
 every article or to turn on share links. See [`components/article`](.claude/docs/components/article/README.md). For the **Reviews** section, add the
 [`letsdeploy/statamic-reviews`](https://github.com/letsdeploy-nl/statamic-reviews) addon, which fills a
 `reviews` collection and the Review global from Google. Both the section and the review summary in the
-hero and page header show nothing without it; the section sits in its own *Addons* group in the page builder.
+hero and page header show nothing without it; the section sits in its own *Addons* group in the page builder. The **Product** section sits in the same group: with
+`duncanmcclean/statamic-cargo` installed it shows a product, its price and an add-to-cart button; the
+cart and checkout pages stay your own.
 
 The `business_profiles` collection holds how customers reach the business: one entry with the name,
 address, contact details and opening hours, or one per location for a business with several. Turn off
@@ -292,8 +343,8 @@ Every component has its own folder, and its script and docs sit at the same path
 resources/
 ├── views/sections/hero/         the templates
 ├── js/sections/hero/hero.js     its script, if it needs one
-├── docs/sections/hero/README.md its documentation
 └── fieldsets/sections/hero.yaml its fields
+.claude/docs/sections/hero/README.md   its documentation
 ```
 
 Components are grouped as `core` (section wrapper, buttons, rich text), `components` (cards,
@@ -331,13 +382,6 @@ npm run build
 An update changes how your site renders, so read the release notes and look the site over
 afterwards. Files you overrode keep your version; compare them with the addon's when a release
 mentions them.
-
-## Developing against a local copy
-
-With the addon as a Composer `path` repository, Composer symlinks it into `vendor/`, and Vite then
-resolves the addon's npm imports from the addon's own folder instead of your site's `node_modules`.
-Either set `"options": {"symlink": false}` on the repository or add `resolve: { preserveSymlinks: true }`
-to your Vite config.
 
 ## Contributing
 

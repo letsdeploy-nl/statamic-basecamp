@@ -1,6 +1,6 @@
 # Opening hours
 
-A business profile's opening hours. Shown in the footer, in the location hours section and available as an "Opening hours" block in rich text.
+A business profile's opening hours. Shown in the footer, in the Business profile section (`location_hours`) and available as an "Opening hours" block in rich text.
 
 ## Usage
 

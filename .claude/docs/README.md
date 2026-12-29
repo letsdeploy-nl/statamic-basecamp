@@ -17,7 +17,7 @@ text renders through the bard loop, and the bard sets render `faq_accordion`, `s
 - `resources/fieldsets/page_builder.yaml` is a Replicator whose sets are organised in **set groups**
   (the CP's "add block" picker shows them as sections): `intro` (hero, page_header), `content`
   (content, panels, asset_with_links, stories, quote, notice), `lists` (cards, faq, labels), `social_proof`
-  (testimonials, logos), `actions` (cta, form, asset_with_contact, location_hours, map), `addons` (reviews — sets that
+  (testimonials, logos), `actions` (cta, form, asset_with_contact, location_hours, map), `addons` (reviews, product — sets that
   need another addon installed, so editors see why they can be empty), `advanced` (slice,
   embed). Each section is one stanza (`display`, `icon`, `instructions`,
   `fields: [{import: basecamp::sections.{handle}}]`). Groups are editor-facing only — saved content stores just
@@ -33,7 +33,7 @@ text renders through the bard loop, and the bard sets render `faq_accordion`, `s
   `resources/fieldsets/sections/pricing.yaml` + a stanza) works with no extra mechanism.
   `default.antlers.html` renders the loop inside the layout's `<main>`; `sections/slice/_slice`
   loops the same way.
-- Sections: hero, page_header, logos, asset_with_links, asset_with_contact,
+- Sections: hero, page_header, product, logos, asset_with_links, asset_with_contact,
   labels, slice, cards, reviews, testimonials, content, faq, panels, stories, quote, notice, cta, form, location_hours, map, embed.
 
 ## Section wrapper + slot pattern
@@ -279,6 +279,7 @@ and section-header text renders through the bard loop — which is why the bard 
   see `.claude/docs/core/image/README.md`). Image fields are plain `assets` fields (`max_files: 1`),
   read as `image:url` / `image:focus_css`. Each call site hand-writes `sizes` from its layout —
   update it when a grid changes.
+- **Four tags, all in `src/Tags`**: `href` (every link), `json_ld` (`faq`, `article`), `static_map` (the Map section's picture and its Google Maps link) and `reading_time` (the article's minutes). A value that needs PHP to compute gets a tag; views never capture a tag into a variable.
 - **JSON-LD is built in PHP, never inlined in Antlers.** `src/Tags/JsonLd.php` (plain
   arrays, no schema library) reads everything from the cascade via `$this->context`, so call sites take no
   params: `{{ push:json_ld }}{{ json_ld:faq }}{{ /push:json_ld }}` (`faq` and `article` are the schemas the addon ships; `article` is pushed by `articles/show`;

@@ -17,6 +17,9 @@
                 {{ else }}
                     {{ profiles }}
                         {{ partial src="sections/asset_with_contact/links" :source="contact" /}}
+                        {{ if address_visible && address:maps_url }}
+                            {{ partial src="components/media_list/item" link_type="url" :url="address:maps_url" target="_blank" :label="'Route' | trans" :meta="address:street" /}}
+                        {{ /if }}
                     {{ /profiles }}
                 {{ /if }}
             {{ /collection:business_profiles }}

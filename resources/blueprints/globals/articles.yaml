@@ -29,14 +29,6 @@ tabs:
               display: Button
               fields:
                 - import: basecamp::core.button
-      - display: Image
-        fields:
-          - handle: image_whole
-            field:
-              type: toggle
-              default: false
-              display: Show the whole image
-              instructions: By default an article's image is cropped to the height of its title block, like a page header. Turn this on when the images have text in them, such as flyers, so nothing is cut off.
       - display: Table of contents
         fields:
           - handle: contents

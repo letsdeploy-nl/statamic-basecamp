@@ -1,0 +1,32 @@
+<div class="flex flex-col items-start gap-4">
+    <p class="flex items-baseline gap-2">
+        {{ if product:price }}
+            <span class="text-h3 font-semibold">{{ product:price }}</span>
+            <span class="text-sm opacity-80">{{ if shop:prices_include_tax }}{{ trans key="incl. VAT" }}{{ else }}{{ trans key="excl. VAT" }}{{ /if }}</span>
+        {{ else }}
+            <span class="text-h3 font-semibold">{{ trans key="Free" }}</span>
+        {{ /if }}
+    </p>
+    {{ nocache }}
+        {{ if {cart:added :product="product:id"} }}
+            <div class="flex flex-wrap gap-3">
+                {{ partial src="core/button/button" link_type="url" :url="shop:cart_url" }}{{ trans key="To the cart" }}{{ /partial }}
+            </div>
+            <p class="text-sm opacity-80">{{ trans key="This product is already in your cart." }}</p>
+        {{ else }}
+            {{ cart:add :redirect="shop:cart_url" class="flex flex-col items-start gap-3" }}
+                <input type="hidden" name="product" value="{{ product:id }}">
+                {{ get_errors:all }}
+                    <ul class="text-sm text-destructive" role="alert">
+                        {{ messages }}
+                            <li>{{ message }}</li>
+                        {{ /messages }}
+                    </ul>
+                {{ /get_errors:all }}
+                <div class="flex flex-wrap gap-3">
+                    {{ partial src="core/button/button" submit="true" }}{{ if label }}{{ label }}{{ else }}{{ trans key="Buy now" }}{{ /if }}{{ /partial }}
+                </div>
+            {{ /cart:add }}
+        {{ /if }}
+    {{ /nocache }}
+</div>

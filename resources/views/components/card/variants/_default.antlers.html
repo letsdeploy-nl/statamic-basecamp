@@ -8,11 +8,11 @@
     {{ /if }}
     <div class="flex flex-1 flex-col space-y-2 p-4">
         {{ if icon }}
-            <div class="mb-2 flex size-14 items-center justify-center rounded-card bg-accent text-accent-foreground [&_svg]:size-7">
+            <div class="mb-2 flex size-14 items-center justify-center rounded-card bg-icon-chip text-icon-chip-foreground [&_svg]:size-7">
                 {{ icon }}
             </div>
         {{ /if }}
-        {{ if date }}<time class="block text-sm text-muted-foreground" datetime="{{ date format="Y-m-d" }}">{{ date | iso_format('L') }}</time>{{ /if }}
+        {{ if date }}<time class="block text-sm text-muted-foreground" datetime="{{ date format="Y-m-d" }}">{{ date | iso_format('LL') }}</time>{{ /if }}
         <h3 class="text-h3 font-heading">
             {{ if url }}<a href="{{ url }}" class="text-inherit no-underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none! focus-visible:after:rounded-card focus-visible:after:ring-2 focus-visible:after:ring-ring">{{ title }}</a>{{ else }}{{ title }}{{ /if }}
         </h3>

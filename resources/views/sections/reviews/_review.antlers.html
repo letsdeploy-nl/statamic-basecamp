@@ -19,7 +19,7 @@
         {{ /if }}
         <div class="flex-1">
             <p class="font-medium">{{ name }}</p>
-            <time datetime="{{ created_at format="Y-m-d" }}">{{ created_at | iso_format('L') }}</time>
+            <time datetime="{{ created_at format="Y-m-d" }}">{{ created_at | iso_format('LL') }}</time>
         </div>
         {{ if review_url }}
             <a href="{{ review_url }}" target="_blank" class="ml-auto" aria-label="{{ trans key="View the review by :name on Google" :name="name" }}">

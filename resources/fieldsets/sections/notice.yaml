@@ -6,6 +6,10 @@ fields:
       display: Variant
       default: info
       options:
+        - key: primary
+          value: Primary
+        - key: secondary
+          value: Secondary
         - key: info
           value: Info
         - key: success

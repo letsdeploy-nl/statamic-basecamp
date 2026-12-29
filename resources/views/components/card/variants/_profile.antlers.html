@@ -1,4 +1,4 @@
-<div class="relative isolate flex aspect-4/5 flex-col justify-end overflow-hidden rounded-media border border-border bg-card text-card-foreground">
+<div class="relative isolate flex aspect-card-cover flex-col justify-end overflow-hidden rounded-media border border-border bg-card text-card-foreground">
     {{ if featured_image }}
         <div class="absolute inset-0 -z-10 overflow-hidden">
             {{ partial src="core/image/image" :image="featured_image" class="absolute inset-0 size-full object-cover object-center" :alt="title" sizes="(min-width: 1200px) 400px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" /}}

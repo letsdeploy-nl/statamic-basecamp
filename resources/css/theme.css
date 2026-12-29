@@ -73,6 +73,7 @@
     --color-header: var(--color-background);
     --color-header-foreground: var(--color-foreground);
     --header-logo-height: 2rem;
+    --header-logo-height-md: var(--header-logo-height);
     --spacing-header: 4rem;
     --spacing-header-md: 5rem;
 
@@ -82,6 +83,12 @@
     --color-footer: var(--color-background);
     --color-footer-foreground: var(--color-foreground);
     --footer-logo-height: var(--header-logo-height, 2rem);
+
+    --color-icon-chip: var(--color-accent);
+    --color-icon-chip-foreground: var(--color-accent-foreground);
+
+    --spacing-badge: calc(12 * var(--spacing));
+    --spacing-badge-md: calc(14 * var(--spacing));
 
     --color-whatsapp: oklch(0.761 0.201 149.7);
     --color-whatsapp-foreground: oklch(1 0 0);
@@ -122,6 +129,8 @@
 
     --spacing-section: calc(16 * var(--spacing));
     --spacing-gutter: calc(3 * var(--spacing));
+
+    --aspect-card-cover: 4 / 5;
 
     --radius-media: 0.75rem;
     --radius-card: var(--radius-media);
