@@ -1,8 +1,7 @@
 <article x-data="review" x-id="['review-content']" class="space-y-2 rounded-review border border-border bg-card p-3 text-card-foreground">
     <div class="flex items-center gap-3">
-        {{ photo = reviewer_photo ?? reviewer_photo_url }}
-        {{ if photo }}
-            {{ glide :src="photo" width="60" height="60" format="avif" }}
+        {{ if reviewer_photo }}
+            {{ glide :src="reviewer_photo" width="60" height="60" format="avif" }}
                 <img
                     class="h-10 w-10 rounded-full"
                     src="{{ url }}"

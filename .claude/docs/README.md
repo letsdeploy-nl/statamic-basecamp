@@ -274,7 +274,7 @@ and section-header text renders through the bard loop — which is why the bard 
   (`x-trap` on the open mobile menu) plugins — `resources/js/basecamp.js` calls `Alpine.plugin(…)` for both, which doesn't break the
   never-import-`alpinejs` rule; the stories section uses
   **Embla Carousel** and the reviews `carousel` variant Embla plus **`embla-carousel-autoplay`** — all host-bundle deps. The map section has no script: it is a picture from Mapbox's Static Images API, addressed by the `static_map` tag (token from `MAPBOX_TOKEN` through `config/basecamp.php`). 
-- **Images go through one partial, `core/image/image`** — an `<img>` with a WebP `srcset` built by
+- **Images go through one partial, `core/image/image`** — a `<picture>` with an AVIF `<source>` and a WebP `<img>`, both built by
   Statamic's own `glide` tag (params `:image`, `class`, `sizes`, optional `alt`, `loading`, `ratio`;
   see `.claude/docs/core/image/README.md`). Image fields are plain `assets` fields (`max_files: 1`),
   read as `image:url` / `image:focus_css`. Each call site hand-writes `sizes` from its layout —
